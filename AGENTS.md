@@ -168,4 +168,6 @@ node --experimental-strip-types --test tests/day2.test.mjs
 node --experimental-strip-types --test tests/day3.test.mjs
 ```
 
-After all checks pass for a milestone, update the corresponding checklist items in **`docs/ROADMAP.md`** from `- [ ]` to `- [x]`, and reflect any major plan, architecture, storyboard, or roadmap changes in **`christmas-gospel-flow.drawio`** (updating an existing tab or adding a new tab in the same file).
+After all checks pass for a milestone, update the corresponding checklist items in **`docs/ROADMAP.md`** AND **`README.md`** from `- [ ]` to `- [x]`, and reflect any major plan, architecture, storyboard, or roadmap changes in **`christmas-gospel-flow.drawio`** (updating an existing tab or adding a new tab in the same file).
+
+> **Git Push Approval Rule**: NEVER push anything to `origin/main` (or any remote branch) unless the user explicitly approves that push first. Local commits/edits are fine when requested, but pushing to `main` always requires explicit user approval.

@@ -2,7 +2,7 @@
 
 **Project**: *The Greatest Gift* — Christmas Gospel Interactive Storytelling Website  
 **Target Launch**: Ship production-ready before **December 25, 2026** (Christmas Eve soft launch on **December 24, 2026**).  
-**Tracking Rule**: Keep checkboxes as `- [ ]` until all automated & manual verification checks for that day pass.  
+**Tracking Rule**: Keep checkboxes as `- [ ]` until all automated & manual verification checks for that day pass. Whenever a milestone is finished, update **`README.md`**, **`docs/ROADMAP.md`**, and **`christmas-gospel-flow.drawio`** together.  
 **Living Diagram Rule**: Every major change to the plan, roadmap, user flow, architecture, or storyboard MUST also be reflected in `christmas-gospel-flow.drawio` (update an existing tab or add a new tab in the **same file** — only create a separate `.drawio` file if it is unrelated to the development flowcharts).
 
 ---
