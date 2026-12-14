@@ -1,0 +1,503 @@
+<mxfile host="app.diagrams.net" modified="2026-12-14T14:36:00.000Z" agent="Antigravity" version="24.7.17" pages="4">
+  <diagram id="page-user-flow" name="1. User Flow">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="1520" adaptiveColors="auto">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="grp_entry" value="1. Entry &amp; Mobile Audio Unlock" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;fontStyle=1;fontSize=14;startSize=32;" vertex="1" parent="1">
+          <mxGeometry x="60" y="30" width="760" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="A" value="&lt;b&gt;Recipient Taps Shared Link&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;/ or /g/[slug] — Dynamic Messenger &amp;amp; WhatsApp OG Preview Card&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#1E293B;strokeColor=#F59E0B;strokeWidth=2;fontColor=#FEF3C7;fontSize=12;" vertex="1" parent="grp_entry">
+          <mxGeometry x="30" y="55" width="310" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="B" value="&lt;b&gt;Gift Landing Screen&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;&amp;quot;Tap to Open Your Gift&amp;quot;&lt;br&gt;(Unlocks Mobile Audio + Starts Ambient Soundtrack)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#1E293B;strokeColor=#F59E0B;strokeWidth=2;fontColor=#FEF3C7;fontSize=12;" vertex="1" parent="grp_entry">
+          <mxGeometry x="420" y="55" width="310" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_A_B" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="grp_entry" source="A" target="B">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="grp_story" value="2. Interactive Story Mode (Auto-Play Synced to Voice-Over | Tap / Swipe / Pause Controls)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fillColor=#FFFDF7;strokeColor=#D97706;fontColor=#92400E;fontStyle=1;fontSize=14;startSize=32;" vertex="1" parent="1">
+          <mxGeometry x="60" y="240" width="760" height="790" as="geometry"/>
+        </mxCell>
+        <mxCell id="S1" value="&lt;b&gt;Scene 1: Greeting&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;&amp;quot;Merry Christmas!&amp;quot;&lt;br&gt;Animated Text + Starlight/Snow + Your Voice-Over&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;fontColor=#1E293B;fontSize=12;" vertex="1" parent="grp_story">
+          <mxGeometry x="30" y="55" width="310" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="D1" value="&lt;b&gt;Personalized link&lt;br&gt;with sender data?&lt;/b&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=2;fontColor=#78350F;fontSize=12;" vertex="1" parent="grp_story">
+          <mxGeometry x="470" y="45" width="210" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="S2" value="&lt;b&gt;Scene 2 (Optional): Sender Tribute&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;&amp;quot;This person sent you this because you are very special to them&amp;quot;&lt;br&gt;Animated Sender Photo + Name + Universal VO&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=2;dashed=1;dashPattern=6 4;fontColor=#7F1D1D;fontSize=12;" vertex="1" parent="grp_story">
+          <mxGeometry x="420" y="205" width="310" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="S3" value="&lt;b&gt;Scene 3: The Birth of Jesus&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Layered 2D Nativity Illustration&lt;br&gt;Parallax + Glowing Manger Light + Ken Burns + VO&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;fontColor=#1E293B;fontSize=12;" vertex="1" parent="grp_story">
+          <mxGeometry x="30" y="205" width="310" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="S4" value="&lt;b&gt;Scene 4: The Reason for Christmas&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;&amp;quot;Why we celebrate Christmas — the birth of Jesus&amp;quot;&lt;br&gt;Star of Bethlehem Visuals + Typography + VO&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;fontColor=#1E293B;fontSize=12;" vertex="1" parent="grp_story">
+          <mxGeometry x="30" y="355" width="310" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="S5" value="&lt;b&gt;Scene 5: The Perfect Gift&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;&amp;quot;He is the Perfect Gift that the whole world received&amp;quot;&lt;br&gt;Radiant Gift Transition + Visuals + VO&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;fontColor=#1E293B;fontSize=12;" vertex="1" parent="grp_story">
+          <mxGeometry x="420" y="355" width="310" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="S6" value="&lt;b&gt;Scene 6: The Gift of Eternal Life&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;&amp;quot;He Himself is giving us a Gift — the Gift of Eternal Life&amp;quot;&lt;br&gt;Scripture Accent (John 3:16 / Rom 6:23) + VO&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;fontColor=#1E293B;fontSize=12;" vertex="1" parent="grp_story">
+          <mxGeometry x="420" y="500" width="310" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="S7" value="&lt;b&gt;Scene 7: Receiving the Gift&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;&amp;quot;All we need to do is receive it&amp;quot;&lt;br&gt;Open Hands / Warm Invitation Visual + VO&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;fontColor=#1E293B;fontSize=12;" vertex="1" parent="grp_story">
+          <mxGeometry x="30" y="500" width="310" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="S8" value="&lt;b&gt;Scene 8: Prayer of Salvation&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Guided Line-by-Line Prayer + Your Voice-Over&lt;br&gt;Interactive CTA Button: &amp;quot;Amen, I Prayed This&amp;quot;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontColor=#064E3B;fontSize=12;" vertex="1" parent="grp_story">
+          <mxGeometry x="155" y="655" width="450" height="95" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_S1_D1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B45309;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="grp_story" source="S1" target="D1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_D1_S2" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#DC2626;strokeWidth=2;fontColor=#991B1B;fontStyle=1;endArrow=block;endFill=1;" edge="1" parent="grp_story" source="D1" target="S2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_D1_S3" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B45309;strokeWidth=2;fontColor=#78350F;fontStyle=1;endArrow=block;endFill=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="grp_story" source="D1" target="S3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="124"/>
+              <mxPoint x="380" y="170"/>
+              <mxPoint x="185" y="170"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_S2_S3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B45309;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="grp_story" source="S2" target="S3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_S3_S4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B45309;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="grp_story" source="S3" target="S4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_S4_S5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B45309;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="grp_story" source="S4" target="S5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_S5_S6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B45309;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="grp_story" source="S5" target="S6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_S6_S7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B45309;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="grp_story" source="S6" target="S7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_S7_S8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="grp_story" source="S7" target="S8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="grp_next" value="3. Celebration &amp; Viral Sharing Loop" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=8;fillColor=#F0F9FF;strokeColor=#2563EB;fontColor=#1E3A8A;fontStyle=1;fontSize=14;startSize=32;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1080" width="760" height="335" as="geometry"/>
+        </mxCell>
+        <mxCell id="C1" value="&lt;b&gt;Celebration &amp;amp; Next Steps Screen&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Warm Confirmation + Bible Reading Link&lt;br&gt;+ Replay Story Option&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontColor=#064E3B;fontSize=12;" vertex="1" parent="grp_next">
+          <mxGeometry x="30" y="55" width="310" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="C2" value="&lt;b&gt;CTA: &amp;quot;Send This Gift to Someone You Love&amp;quot;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Opens /create Personalizer Flow&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#1E3A8A;fontSize=12;" vertex="1" parent="grp_next">
+          <mxGeometry x="420" y="55" width="310" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="C3" value="&lt;b&gt;Personalize Gift Form&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Enter Sender Name + Optional Short Note&lt;br&gt;+ Upload Profile Photo (Supabase Storage &amp;amp; DB)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#1E3A8A;fontSize=12;" vertex="1" parent="grp_next">
+          <mxGeometry x="420" y="205" width="310" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="C4" value="&lt;b&gt;Share Unique Short Link (/g/[new-slug])&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Native Web Share API / Copy Link&lt;br&gt;Messenger, WhatsApp, Viber, SMS&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#1E3A8A;fontSize=12;" vertex="1" parent="grp_next">
+          <mxGeometry x="30" y="205" width="310" height="95" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_C1_C2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="grp_next" source="C1" target="C2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_C2_C3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="grp_next" source="C2" target="C3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_C3_C4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="grp_next" source="C3" target="C4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_B_S1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#475569;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="B" target="S1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="635" y="220"/>
+              <mxPoint x="245" y="220"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_S8_C1" value="Taps &amp;quot;Amen, I Prayed This&amp;quot;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=2;fontColor=#065F46;fontStyle=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="S8" target="C1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="1055"/>
+              <mxPoint x="245" y="1055"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_C4_A" value="New recipient opens link" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#1D4ED8;fontStyle=1;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="C4" target="A">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="25" y="1333"/>
+              <mxPoint x="25" y="128"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="page-architecture" name="2. System Architecture">
+    <mxGraphModel dx="1400" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="760" adaptiveColors="auto">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="arch_title" value="&lt;b&gt;Christmas Gospel App — System Architecture (Next.js + Tailwind + Framer Motion + Howler.js + Supabase)&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=16;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="250" y="15" width="860" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="col_client" value="Mobile-First Next.js Client (React + Tailwind + Framer Motion)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fillColor=#F8FAFC;strokeColor=#3B82F6;fontColor=#1E3A8A;fontStyle=1;fontSize=13;startSize=34;" vertex="1" parent="1">
+          <mxGeometry x="40" y="65" width="380" height="630" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_landing" value="&lt;b&gt;GiftLanding Component&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;&amp;quot;Tap to Open Your Gift&amp;quot;&lt;br&gt;Unlocks iOS Safari &amp;amp; Android Web Audio&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#1E293B;strokeColor=#F59E0B;strokeWidth=2;fontColor=#FEF3C7;fontSize=12;" vertex="1" parent="col_client">
+          <mxGeometry x="35" y="60" width="310" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_player" value="&lt;b&gt;StoryPlayer Engine&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;8 Scenes + Progress Bar + Safe Areas (100dvh)&lt;br&gt;Auto-Advance, Tap/Swipe, Hold-to-Pause&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;fontColor=#1E293B;fontSize=12;" vertex="1" parent="col_client">
+          <mxGeometry x="35" y="200" width="310" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_audio" value="&lt;b&gt;Howler.js Audio Manager&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Ambient Soundtrack Loop + Per-Scene Voice-Over&lt;br&gt;Auto-Ducking (35% → 18%) &amp;amp; Mute/Pause Sync&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontColor=#064E3B;fontSize=12;" vertex="1" parent="col_client">
+          <mxGeometry x="35" y="345" width="310" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_creator" value="&lt;b&gt;/create Personalizer Form&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Name + Optional Note + Selfie Upload&lt;br&gt;Client-Side Compression (&amp;lt; 80 KB WebP/JPEG)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#1E3A8A;fontSize=12;" vertex="1" parent="col_client">
+          <mxGeometry x="35" y="495" width="310" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_cl_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#475569;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="col_client" source="c_landing" target="c_player">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_cl_2" value="Syncs playback" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=2;fontColor=#065F46;endArrow=block;endFill=1;startArrow=block;startFill=1;" edge="1" parent="col_client" source="c_player" target="c_audio">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="col_server" value="Next.js App Router (Vercel Edge / Serverless)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fillColor=#FAF5FF;strokeColor=#7C3AED;fontColor=#4C1D95;fontStyle=1;fontSize=13;startSize=34;" vertex="1" parent="1">
+          <mxGeometry x="490" y="65" width="380" height="630" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_home" value="&lt;b&gt;/ (Default Story Route)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Static SSR — No sender data&lt;br&gt;(Automatically skips Scene 2)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;fontColor=#1E293B;fontSize=12;" vertex="1" parent="col_server">
+          <mxGeometry x="35" y="60" width="310" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_gift" value="&lt;b&gt;/g/[slug] (Personalized Story)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Dynamic SSR — Fetches sender name, note &amp;amp; photo&lt;br&gt;Injects personalized Scene 2&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;fontColor=#1E293B;fontSize=12;" vertex="1" parent="col_server">
+          <mxGeometry x="35" y="195" width="310" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_og" value="&lt;b&gt;/g/[slug]/opengraph-image.tsx&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Dynamic Social Preview Card Generator&lt;br&gt;&amp;quot;Andrey sent you a special Christmas Gift 🎁&amp;quot;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontColor=#78350F;fontSize=12;" vertex="1" parent="col_server">
+          <mxGeometry x="35" y="340" width="310" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_api" value="&lt;b&gt;POST /api/gifts&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Validates fields &amp;amp; file size, generates 7-char slug&lt;br&gt;Uploads photo + inserts gift record&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#1E3A8A;fontSize=12;" vertex="1" parent="col_server">
+          <mxGeometry x="35" y="495" width="310" height="95" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="col_data" value="Supabase (Free Tier) &amp; Static Asset CDN" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#064E3B;fontStyle=1;fontSize=13;startSize=34;" vertex="1" parent="1">
+          <mxGeometry x="940" y="65" width="380" height="630" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_cdn" value="&lt;b&gt;Vercel Global CDN (Static Assets)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;public/audio/soundtrack.mp3 + vo-01..08.mp3&lt;br&gt;public/scenes/ (Layered 2D WebP/PNG Art)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#1E293B;strokeColor=#F59E0B;strokeWidth=2;fontColor=#FEF3C7;fontSize=12;" vertex="1" parent="col_data">
+          <mxGeometry x="35" y="60" width="310" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_db" value="&lt;b&gt;Supabase Postgres: gifts table&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;id (uuid), slug (unique), sender_name,&lt;br&gt;recipient_name, short_note, photo_url, created_at&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=2;fontColor=#064E3B;fontSize=12;" vertex="1" parent="col_data">
+          <mxGeometry x="35" y="215" width="310" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_storage" value="&lt;b&gt;Supabase Storage: sender-photos&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Public bucket storing compressed sender&lt;br&gt;profile photos served over CDN&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=2;fontColor=#064E3B;fontSize=12;" vertex="1" parent="col_data">
+          <mxGeometry x="35" y="455" width="310" height="125" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_home_land" value="SSR" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#7C3AED;strokeWidth=2;fontColor=#4C1D95;endArrow=block;endFill=1;" edge="1" parent="1" source="s_home" target="c_landing">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_gift_land" value="SSR + sender" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#7C3AED;strokeWidth=2;fontColor=#4C1D95;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="s_gift" target="c_landing">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="455" y="305"/>
+              <mxPoint x="455" y="193"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_create_api" value="POST form + photo" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=2;fontColor=#1E3A8A;endArrow=block;endFill=1;" edge="1" parent="1" source="c_creator" target="s_api">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_gift_db" value="SELECT by slug" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=2;fontColor=#065F46;endArrow=block;endFill=1;" edge="1" parent="1" source="s_gift" target="d_db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_og_db" value="Fetch metadata" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=2;fontColor=#92400E;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="s_og" target="d_db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="905" y="453"/>
+              <mxPoint x="905" y="374"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_api_db" value="INSERT gift" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=2;fontColor=#065F46;endArrow=block;endFill=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.88;entryDx=0;entryDy=0;" edge="1" parent="1" source="s_api" target="d_db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="920" y="584"/>
+              <mxPoint x="920" y="390"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_api_stor" value="Upload photo" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=2;fontColor=#065F46;endArrow=block;endFill=1;" edge="1" parent="1" source="s_api" target="d_storage">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_cdn_player" value="Streams MP3s &amp; 2D WebP layers" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#F59E0B;strokeWidth=2;dashed=1;dashPattern=6 4;fontColor=#B45309;fontStyle=1;endArrow=block;endFill=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d_cdn" target="c_landing">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1130" y="50"/>
+              <mxPoint x="230" y="50"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="page-storyboard" name="3. Storyboard (Visual Flow)">
+    <mxGraphModel dx="1600" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="920" adaptiveColors="auto">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="sb_title" value="&lt;b&gt;Mobile-First Visual Storyboard — All 8 Scenes + Bookends (Starlight Storybook Theme)&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=16;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="380" y="15" width="760" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sc0" value="&lt;b&gt;Step 0: Landing&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=10;fillColor=#0B1120;strokeColor=#F59E0B;strokeWidth=2;fontColor=#FEF3C7;fontSize=12;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="30" y="70" width="215" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc0_vis" value="&lt;b&gt;VISUALS&lt;/b&gt;&lt;br&gt;Falling snow particles + glowing animated gift box.&lt;br&gt;&lt;br&gt;&lt;i&gt;If personalized:&lt;/i&gt;&lt;br&gt;&amp;quot;A special Christmas gift from [Sender Name]&amp;quot;&lt;br&gt;&lt;br&gt;&lt;b&gt;[ Tap to Open Your Gift ]&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;strokeColor=#334155;fontColor=#F8FAFC;fontSize=11;verticalAlign=top;spacingTop=8;spacingLeft=6;spacingRight=6;" vertex="1" parent="sc0">
+          <mxGeometry x="12" y="42" width="191" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc0_aud" value="&lt;b&gt;AUDIO &amp;amp; ACTION&lt;/b&gt;&lt;br&gt;Silent until tap.&lt;br&gt;Tap unlocks Web Audio &amp;amp; fades in ambient BGM (35%)." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#F59E0B;fontColor=#FEF3C7;fontSize=10;" vertex="1" parent="sc0">
+          <mxGeometry x="12" y="250" width="191" height="76" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sc1" value="&lt;b&gt;Scene 1: Greeting&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=10;fillColor=#0B1120;strokeColor=#D97706;strokeWidth=2;fontColor=#FEF3C7;fontSize=12;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="285" y="70" width="215" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc1_vis" value="&lt;b&gt;VISUALS&lt;/b&gt;&lt;br&gt;Kinetic gold serif typography:&lt;br&gt;&lt;b&gt;&amp;quot;Merry Christmas!&amp;quot;&lt;/b&gt;&lt;br&gt;&lt;br&gt;Soft starlight sparkles + warm golden bokeh floating over midnight sky." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;strokeColor=#334155;fontColor=#F8FAFC;fontSize=11;verticalAlign=top;spacingTop=8;spacingLeft=6;spacingRight=6;" vertex="1" parent="sc1">
+          <mxGeometry x="12" y="42" width="191" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc1_aud" value="&lt;b&gt;AUDIO &amp;amp; PACING&lt;/b&gt;&lt;br&gt;BGM ducks to 18%.&lt;br&gt;vo-01-greeting.mp3 plays.&lt;br&gt;Auto-advances on finish." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#D97706;fontColor=#FEF3C7;fontSize=10;" vertex="1" parent="sc1">
+          <mxGeometry x="12" y="250" width="191" height="76" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sc2" value="&lt;b&gt;Scene 2: Sender (Optional)&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=10;fillColor=#2A0E12;strokeColor=#EF4444;strokeWidth=2;dashed=1;dashPattern=6 4;fontColor=#FECACA;fontSize=12;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="540" y="70" width="215" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc2_vis" value="&lt;b&gt;VISUALS (If Personalized)&lt;/b&gt;&lt;br&gt;Circular sender profile photo with golden halo ring animation.&lt;br&gt;&lt;br&gt;&amp;quot;[Name] sent you this because you are very special to them.&amp;quot;&lt;br&gt;+ Optional personal note card." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#450A0A;strokeColor=#991B1B;fontColor=#FEF2F2;fontSize=11;verticalAlign=top;spacingTop=8;spacingLeft=6;spacingRight=6;" vertex="1" parent="sc2">
+          <mxGeometry x="12" y="42" width="191" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc2_aud" value="&lt;b&gt;AUDIO &amp;amp; BRANCH&lt;/b&gt;&lt;br&gt;Universal vo-02-sender.mp3.&lt;br&gt;&lt;i&gt;Skipped automatically if no sender data in URL.&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7F1D1D;strokeColor=#EF4444;fontColor=#FECACA;fontSize=10;" vertex="1" parent="sc2">
+          <mxGeometry x="12" y="250" width="191" height="76" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sc3" value="&lt;b&gt;Scene 3: Birth of Jesus ★&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=10;fillColor=#0B1120;strokeColor=#F59E0B;strokeWidth=3;fontColor=#FDE68A;fontSize=12;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="795" y="70" width="215" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc3_vis" value="&lt;b&gt;HERO 2D LAYERED SCENE&lt;/b&gt;&lt;br&gt;3 WebP/PNG layers:&lt;br&gt;1. Starry Bethlehem sky&lt;br&gt;2. Stable silhouette (parallax)&lt;br&gt;3. Glowing manger foreground&lt;br&gt;&lt;br&gt;Gentle Ken Burns zoom + warm pulsing light." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#F59E0B;fontColor=#FEF3C7;fontSize=11;verticalAlign=top;spacingTop=8;spacingLeft=6;spacingRight=6;" vertex="1" parent="sc3">
+          <mxGeometry x="12" y="42" width="191" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc3_aud" value="&lt;b&gt;AUDIO &amp;amp; PACING&lt;/b&gt;&lt;br&gt;vo-03-birth.mp3 plays.&lt;br&gt;Auto-advances on finish." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#F59E0B;fontColor=#FEF3C7;fontSize=10;" vertex="1" parent="sc3">
+          <mxGeometry x="12" y="250" width="191" height="76" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sc4" value="&lt;b&gt;Scene 4: The Reason&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=10;fillColor=#0B1120;strokeColor=#D97706;strokeWidth=2;fontColor=#FEF3C7;fontSize=12;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="70" width="215" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc4_vis" value="&lt;b&gt;VISUALS&lt;/b&gt;&lt;br&gt;Crossfade from Star of Bethlehem.&lt;br&gt;&lt;br&gt;Animated text reveal:&lt;br&gt;&amp;quot;The true reason we celebrate Christmas — the birth of Jesus.&amp;quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;strokeColor=#334155;fontColor=#F8FAFC;fontSize=11;verticalAlign=top;spacingTop=8;spacingLeft=6;spacingRight=6;" vertex="1" parent="sc4">
+          <mxGeometry x="12" y="42" width="191" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc4_aud" value="&lt;b&gt;AUDIO &amp;amp; PACING&lt;/b&gt;&lt;br&gt;vo-04-reason.mp3 plays.&lt;br&gt;Auto-advances on finish." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#D97706;fontColor=#FEF3C7;fontSize=10;" vertex="1" parent="sc4">
+          <mxGeometry x="12" y="250" width="191" height="76" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sc5" value="&lt;b&gt;Scene 5: Perfect Gift&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=10;fillColor=#0B1120;strokeColor=#D97706;strokeWidth=2;fontColor=#FEF3C7;fontSize=12;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="1305" y="70" width="215" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc5_vis" value="&lt;b&gt;VISUALS&lt;/b&gt;&lt;br&gt;Warm golden light rays transitioning from manger glow into a radiant gift motif.&lt;br&gt;&lt;br&gt;&amp;quot;He is the Perfect Gift that the whole world received.&amp;quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;strokeColor=#334155;fontColor=#F8FAFC;fontSize=11;verticalAlign=top;spacingTop=8;spacingLeft=6;spacingRight=6;" vertex="1" parent="sc5">
+          <mxGeometry x="12" y="42" width="191" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc5_aud" value="&lt;b&gt;AUDIO &amp;amp; PACING&lt;/b&gt;&lt;br&gt;vo-05-perfect-gift.mp3 plays.&lt;br&gt;Auto-advances on finish." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#D97706;fontColor=#FEF3C7;fontSize=10;" vertex="1" parent="sc5">
+          <mxGeometry x="12" y="250" width="191" height="76" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sc6" value="&lt;b&gt;Scene 6: Eternal Life&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=10;fillColor=#0B1120;strokeColor=#D97706;strokeWidth=2;fontColor=#FEF3C7;fontSize=12;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="150" y="510" width="215" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc6_vis" value="&lt;b&gt;VISUALS&lt;/b&gt;&lt;br&gt;Ethereal golden particles rising upward + crisp scripture accent (John 3:16 / Rom 6:23).&lt;br&gt;&lt;br&gt;&amp;quot;He Himself is giving us a Gift — the Gift of Eternal Life.&amp;quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;strokeColor=#334155;fontColor=#F8FAFC;fontSize=11;verticalAlign=top;spacingTop=8;spacingLeft=6;spacingRight=6;" vertex="1" parent="sc6">
+          <mxGeometry x="12" y="42" width="191" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc6_aud" value="&lt;b&gt;AUDIO &amp;amp; PACING&lt;/b&gt;&lt;br&gt;vo-06-eternal-life.mp3 plays.&lt;br&gt;Auto-advances on finish." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#D97706;fontColor=#FEF3C7;fontSize=10;" vertex="1" parent="sc6">
+          <mxGeometry x="12" y="250" width="191" height="76" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sc7" value="&lt;b&gt;Scene 7: Receive It&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=10;fillColor=#0B1120;strokeColor=#D97706;strokeWidth=2;fontColor=#FEF3C7;fontSize=12;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="415" y="510" width="215" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc7_vis" value="&lt;b&gt;VISUALS&lt;/b&gt;&lt;br&gt;Soft 2D illustrated open hands / glowing heart.&lt;br&gt;&lt;br&gt;&amp;quot;All we need to do is receive it.&amp;quot;&lt;br&gt;&lt;br&gt;Calm, unhurried breath before prayer." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;strokeColor=#334155;fontColor=#F8FAFC;fontSize=11;verticalAlign=top;spacingTop=8;spacingLeft=6;spacingRight=6;" vertex="1" parent="sc7">
+          <mxGeometry x="12" y="42" width="191" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc7_aud" value="&lt;b&gt;AUDIO &amp;amp; PACING&lt;/b&gt;&lt;br&gt;vo-07-receive.mp3 plays.&lt;br&gt;Auto-advances to Prayer." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#D97706;fontColor=#FEF3C7;fontSize=10;" vertex="1" parent="sc7">
+          <mxGeometry x="12" y="250" width="191" height="76" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sc8" value="&lt;b&gt;Scene 8: Prayer of Salvation&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=10;fillColor=#064E3B;strokeColor=#10B981;strokeWidth=3;fontColor=#D1FAE5;fontSize=12;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="680" y="510" width="215" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc8_vis" value="&lt;b&gt;INTERACTIVE PRAYER&lt;/b&gt;&lt;br&gt;Prayer lines highlight softly one-by-one in sync with your voice-over.&lt;br&gt;&lt;br&gt;Auto-advance pauses here.&lt;br&gt;&lt;b&gt;[ Amen, I Prayed This ]&lt;/b&gt;&lt;br&gt;(plus subtle Replay link)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#065F46;strokeColor=#34D399;fontColor=#ECFDF5;fontSize=11;verticalAlign=top;spacingTop=8;spacingLeft=6;spacingRight=6;" vertex="1" parent="sc8">
+          <mxGeometry x="12" y="42" width="191" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc8_aud" value="&lt;b&gt;AUDIO &amp;amp; ACTION&lt;/b&gt;&lt;br&gt;vo-08-prayer.mp3 plays.&lt;br&gt;BGM swells warmly at end.&lt;br&gt;Waits for user tap." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#047857;strokeColor=#10B981;fontColor=#D1FAE5;fontSize=10;" vertex="1" parent="sc8">
+          <mxGeometry x="12" y="250" width="191" height="76" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sc9" value="&lt;b&gt;Step 9: Celebration&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=10;fillColor=#064E3B;strokeColor=#10B981;strokeWidth=2;fontColor=#D1FAE5;fontSize=12;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="945" y="510" width="215" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc9_vis" value="&lt;b&gt;CELEBRATION &amp;amp; NEXT STEPS&lt;/b&gt;&lt;br&gt;Gentle golden starlight burst.&lt;br&gt;Warm welcome + Bible App / Reading Plan link + Replay.&lt;br&gt;&lt;br&gt;&lt;b&gt;[ Send This Gift to Someone You Love ]&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#065F46;strokeColor=#34D399;fontColor=#ECFDF5;fontSize=11;verticalAlign=top;spacingTop=8;spacingLeft=6;spacingRight=6;" vertex="1" parent="sc9">
+          <mxGeometry x="12" y="42" width="191" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc9_aud" value="&lt;b&gt;AUDIO &amp;amp; ACTION&lt;/b&gt;&lt;br&gt;Ambient soundtrack plays softly.&lt;br&gt;Primary CTA opens /create." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#047857;strokeColor=#10B981;fontColor=#D1FAE5;fontSize=10;" vertex="1" parent="sc9">
+          <mxGeometry x="12" y="250" width="191" height="76" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sc10" value="&lt;b&gt;Step 10: /create Share&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=10;fillColor=#1E3A8A;strokeColor=#3B82F6;strokeWidth=2;fontColor=#DBEAFE;fontSize=12;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="510" width="215" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc10_vis" value="&lt;b&gt;PERSONALIZER FORM&lt;/b&gt;&lt;br&gt;1. Your Name&lt;br&gt;2. Optional Short Note&lt;br&gt;3. Optional Profile Photo (live preview + auto-compress)&lt;br&gt;&lt;br&gt;&lt;b&gt;[ Create &amp;amp; Share Link ]&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E40AF;strokeColor=#60A5FA;fontColor=#EFF6FF;fontSize=11;verticalAlign=top;spacingTop=8;spacingLeft=6;spacingRight=6;" vertex="1" parent="sc10">
+          <mxGeometry x="12" y="42" width="191" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc10_aud" value="&lt;b&gt;OUTPUT&lt;/b&gt;&lt;br&gt;Generates /g/[slug].&lt;br&gt;1-tap Web Share API / Copy Link with Dynamic OG Preview." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1D4ED8;strokeColor=#93C5FD;fontColor=#DBEAFE;fontSize=10;" vertex="1" parent="sc10">
+          <mxGeometry x="12" y="250" width="191" height="76" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sb_e01" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="sc0" target="sc1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="sb_e12" value="If personalized" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#DC2626;strokeWidth=2;fontColor=#991B1B;fontStyle=1;endArrow=block;endFill=1;" edge="1" parent="1" source="sc1" target="sc2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="sb_e13" value="If no sender (skip Scene 2)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B45309;strokeWidth=2;dashed=1;dashPattern=6 4;fontColor=#92400E;fontStyle=1;endArrow=block;endFill=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sc1" target="sc3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="392" y="48"/>
+              <mxPoint x="902" y="48"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sb_e23" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="sc2" target="sc3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="sb_e34" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="sc3" target="sc4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="sb_e45" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="sc4" target="sc5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="sb_e56" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sc5" target="sc6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1412" y="455"/>
+              <mxPoint x="257" y="455"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sb_e67" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="sc6" target="sc7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="sb_e78" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10B981;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="sc7" target="sc8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="sb_e89" value="Amen" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10B981;strokeWidth=2;fontColor=#065F46;fontStyle=1;endArrow=block;endFill=1;" edge="1" parent="1" source="sc8" target="sc9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="sb_e910" value="Share" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=2;fontColor=#1E3A8A;fontStyle=1;endArrow=block;endFill=1;" edge="1" parent="1" source="sc9" target="sc10">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="page-roadmap" name="4. 10-Day Roadmap">
+    <mxGraphModel dx="1520" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="860" adaptiveColors="auto">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="rm_title" value="&lt;b&gt;10-Day Christmas Shipping Roadmap (Dec 15 – Dec 24, 2026) — Target Launch Before Christmas&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=16;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="340" y="20" width="800" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="rm_phase1" value="Phase 1: Foundation, Audio Engine, Core Story &amp; 2D Art (Days 1–5)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;fontStyle=1;fontSize=13;startSize=32;" vertex="1" parent="1">
+          <mxGeometry x="30" y="70" width="1420" height="330" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d1" value="&lt;b&gt;Day 1 (Dec 15) — DONE ✓&lt;/b&gt;&lt;br&gt;&lt;b&gt;Scaffold &amp;amp; Codex Setup&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• AGENTS.md + docs/&lt;br&gt;• Next.js 15 + Tailwind v4&lt;br&gt;• Framer Motion + Howler&lt;br&gt;• Starlight Storybook tokens&lt;br&gt;• GiftLanding &amp;amp; StoryPlayer&lt;br&gt;• ?demoSender= preview&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=3;fontColor=#064E3B;fontSize=12;verticalAlign=top;spacingTop=10;spacingLeft=8;spacingRight=8;" vertex="1" parent="rm_phase1">
+          <mxGeometry x="25" y="55" width="240" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="d2" value="&lt;b&gt;Day 2 (Dec 16) — DONE ✓&lt;/b&gt;&lt;br&gt;&lt;b&gt;Audio Engine &amp;amp; Script&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• Final 8-scene spoken script&lt;br&gt;• Universal Scene 2 phrasing&lt;br&gt;• src/lib/audioManager.ts&lt;br&gt;• BGM ducking (35% → 18%)&lt;br&gt;• Whisper caption pipeline&lt;br&gt;• 9 placeholder MP3s (&amp;lt;240KB)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=3;fontColor=#064E3B;fontSize=12;verticalAlign=top;spacingTop=10;spacingLeft=8;spacingRight=8;" vertex="1" parent="rm_phase1">
+          <mxGeometry x="305" y="55" width="240" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="d3" value="&lt;b&gt;Day 3 (Dec 17) — DONE ✓&lt;/b&gt;&lt;br&gt;&lt;b&gt;Core Scenes (1, 2, 4–7)&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• Scene 1–2 &amp;amp; 4–7 SVG scenes&lt;br&gt;• Sender halo &amp;amp; Romans 6:23 card&lt;br&gt;• Open-hands &amp;amp; radiant gift&lt;br&gt;• Upper live-caption zone&lt;br&gt;• Horizontal swipe navigation&lt;br&gt;• Reduced-motion support&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=3;fontColor=#064E3B;fontSize=12;verticalAlign=top;spacingTop=10;spacingLeft=8;spacingRight=8;" vertex="1" parent="rm_phase1">
+          <mxGeometry x="585" y="55" width="240" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="d4" value="&lt;b&gt;Day 4 (Dec 18)&lt;/b&gt;&lt;br&gt;&lt;b&gt;Hero Scene 3 &amp;amp; 2D Art&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• Layered 2D Nativity art&lt;br&gt;• nativity-sky / stable / manger&lt;br&gt;• 3-layer Framer Motion parallax&lt;br&gt;• Pulsing Star &amp;amp; manger glow&lt;br&gt;• WebP optimization &amp;amp; preload&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=2;fontColor=#78350F;fontSize=12;verticalAlign=top;spacingTop=10;spacingLeft=8;spacingRight=8;" vertex="1" parent="rm_phase1">
+          <mxGeometry x="865" y="55" width="240" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="d5" value="&lt;b&gt;Day 5 (Dec 19)&lt;/b&gt;&lt;br&gt;&lt;b&gt;Prayer &amp;amp; Celebration&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• Scene 8 line-by-line prayer&lt;br&gt;• &amp;quot;Amen, I Prayed This&amp;quot; CTA&lt;br&gt;• CelebrationScreen.tsx&lt;br&gt;• Bible reading next steps&lt;br&gt;• &amp;quot;Send This Gift&amp;quot; CTA&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#ECFDF5;strokeColor=#10B981;strokeWidth=2;fontColor=#064E3B;fontSize=12;verticalAlign=top;spacingTop=10;spacingLeft=8;spacingRight=8;" vertex="1" parent="rm_phase1">
+          <mxGeometry x="1145" y="55" width="240" height="240" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="rm_e12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="rm_phase1" source="d1" target="d2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rm_e23" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="rm_phase1" source="d2" target="d3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rm_e34" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="rm_phase1" source="d3" target="d4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rm_e45" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B45309;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="rm_phase1" source="d4" target="d5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="rm_phase2" value="Phase 2: Voice-Over + Whisper Captions, Supabase Sharing, Deployment &amp; Launch (Days 6–10)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fillColor=#F0F9FF;strokeColor=#2563EB;fontColor=#1E3A8A;fontStyle=1;fontSize=13;startSize=32;" vertex="1" parent="1">
+          <mxGeometry x="30" y="460" width="1420" height="330" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d6" value="&lt;b&gt;Day 6 (Dec 20)&lt;/b&gt;&lt;br&gt;&lt;b&gt;Voice-Over &amp;amp; Whisper&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• Record 8 voice-over clips&lt;br&gt;• Adobe Podcast Enhance&lt;br&gt;• Offline Whisper timestamps&lt;br&gt;• Export captions/prayer JSON&lt;br&gt;• Add royalty-free BGM MP3&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#1E3A8A;fontSize=12;verticalAlign=top;spacingTop=10;spacingLeft=8;spacingRight=8;" vertex="1" parent="rm_phase2">
+          <mxGeometry x="25" y="55" width="240" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="d7" value="&lt;b&gt;Day 7 (Dec 21)&lt;/b&gt;&lt;br&gt;&lt;b&gt;Supabase Personalizer&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• Create Supabase project&lt;br&gt;• gifts table + sender-photos&lt;br&gt;• /create form + compression&lt;br&gt;• POST /api/gifts + short slug&lt;br&gt;• /g/[slug] SSR + Web Share&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#1E3A8A;fontSize=12;verticalAlign=top;spacingTop=10;spacingLeft=8;spacingRight=8;" vertex="1" parent="rm_phase2">
+          <mxGeometry x="305" y="55" width="240" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="d8" value="&lt;b&gt;Day 8 (Dec 22)&lt;/b&gt;&lt;br&gt;&lt;b&gt;OG Previews &amp;amp; Deploy&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• /g/[slug]/opengraph-image&lt;br&gt;• Deploy to Vercel (HTTPS)&lt;br&gt;• Configure Supabase env vars&lt;br&gt;• Test Messenger, WhatsApp,&lt;br&gt;  Viber &amp;amp; iMessage cards&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#1E3A8A;fontSize=12;verticalAlign=top;spacingTop=10;spacingLeft=8;spacingRight=8;" vertex="1" parent="rm_phase2">
+          <mxGeometry x="585" y="55" width="240" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="d9" value="&lt;b&gt;Day 9 (Dec 23)&lt;/b&gt;&lt;br&gt;&lt;b&gt;Real-Device Mobile QA&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• Real iOS Safari &amp;amp; Android&lt;br&gt;• 4G/5G audio &amp;amp; art preload&lt;br&gt;• Safe-area &amp;amp; notch checks&lt;br&gt;• Full viral share loop QA&lt;br&gt;• Final polish &amp;amp; loading states&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontColor=#78350F;fontSize=12;verticalAlign=top;spacingTop=10;spacingLeft=8;spacingRight=8;" vertex="1" parent="rm_phase2">
+          <mxGeometry x="865" y="55" width="240" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="d10" value="&lt;b&gt;Day 10 (Dec 24) 🎄&lt;/b&gt;&lt;br&gt;&lt;b&gt;Christmas Eve Launch&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• Send first personalized links&lt;br&gt;  to friends &amp;amp; family&lt;br&gt;• Verify shares &amp;amp; analytics&lt;br&gt;• Ready for Christmas Day!&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1E293B;strokeColor=#F59E0B;strokeWidth=3;fontColor=#FEF3C7;fontSize=12;verticalAlign=top;spacingTop=10;spacingLeft=8;spacingRight=8;" vertex="1" parent="rm_phase2">
+          <mxGeometry x="1145" y="55" width="240" height="240" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="rm_e67" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="rm_phase2" source="d6" target="d7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rm_e78" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="rm_phase2" source="d7" target="d8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rm_e89" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="rm_phase2" source="d8" target="d9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rm_e910" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#F59E0B;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="rm_phase2" source="d9" target="d10">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="rm_e56" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10B981;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d5" target="d6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1295" y="430"/>
+              <mxPoint x="175" y="430"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,118 @@
+{
+  "1": [
+    {
+      "text": "Merry Christmas! Take a quiet moment with me.",
+      "startMs": 0,
+      "endMs": 2400
+    },
+    {
+      "text": "There is a special gift waiting here for you.",
+      "startMs": 2400,
+      "endMs": 5000
+    }
+  ],
+  "2": [
+    {
+      "text": "Someone sent you this gift because you are very special to them.",
+      "startMs": 0,
+      "endMs": 3000
+    },
+    {
+      "text": "They wanted to remind you of the greatest gift of all.",
+      "startMs": 3000,
+      "endMs": 6000
+    }
+  ],
+  "3": [
+    {
+      "text": "Over two thousand years ago, under a starry Bethlehem sky,",
+      "startMs": 0,
+      "endMs": 2000
+    },
+    {
+      "text": "God stepped into our world as a newborn baby,",
+      "startMs": 2000,
+      "endMs": 4000
+    },
+    {
+      "text": "lying in a humble manger.",
+      "startMs": 4000,
+      "endMs": 6000
+    }
+  ],
+  "4": [
+    {
+      "text": "Behind every light and celebration is the true reason for Christmas:",
+      "startMs": 0,
+      "endMs": 2500
+    },
+    {
+      "text": "the birth of Jesus Christ, our Savior.",
+      "startMs": 2500,
+      "endMs": 5000
+    }
+  ],
+  "5": [
+    {
+      "text": "Before any gift under a tree, God gave us Jesus —",
+      "startMs": 0,
+      "endMs": 2500
+    },
+    {
+      "text": "the Perfect Gift the whole world received.",
+      "startMs": 2500,
+      "endMs": 5000
+    }
+  ],
+  "6": [
+    {
+      "text": "Because God loved us so deeply, Jesus came to rescue us.",
+      "startMs": 0,
+      "endMs": 2000
+    },
+    {
+      "text": "Through His cross and resurrection,",
+      "startMs": 2000,
+      "endMs": 4000
+    },
+    {
+      "text": "He Himself is giving us the free Gift of Eternal Life.",
+      "startMs": 4000,
+      "endMs": 6000
+    }
+  ],
+  "7": [
+    {
+      "text": "A gift is yours when you open your heart and take it.",
+      "startMs": 0,
+      "endMs": 2500
+    },
+    {
+      "text": "All we need to do is believe and receive it.",
+      "startMs": 2500,
+      "endMs": 5000
+    }
+  ],
+  "8": [
+    {
+      "text": "Lord Jesus, thank You for coming into this world for me.",
+      "startMs": 0,
+      "endMs": 2000
+    },
+    {
+      "text": "I believe You are the Son of God, and that You died and rose again so I could be forgiven.",
+      "startMs": 2000,
+      "endMs": 4000
+    },
+    {
+      "text": "Right now, I open my heart and receive Your free gift of eternal life.",
+      "startMs": 4000,
+      "endMs": 6000
+    },
+    {
+      "text": "Be my Savior and my Lord, today and forever. Amen.",
+      "startMs": 6000,
+      "endMs": 8000
+    }
+  ]
+}
