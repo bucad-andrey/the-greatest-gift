@@ -25,7 +25,7 @@ flowchart TD
     S1["Scene 1: Greeting<br/>'Merry Christmas!'<br/>Kinetic Gold Typography + Starlight/Snow"]
     D1{"Personalized link<br/>with sender data?"}
     S2["Scene 2 (Optional): Sender Tribute<br/>Circular Sender Photo + Halo + Note<br/>(Universal Voice-Over)"]
-    S3["Scene 3: The Birth of Jesus ★<br/>Hero 3-Layer 2D Parallax Nativity<br/>Starry Sky + Stable + Glowing Manger"]
+    S3["Scene 3: The Birth of Jesus ★<br/>17-layer Nativity<br/>Star → Shepherds → Jesus → Wise Men → Panorama"]
     S4["Scene 4: The Reason for Christmas<br/>Star of Bethlehem Rays + Ridge Silhouette"]
     S5["Scene 5: The Perfect Gift<br/>Radiant Crimson & Gold Gift + Light Rays"]
     S6["Scene 6: The Gift of Eternal Life<br/>Rising Embers + Romans 6:23b / John 3:16"]
@@ -56,7 +56,7 @@ flowchart TD
 | **0** | **Landing (`GiftLanding`)** | Falling snow + spring-animated gift box (*"A special Christmas gift from [Sender]"* when personalized). | Silent until tap; tap unlocks Web Audio & fades in BGM (`35%`). |
 | **1** | **Merry Christmas** | Kinetic Playfair Display heading, golden bokeh orbs, and 8-point Starlight SVG emblem. | BGM ducks to `18%`; `vo-01-greeting.mp3` plays & auto-advances. |
 | **2** | **Sender Tribute *(Optional)*** | Skipped if no sender data. Circular portrait with rotating golden halo, initials fallback, *"From [Name]"* badge, optional note card. | Universal `vo-02-sender.mp3` plays. |
-| **3** | **The Birth of Jesus** | **Hero 2D Layered Scene (Day 4)**: 3-layer parallax Nativity (Bethlehem sky, stable silhouette, glowing manger foreground). | `vo-03-birth.mp3` plays. |
+| **3** | **The Birth of Jesus** | **Hero 2D Layered Scene (Day 4)**: 16 separated Nativity SVGs / 17 ordered layers with 12-second, five-shot camera sequence (`Star → Shepherds → Jesus → Wise Men → Panorama`), parallax depth, and ambient Star/manger/angel motion. | `vo-03-birth.mp3` plays. |
 | **4** | **The Reason for Christmas** | Animated Star of Bethlehem radial light beams over a Bethlehem ridge silhouette. | `vo-04-reason.mp3` plays. |
 | **5** | **The Perfect Gift** | Animated Radiant Gift SVG (crimson box, golden ribbon & bow) with rotating light rays & sparkles. | `vo-05-perfect-gift.mp3` plays. |
 | **6** | **The Gift of Eternal Life** | Rising golden embers + illuminated Scripture card (*Romans 6:23b* & *John 3:16*). | `vo-06-eternal-life.mp3` plays. |
@@ -74,7 +74,7 @@ flowchart TD
 - [x] **Day 1 (Dec 15) — Project Scaffold, Design System & Codex Onboarding**: Next.js 15 + Tailwind v4 + Framer Motion + Howler.js scaffold, Starlight Storybook tokens, `100dvh` mobile `StoryPlayer` shell, `GiftLanding`, `SnowfallCanvas`, `AGENTS.md`, and `docs/`.
 - [x] **Day 2 (Dec 16) — Audio Engine, Spoken Script & Whisper Pipeline**: 8-scene English + Taglish script (`docs/SCRIPT.md`), Howler.js `audioManager.ts` with tap-to-unlock & BGM ducking (`35%` → `18%`), 9 synthesized placeholder MP3s, `src/data/transcripts.json`, `scripts/import-whisper.mjs`, and `visibilitychange` auto-pause.
 - [x] **Day 3 (Dec 17) — Core Scenes (1, 2, 4, 5, 6, 7), Top Captions & Swipe Polish**: 6 animated SVG/Framer Motion scene components, upper readable live-caption bar below the HUD, and horizontal swipe navigation honoring the Scene 8 Prayer Gate.
-- [ ] **Day 4 (Dec 18) — Hero Scene 3 (Birth of Jesus) & 2D Layered Art**: Layered 2D Nativity WebP/PNG assets in `public/scenes/` and 3-layer parallax `Scene3Birth.tsx`.
+- [x] **Day 4 (Dec 18) — Hero Scene 3 (Birth of Jesus) & 2D Layered Art**: 16 separated Nativity SVGs / 17 layers in `public/scenes/nativity/`, `nativityAssets.ts` + `nativityChoreography.ts`, [12-second, five-shot sequence](docs/sessions/day4-cinematic-nativity.md) in `Scene3Birth.tsx`, and `preloadNativityAssets()` on gift open.
 - [ ] **Day 5 (Dec 19) — Scene 8 (Prayer of Salvation) & Celebration Screen**: Dedicated `Scene8Prayer.tsx` and full `CelebrationScreen.tsx` with next steps & share CTA.
 - [ ] **Day 6 (Dec 20) — Voice-Over Recording & Whisper Timestamps**: Record final 8 voice-over clips, enhance with Adobe Podcast Enhance, run offline Whisper to generate exact `src/data/transcripts.json` timings, and add royalty-free soundtrack.
 - [ ] **Day 7 (Dec 21) — Supabase Personalizer (`/create` & `/g/[slug]`)**: Supabase `gifts` table + `sender-photos` bucket, client-side photo compression (`< 80 KB`), `POST /api/gifts`, and Web Share API.
@@ -117,13 +117,14 @@ npm.cmd run build
 node --experimental-strip-types --test tests/day1.test.mjs
 node --experimental-strip-types --test tests/day2.test.mjs
 node --experimental-strip-types --test tests/day3.test.mjs
+node --experimental-strip-types --test tests/day4.test.mjs
 ```
 
 ---
 
 ## Project Documentation & Living Diagrams
 
-- **[christmas-gospel-flow.drawio](./christmas-gospel-flow.drawio)** — Editable 4-tab master diagram (`1. User Flow`, `2. System Architecture`, `3. Storyboard (Visual Flow)`, `4. 10-Day Roadmap`)
+- **[christmas-gospel-flow.drawio](./christmas-gospel-flow.drawio)** — Editable 5-tab master diagram (`1. User Flow`, `2. System Architecture`, `3. Storyboard (Visual Flow)`, `4. 10-Day Roadmap`, `5. Scene 3 Shot Storyboard`)
 - **[AGENTS.md](./AGENTS.md)** — Shared engineering guide & invariants for AI coding agents (Codex / Antigravity) and collaborators
 - **[docs/ROADMAP.md](./docs/ROADMAP.md)** — Detailed day-by-day task checklist
 - **[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)** — 3-tier system architecture, Supabase schema, and asset conventions

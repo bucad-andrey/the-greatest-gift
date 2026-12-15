@@ -114,10 +114,10 @@ create index idx_gifts_slug on public.gifts (slug);
 - **Day 1 Guardrail**: Audio files are introduced on Day 2/Day 6; Day 1 performs Web Audio unlock without fetching `/audio/*.mp3` so zero 404 requests occur.
 
 ### 2D Layered Art (`public/scenes/`)
-- **Primary Craft Focus (Scene 3 — Birth of Jesus)**: 3 separate transparent WebP/PNG layers animated with Framer Motion for a 2.5D parallax storybook effect:
-  - `public/scenes/nativity-sky.webp` (back layer: Bethlehem night sky + pulsing Star)
-  - `public/scenes/nativity-stable.webp` (mid layer: silhouettes & stable walls with subtle parallax drift)
-  - `public/scenes/nativity-manger.webp` (foreground layer: glowing manger with radiant light pulse)
+- **Scene 3 — The Birth of Jesus** uses 16 SVG files in `public/scenes/nativity/`. The 17 registered layers share an 800 × 500 coordinate system. The six angels use mirrored sprite groups. The stable, light, family and Wise Men share a depth to stay aligned.
+  - Opening the gift preloads the assets. The manifest and preview describe static groups. The registry schedules each reveal independently.
+  - The player supplies normalized progress from the voice track or a 12-second fallback. The camera interpolates scale and horizontal and vertical offsets with cubic easing. Side figures fade out for the manger close-up and return for the wide shot. See the [shot timings](sessions/day4-cinematic-nativity.md).
+  - Progress drives the title, subtitle, layer entrances and camera. CSS pauses floating and breathing effects with playback. Reduced motion displays the complete panorama immediately.
 - **Supporting Scenes**: Cohesive Bethlehem Midnight & Starlight Gold storybook layers for Scenes 5–7; code-driven starlight, snow particles (`SnowfallCanvas`), and kinetic serif typography for Scenes 1, 2, 4, and 8.
 
 ---
@@ -129,7 +129,7 @@ create index idx_gifts_slug on public.gifts (slug);
 | **0** | **Gift Landing** (`"Tap to Open Your Gift"`) | Gentle falling snow + twinkling stars + spring-animated glowing gift box (Starlight Gold & Christmas Crimson). Personalized: *"A special Christmas gift from **{Sender Name}**"*; Default: *"A Special Christmas Gift For You"*. | **Silent until tap.** Tap unlocks mobile Web Audio and fades in `soundtrack.mp3` (35% vol). |
 | **1** | **Merry Christmas Greeting** | Kinetic gold serif typography *"Merry Christmas"* emerging with soft starlight sparkles & warm bokeh. | Soundtrack ducks to 18%; `vo-01-greeting.mp3` plays. Auto-advances on finish. |
 | **2** | **Sender Tribute *(Optional)*** | **Skipped cleanly if no sender data.** Circular animated portrait of sender with golden halo ring (or initials fallback) + universal tribute copy + optional personal note card. | Universal `vo-02-sender.mp3` plays (*"Someone sent you this gift because you are very special to them."*). |
-| **3** | **The Birth of Jesus** *(Hero 2.5D Scene)* | 3 layered illustrations (`nativity-sky`, `nativity-stable`, `nativity-manger`) with slow parallax drift, pulsing Star of Bethlehem, and radiant manger glow. | `vo-03-birth.mp3` plays. |
+| **3** | **The Birth of Jesus** *(Hero 2.5D Scene)* | 17 layers reveal the star, shepherds, Holy Family, Wise Men and full panorama. | `vo-03-birth.mp3` plays. |
 | **4** | **The Reason for Christmas** | Smooth crossfade from the Star of Bethlehem; animated serif reveal: *"The true reason we celebrate Christmas — the birth of Jesus."* | `vo-04-reason.mp3` plays. |
 | **5** | **The Perfect Gift** | Warm golden light rays transitioning from manger radiance into a wrapped-in-light motif: *"He is the Perfect Gift the whole world received."* | `vo-05-perfect-gift.mp3` plays. |
 | **6** | **The Gift of Eternal Life** | Ethereal light particles rising upward with crisp Scripture reference (*John 3:16 · Romans 6:23*): *"He Himself is giving us a Gift — the Gift of Eternal Life."* | `vo-06-eternal-life.mp3` plays. |

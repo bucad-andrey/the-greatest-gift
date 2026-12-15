@@ -1,4 +1,4 @@
-<mxfile host="app.diagrams.net" modified="2026-12-14T14:36:00.000Z" agent="Antigravity" version="24.7.17" pages="4">
+<mxfile host="app.diagrams.net" modified="2026-12-15T14:15:00.000Z" agent="Antigravity" version="24.7.17" pages="5">
   <diagram id="page-user-flow" name="1. User Flow">
     <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="1520" adaptiveColors="auto">
       <root>
@@ -436,7 +436,7 @@
         <mxCell id="d3" value="&lt;b&gt;Day 3 (Dec 17) — DONE ✓&lt;/b&gt;&lt;br&gt;&lt;b&gt;Core Scenes (1, 2, 4–7)&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• Scene 1–2 &amp;amp; 4–7 SVG scenes&lt;br&gt;• Sender halo &amp;amp; Romans 6:23 card&lt;br&gt;• Open-hands &amp;amp; radiant gift&lt;br&gt;• Upper live-caption zone&lt;br&gt;• Horizontal swipe navigation&lt;br&gt;• Reduced-motion support&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=3;fontColor=#064E3B;fontSize=12;verticalAlign=top;spacingTop=10;spacingLeft=8;spacingRight=8;" vertex="1" parent="rm_phase1">
           <mxGeometry x="585" y="55" width="240" height="240" as="geometry"/>
         </mxCell>
-        <mxCell id="d4" value="&lt;b&gt;Day 4 (Dec 18)&lt;/b&gt;&lt;br&gt;&lt;b&gt;Hero Scene 3 &amp;amp; 2D Art&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• Layered 2D Nativity art&lt;br&gt;• nativity-sky / stable / manger&lt;br&gt;• 3-layer Framer Motion parallax&lt;br&gt;• Pulsing Star &amp;amp; manger glow&lt;br&gt;• WebP optimization &amp;amp; preload&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=2;fontColor=#78350F;fontSize=12;verticalAlign=top;spacingTop=10;spacingLeft=8;spacingRight=8;" vertex="1" parent="rm_phase1">
+        <mxCell id="d4" value="&lt;b&gt;Day 4 (Dec 18) — DONE ✓&lt;/b&gt;&lt;br&gt;&lt;b&gt;Hero Scene 3 &amp;amp; 2D Art&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• 16 Nativity SVGs / 17 layers&lt;br&gt;• 5 shots in 12 seconds&lt;br&gt;• Depth parallax &amp;amp; 800:500 frame&lt;br&gt;• Ambient angels, star &amp;amp; manger&lt;br&gt;• preloadNativityAssets() on tap&lt;br&gt;• Pure math &amp;amp; day4.test.mjs&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=3;fontColor=#064E3B;fontSize=12;verticalAlign=top;spacingTop=10;spacingLeft=8;spacingRight=8;" vertex="1" parent="rm_phase1">
           <mxGeometry x="865" y="55" width="240" height="240" as="geometry"/>
         </mxCell>
         <mxCell id="d5" value="&lt;b&gt;Day 5 (Dec 19)&lt;/b&gt;&lt;br&gt;&lt;b&gt;Prayer &amp;amp; Celebration&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• Scene 8 line-by-line prayer&lt;br&gt;• &amp;quot;Amen, I Prayed This&amp;quot; CTA&lt;br&gt;• CelebrationScreen.tsx&lt;br&gt;• Bible reading next steps&lt;br&gt;• &amp;quot;Send This Gift&amp;quot; CTA&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#ECFDF5;strokeColor=#10B981;strokeWidth=2;fontColor=#064E3B;fontSize=12;verticalAlign=top;spacingTop=10;spacingLeft=8;spacingRight=8;" vertex="1" parent="rm_phase1">
@@ -496,6 +496,102 @@
               <mxPoint x="175" y="430"/>
             </Array>
           </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="page-scene3-storyboard" name="5. Scene 3 Shot Storyboard">
+    <mxGraphModel dx="1480" dy="920" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="1320" adaptiveColors="auto">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="s3_title" value="&lt;b&gt;The Birth of Jesus · Five shots in 12 seconds · 16 SVGs and 17 layers&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=16;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="250" y="20" width="940" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="shot1" value="1  /  0–2 s · Star of Bethlehem" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fillColor=#F8FAFC;strokeColor=#0F172A;strokeWidth=2;fontColor=#0F172A;fontStyle=1;fontSize=13;startSize=32;" vertex="1" parent="1">
+          <mxGeometry x="40" y="75" width="640" height="360" as="geometry"/>
+        </mxCell>
+        <mxCell id="shot1_cam" value="&lt;b&gt;Camera&lt;/b&gt;&lt;br&gt;&lt;br&gt;1.55× → 1.10×&lt;br&gt;Y +26% → +4%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF9C3;strokeColor=#CA8A04;strokeWidth=1.5;fontColor=#713F12;fontSize=11;" vertex="1" parent="shot1">
+          <mxGeometry x="20" y="48" width="150" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="shot1_frame" value="&lt;b&gt;Star of Bethlehem&lt;/b&gt;&lt;br&gt;&lt;br&gt;Begin with the midnight sky.&lt;br&gt;Light the star and let the halo breathe.&lt;br&gt;Introduce the title below the illustration." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0B1120;strokeColor=#F59E0B;strokeWidth=2;fontColor=#FEF3C7;fontSize=12;align=left;spacingLeft=12;spacingRight=12;" vertex="1" parent="shot1">
+          <mxGeometry x="190" y="48" width="430" height="205" as="geometry"/>
+        </mxCell>
+        <mxCell id="shot1_aud" value="&lt;b&gt;Caption&lt;/b&gt;&lt;br&gt;Over two thousand years ago, under a starry Bethlehem sky," style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="shot1">
+          <mxGeometry x="20" y="272" width="600" height="68" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="shot2" value="2  /  2–4 s · Shepherds" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fillColor=#F8FAFC;strokeColor=#0F172A;strokeWidth=2;fontColor=#0F172A;fontStyle=1;fontSize=13;startSize=32;" vertex="1" parent="1">
+          <mxGeometry x="760" y="75" width="640" height="360" as="geometry"/>
+        </mxCell>
+        <mxCell id="shot2_cam" value="&lt;b&gt;Camera&lt;/b&gt;&lt;br&gt;&lt;br&gt;1.08× at 3.2 s&lt;br&gt;X +3.6% · Y +0.6%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF9C3;strokeColor=#CA8A04;strokeWidth=1.5;fontColor=#713F12;fontSize=11;" vertex="1" parent="shot2">
+          <mxGeometry x="20" y="48" width="150" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="shot2_frame" value="&lt;b&gt;Shepherds&lt;/b&gt;&lt;br&gt;&lt;br&gt;Establish the snowy hill, pines and stable.&lt;br&gt;Reveal the left angels, then the shepherds and sheep.&lt;br&gt;Hold the group until 4 seconds." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0B1120;strokeColor=#F59E0B;strokeWidth=2;fontColor=#FEF3C7;fontSize=12;align=left;spacingLeft=12;spacingRight=12;" vertex="1" parent="shot2">
+          <mxGeometry x="190" y="48" width="430" height="205" as="geometry"/>
+        </mxCell>
+        <mxCell id="shot2_aud" value="&lt;b&gt;Caption&lt;/b&gt;&lt;br&gt;Over two thousand years ago, under a starry Bethlehem sky," style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="shot2">
+          <mxGeometry x="20" y="272" width="600" height="68" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="shot3" value="3  /  4–8 s · Birth of Jesus" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fillColor=#F8FAFC;strokeColor=#B45309;strokeWidth=2;fontColor=#78350F;fontStyle=1;fontSize=13;startSize=32;" vertex="1" parent="1">
+          <mxGeometry x="40" y="495" width="640" height="360" as="geometry"/>
+        </mxCell>
+        <mxCell id="shot3_cam" value="&lt;b&gt;Camera&lt;/b&gt;&lt;br&gt;&lt;br&gt;1.15× → 1.40×&lt;br&gt;X 0% · Y −19%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF9C3;strokeColor=#CA8A04;strokeWidth=1.5;fontColor=#713F12;fontSize=11;" vertex="1" parent="shot3">
+          <mxGeometry x="20" y="48" width="150" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="shot3_frame" value="&lt;b&gt;Birth of Jesus&lt;/b&gt;&lt;br&gt;&lt;br&gt;Let the left group recede and the manger brighten.&lt;br&gt;Reveal Jesus, then Mary and Joseph.&lt;br&gt;Hold on the family from 6.5 to 8 seconds." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;strokeColor=#F59E0B;strokeWidth=2;fontColor=#FEF3C7;fontSize=12;align=left;spacingLeft=12;spacingRight=12;" vertex="1" parent="shot3">
+          <mxGeometry x="190" y="48" width="430" height="205" as="geometry"/>
+        </mxCell>
+        <mxCell id="shot3_aud" value="&lt;b&gt;Caption&lt;/b&gt;&lt;br&gt;God stepped into our world as a newborn baby," style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="shot3">
+          <mxGeometry x="20" y="272" width="600" height="68" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="shot4" value="4  /  8–10 s · Wise Men" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontColor=#064E3B;fontStyle=1;fontSize=13;startSize=32;" vertex="1" parent="1">
+          <mxGeometry x="760" y="495" width="640" height="360" as="geometry"/>
+        </mxCell>
+        <mxCell id="shot4_cam" value="&lt;b&gt;Camera&lt;/b&gt;&lt;br&gt;&lt;br&gt;1.08× at 9.2 s&lt;br&gt;X −3.6% · Y +0.6%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF9C3;strokeColor=#CA8A04;strokeWidth=1.5;fontColor=#713F12;fontSize=11;" vertex="1" parent="shot4">
+          <mxGeometry x="20" y="48" width="150" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="shot4_frame" value="&lt;b&gt;Wise Men&lt;/b&gt;&lt;br&gt;&lt;br&gt;Keep Jesus in view as the camera moves right.&lt;br&gt;Reveal the Wise Men behind Joseph, the camels&lt;br&gt;and the mirrored angels." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;strokeColor=#10B981;strokeWidth=2;fontColor=#FEF3C7;fontSize=12;align=left;spacingLeft=12;spacingRight=12;" vertex="1" parent="shot4">
+          <mxGeometry x="190" y="48" width="430" height="205" as="geometry"/>
+        </mxCell>
+        <mxCell id="shot4_aud" value="&lt;b&gt;Caption&lt;/b&gt;&lt;br&gt;lying in a humble manger." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#064E3B;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="shot4">
+          <mxGeometry x="20" y="272" width="600" height="68" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="shot5" value="5  /  10–12 s · Full panorama" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontColor=#064E3B;fontStyle=1;fontSize=13;startSize=32;" vertex="1" parent="1">
+          <mxGeometry x="760" y="915" width="640" height="360" as="geometry"/>
+        </mxCell>
+        <mxCell id="shot5_cam" value="&lt;b&gt;Camera&lt;/b&gt;&lt;br&gt;&lt;br&gt;1.00× at 11 s&lt;br&gt;X 0% · Y 0%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF9C3;strokeColor=#CA8A04;strokeWidth=1.5;fontColor=#713F12;fontSize=11;" vertex="1" parent="shot5">
+          <mxGeometry x="20" y="48" width="150" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="shot5_frame" value="&lt;b&gt;Full panorama&lt;/b&gt;&lt;br&gt;&lt;br&gt;Restore the left group. Show all 17 layers.&lt;br&gt;Hold the full 800 × 500 composition for one second.&lt;br&gt;Advance to Scene 4 when the audio ends." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;strokeColor=#10B981;strokeWidth=2;fontColor=#FEF3C7;fontSize=12;align=left;spacingLeft=12;spacingRight=12;" vertex="1" parent="shot5">
+          <mxGeometry x="190" y="48" width="430" height="205" as="geometry"/>
+        </mxCell>
+        <mxCell id="shot5_aud" value="&lt;b&gt;Caption&lt;/b&gt;&lt;br&gt;lying in a humble manger." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#064E3B;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="shot5">
+          <mxGeometry x="20" y="272" width="600" height="68" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s3_e12" value="2 s" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=2.5;fontColor=#92400E;fontStyle=1;endArrow=block;endFill=1;" edge="1" parent="1" source="shot1" target="shot2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3_e23" value="4 s" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=2.5;fontColor=#92400E;fontStyle=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="shot2" target="shot3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="465"/>
+              <mxPoint x="360" y="465"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s3_e34" value="8 s" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=2.5;fontColor=#065F46;fontStyle=1;endArrow=block;endFill=1;" edge="1" parent="1" source="shot3" target="shot4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3_e45" value="10 s" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=2.5;fontColor=#065F46;fontStyle=1;endArrow=block;endFill=1;" edge="1" parent="1" source="shot4" target="shot5">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
       </root>
     </mxGraphModel>

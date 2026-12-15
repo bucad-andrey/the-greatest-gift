@@ -27,17 +27,17 @@
     {
       "text": "Over two thousand years ago, under a starry Bethlehem sky,",
       "startMs": 0,
-      "endMs": 2000
-    },
-    {
-      "text": "God stepped into our world as a newborn baby,",
-      "startMs": 2000,
       "endMs": 4000
     },
     {
-      "text": "lying in a humble manger.",
+      "text": "God stepped into our world as a newborn baby,",
       "startMs": 4000,
-      "endMs": 6000
+      "endMs": 8000
+    },
+    {
+      "text": "lying in a humble manger.",
+      "startMs": 8000,
+      "endMs": 12000
     }
   ],
   "4": [

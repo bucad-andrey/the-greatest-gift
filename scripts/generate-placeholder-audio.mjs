@@ -40,7 +40,7 @@ const ASSET_SPECS = [
   {
     filename: "vo-03-birth.mp3",
     role: "Scene 3 placeholder chime + soft room-tone tail",
-    durationSec: 6,
+    durationSec: 12,
     baseHz: 440.0,
     fifthHz: 659.25,
   },
@@ -143,10 +143,18 @@ async function main() {
   await mkdir(OUTPUT_DIR, { recursive: true });
 
   console.log(`Using ffmpeg: ${ffmpegBin}`);
+  const only = process.argv[2];
+  if (only && !ASSET_SPECS.some((spec) => spec.filename === only)) {
+    throw new Error(`Unknown placeholder: ${only}`);
+  }
   let totalBytes = 0;
 
   for (const spec of ASSET_SPECS) {
     const outPath = path.join(OUTPUT_DIR, spec.filename);
+    if (only && spec.filename !== only) {
+      totalBytes += (await stat(outPath)).size;
+      continue;
+    }
     const filterExpr = spec.buildFilter
       ? spec.buildFilter(spec.durationSec)
       : buildVoicePlaceholderFilter(spec);

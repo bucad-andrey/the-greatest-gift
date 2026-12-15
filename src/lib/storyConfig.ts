@@ -49,7 +49,7 @@ export const STORY_SCENES: readonly StoryScene[] = [
     title: "The Birth of Jesus",
     subtitle: "Under a starry Bethlehem sky, hope entered the world in a humble manger.",
     audioPath: "/audio/vo-03-birth.mp3",
-    defaultDurationMs: 8000,
+    defaultDurationMs: 12000,
   },
   {
     id: 4,

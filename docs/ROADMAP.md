@@ -44,9 +44,9 @@
 ## Day 4 — Dec 18, 2026: Hero Scene 3 (The Birth of Jesus) & 2D Layered Art
 **Goal**: Source/create cohesive 2D storybook illustration layers and build the hero 2.5D parallax Nativity scene.
 
-- [ ] Produce and optimize 2D illustration assets under `public/scenes/` (`nativity-sky.webp`, `nativity-stable.webp`, `nativity-manger.webp`, plus Scenes 5–7 accents)
-- [ ] Build `Scene3Birth.tsx` with 3-layer Framer Motion parallax drift, pulsing Star of Bethlehem, and radiant manger glow
-- [ ] Verify mobile asset preloading and smooth 60fps rendering on mid-range phones
+- [x] Consume and catalog the 16 separated Nativity SVG assets (`< 31 KB` combined) and 17 ordered layers under `public/scenes/nativity/` in `src/lib/nativityAssets.ts`
+- [x] Build `src/lib/nativityChoreography.ts` and `Scene3Birth.tsx` with a progress-driven 12-second, five-shot camera sequence (`Star → Shepherds → Jesus → Wise Men → Panorama`), depth parallax, and pause/reduced-motion-safe ambient star, manger, and angel animations
+- [x] Wire `preloadNativityAssets()` on gift open in `StoryPlayer.tsx` and verify all assets, math, and structural invariants with `tests/day4.test.mjs`
 
 ---
 

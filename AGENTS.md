@@ -89,7 +89,7 @@ These behavioral rules are **non-negotiable** across all milestones:
 ## 6. Repository Folder Map
 
 ### Workspace Root & Living Documentation
-- **`christmas-gospel-flow.drawio`** — **Living Master Diagram** (4 tabs: `1. User Flow`, `2. System Architecture`, `3. Storyboard (Visual Flow)`, `4. 10-Day Roadmap`).
+- **`christmas-gospel-flow.drawio`** — **Living Master Diagram** (5 tabs: `1. User Flow`, `2. System Architecture`, `3. Storyboard (Visual Flow)`, `4. 10-Day Roadmap`, `5. Scene 3 Shot Storyboard`).
   - **Living Diagram Rule**: Every major change to the plan, user flow, architecture, storyboard, or roadmap **MUST** be reflected in `christmas-gospel-flow.drawio`. Always update an existing page or add a new page/tab inside this **same file**; only create a separate `.drawio` file if the new diagram is unrelated to the development flowcharts in `christmas-gospel-flow.drawio`. Never delete existing tabs without explicit user approval.
 - `AGENTS.md` — This agent & developer onboarding guide (Day 1).
 - `docs/ROADMAP.md` — 10-day Christmas shipping roadmap (`Dec 15 – Dec 24, 2026`) with task checkboxes (Day 1).
@@ -129,10 +129,22 @@ These behavioral rules are **non-negotiable** across all milestones:
 - `src/components/story/StoryPlayer.tsx` *(updated)* — Relocated `data-testid="live-caption"` into the upper `min-h-[52px]` zone below `<header>`, removed `"Scene {currentScene.id}"` dev label, wired the 6 core scene components while keeping Scene 3 and Scene 8 ready for Days 4–5, and added horizontal swipe left/right navigation honoring the Scene 8 Prayer Gate.
 - `tests/day3.test.mjs` — Black-box Node `node:test` verification suite for Day 3 scene components, upper captions, swipe gestures, reduced motion, and scope boundaries.
 
-### Planned Files (Days 4–10 — Do Not Pre-Create Until Scheduled Day)
+### Day 4 Implemented Files
+
+- [Session and shot timing](docs/sessions/day4-cinematic-nativity.md) — Run `node scripts/generate-placeholder-audio.mjs vo-03-birth.mp3` to rebuild only the 12-second review track. Keep the final recording separate from placeholder regeneration. Scene 3 divides the shot times by 12 and uses normalized player progress. The static preview groups remain independent.
+- `public/scenes/nativity/*` — 16 separated Nativity SVG assets (`01-sky-stars.svg` … `15-three-camels.svg`, `< 31 KB` combined), `manifest.json` (17 ordered layers), and `preview.html`.
+- `src/lib/nativityAssets.ts` — `NATIVITY_SVG_URLS`, `NATIVITY_LAYERS` (17 ordered layers with five-shot reveal windows and angel sprite placements), and SSR-safe idempotent `preloadNativityAssets()`.
+- `src/lib/nativityChoreography.ts` — Pure deterministic math (`computeNativityCamera`, `computeLayerReveal`, `computeParallaxOffsetPct`) driving the 12-second, five-shot camera sequence (`Star → Shepherds → Jesus → Wise Men → Panorama`), depth parallax, and `reducedMotion` locks.
+- `src/components/story/scenes/Scene3Birth.tsx` — 17-layer coordinate-locked `800:500` Nativity stage (`max-w-[calc(44dvh*1.6)]`), pause-aware CSS ambient star/manger glow & floating angels, and accessible title/subtitle.
+- `src/components/story/scenes/types.ts` *(updated)* — Extended `StorySceneComponentProps` with optional `sceneProgress` and `isPaused`.
+- `src/components/story/scenes/index.ts` *(updated)* — Exported `Scene3Birth`.
+- `src/app/globals.css` *(updated)* — Added GPU-composited `@keyframes nativity-angel-float` and `@keyframes nativity-glow-breathe`.
+- `src/components/story/StoryPlayer.tsx` *(updated)* — Wired `preloadNativityAssets()` inside `handleOpenGift` and `<Scene3Birth />` in `case 3:`.
+- `tests/day4.test.mjs` — Black-box and unit `node:test` verification suite for Nativity SVG assets, `manifest.json` alignment, preloader idempotency, choreography math, `Scene3Birth.tsx` & `StoryPlayer.tsx` invariants, and Day 5–10 scope guard.
+
+### Planned Files (Days 5–10 — Do Not Pre-Create Until Scheduled Day)
 - `public/audio/` — Final studio/quiet-room voice-over & soundtrack MP3 recordings replacing Day 2 placeholders (Day 6).
-- `public/scenes/` — Layered 2D WebP/PNG illustrations (`nativity-sky.webp`, `nativity-stable.webp`, `nativity-manger.webp`, etc.) (Day 4).
-- `src/components/story/scenes/Scene3Birth.tsx` & `src/components/story/scenes/Scene8Prayer.tsx` — Dedicated hero Nativity & Prayer of Salvation scene components (Days 4–5).
+- `src/components/story/scenes/Scene8Prayer.tsx` — Dedicated Prayer of Salvation scene component (Day 5).
 - `src/components/story/CelebrationScreen.tsx` — Full Celebration & Next Steps screen (Day 5).
 - `src/lib/supabase.ts` — Supabase Postgres & Storage helpers (Day 7).
 - `src/app/create/page.tsx` & `src/components/create/PersonalizeForm.tsx` — Gift creator with client-side photo compression & Web Share API (Day 7).
@@ -166,6 +178,9 @@ node --experimental-strip-types --test tests/day2.test.mjs
 
 # 6. Day 3 black-box test suite (Node 22+)
 node --experimental-strip-types --test tests/day3.test.mjs
+
+# 7. Day 4 black-box test suite (Node 22+)
+node --experimental-strip-types --test tests/day4.test.mjs
 ```
 
 After all checks pass for a milestone, update the corresponding checklist items in **`docs/ROADMAP.md`** AND **`README.md`** from `- [ ]` to `- [x]`, and reflect any major plan, architecture, storyboard, or roadmap changes in **`christmas-gospel-flow.drawio`** (updating an existing tab or adding a new tab in the same file).

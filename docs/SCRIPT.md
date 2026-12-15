@@ -58,6 +58,15 @@
 
 ## Scene 3 — *The Birth of Jesus*
 - **File**: `public/audio/vo-03-birth.mp3`
+- **Review track** — 12 seconds of placeholder sound. Retain the recording script below for Day 6 and retime captions from the final narration.
+
+| Review time | On-screen caption |
+| --- | --- |
+| 0–4 s | Over two thousand years ago, under a starry Bethlehem sky, |
+| 4–8 s | God stepped into our world as a newborn baby, |
+| 8–12 s | lying in a humble manger. |
+
+
 - **Target Duration**: `14–18 seconds`
 
 ### Primary (Warm Conversational English)

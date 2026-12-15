@@ -8,11 +8,11 @@ import {
   Play,
   RotateCcw,
   Sparkles,
-  Star,
   Volume2,
   VolumeX,
 } from "lucide-react";
 import { audioManager } from "@/lib/audioManager";
+import { preloadNativityAssets } from "@/lib/nativityAssets";
 import {
   PRAYER_LINES,
   getActiveCaptionIndex,
@@ -26,6 +26,7 @@ import { SnowfallCanvas } from "./SnowfallCanvas";
 import {
   Scene1Greeting,
   Scene2SenderTribute,
+  Scene3Birth,
   Scene4Reason,
   Scene5PerfectGift,
   Scene6EternalLife,
@@ -268,6 +269,7 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
 
   const handleOpenGift = useCallback(() => {
     audioManager.unlockAndStartBgm();
+    preloadNativityAssets();
     setAudioUnlocked(true);
     setActiveIndex(0);
     setIsPaused(false);
@@ -443,20 +445,13 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
         );
       case 3:
         return (
-          <div className="flex min-h-0 w-full max-w-sm flex-col items-center text-center">
-            <div
-              className="mb-6 flex h-20 w-20 items-center justify-center rounded-full border border-starlight/35 bg-navy/80 shadow-[0_0_28px_rgba(245,158,11,0.22)]"
-              aria-hidden="true"
-            >
-              <Star className="h-9 w-9 fill-starlight/25 text-starlight" />
-            </div>
-            <h2 className="max-w-xs font-serif text-3xl font-semibold leading-tight text-cream">
-              {currentScene.title}
-            </h2>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-cream/85 sm:text-base">
-              {currentScene.subtitle}
-            </p>
-          </div>
+          <Scene3Birth
+            scene={currentScene}
+            gift={gift}
+            reducedMotion={shouldReduceMotion}
+            sceneProgress={sceneProgress}
+            isPaused={isPaused}
+          />
         );
       case 4:
         return (
@@ -684,6 +679,7 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
                   aria-live="polite"
                   data-testid="live-caption"
                   className="flex min-h-[52px] w-full shrink-0 items-center justify-center"
+                  style={currentScene.id === 3 ? { minHeight: 64 } : undefined}
                 >
                   <AnimatePresence mode="wait">
                     {activeCaptionCue && (

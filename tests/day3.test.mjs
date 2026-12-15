@@ -24,7 +24,6 @@ const EXPECTED_SCENE_FILES = [
 ];
 
 const PREMATURE_DAY4_TO_10_PATHS = [
-  "src/components/story/scenes/Scene3Birth.tsx",
   "src/components/story/scenes/Scene8Prayer.tsx",
   "src/components/story/CelebrationScreen.tsx",
   "src/lib/supabase.ts",
@@ -316,20 +315,25 @@ describe("StoryPlayer.tsx Day 3 invariants", () => {
       "StoryPlayer.tsx must never use 100vh",
     );
 
-    // Scene 3 clean placeholder preserved for Day 4
+    // Scene 3 Day 4 hero Nativity component
     const scene3CaseMatch = code.match(
       /case\s+3\s*:([\s\S]*?)(?=case\s+\d|default\s*:)/,
     );
     assert.ok(scene3CaseMatch, "StoryPlayer.tsx must include a case 3 branch");
     assert.match(
       scene3CaseMatch[1],
-      /<Star\b/,
-      "StoryPlayer.tsx case 3 must preserve <Star /> centerpiece for Day 4",
+      /<Scene3Birth\b/,
+      "StoryPlayer.tsx case 3 must render <Scene3Birth />",
     );
-    assert.ok(
-      scene3CaseMatch[1].includes("currentScene.title") &&
-        scene3CaseMatch[1].includes("currentScene.subtitle"),
-      "StoryPlayer.tsx case 3 must render currentScene.title and currentScene.subtitle",
+    assert.match(
+      scene3CaseMatch[1],
+      /\bsceneProgress\b/,
+      "StoryPlayer.tsx case 3 must pass sceneProgress to <Scene3Birth />",
+    );
+    assert.match(
+      scene3CaseMatch[1],
+      /\bisPaused\b/,
+      "StoryPlayer.tsx case 3 must pass isPaused to <Scene3Birth />",
     );
 
     // Scene 8 prayer card & Prayer Gate preserved for Day 5

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scene 3 — Separated 2D Nativity SVG Component Kit</title>
+    <style>
+      :root {
+        --bg: #070c18;
+        --panel: #0f172a;
+        --border: rgba(245, 158, 11, 0.28);
+        --gold: #f59e0b;
+        --cream: #fef3c7;
+        --muted: rgba(254, 243, 199, 0.72);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 24px 16px 48px;
+        background: var(--bg);
+        color: var(--cream);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 24px;
+        color: var(--cream);
+      }
+      p.lead {
+        margin: 0 0 20px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .stage-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 18px;
+        align-items: start;
+      }
+      @media (max-width: 900px) {
+        .stage-layout { grid-template-columns: 1fr; }
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 16px;
+      }
+      .canvas-stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 800 / 500;
+        border-radius: 12px;
+        overflow: hidden;
+        background:
+          linear-gradient(45deg, #162033 25%, transparent 25%),
+          linear-gradient(-45deg, #162033 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #162033 75%),
+          linear-gradient(-45deg, transparent 75%, #162033 75%);
+        background-size: 20px 20px;
+        background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+        background-color: #0b1120;
+      }
+      .canvas-stage .layer-wrap {
+        position: absolute;
+        inset: 0;
+        transition: opacity 0.25s ease;
+        pointer-events: none;
+      }
+      .canvas-stage .full-layer {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .canvas-stage .sprite-layer {
+        position: absolute;
+        height: auto;
+        display: block;
+      }
+      .canvas-stage .mirrored {
+        transform: scaleX(-1);
+      }
+      .shot-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .shot-bar button {
+        background: rgba(245, 158, 11, 0.14);
+        color: var(--cream);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .shot-bar button:hover,
+      .shot-bar button.active {
+        background: var(--gold);
+        color: #0b1120;
+        font-weight: 600;
+      }
+      .controls h2, .grid-title {
+        margin: 0 0 10px;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--gold);
+      }
+      .toggle-list {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .toggle-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        padding: 5px 8px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.03);
+        cursor: pointer;
+      }
+      .toggle-item input { accent-color: var(--gold); }
+      .grid-section { margin-top: 28px; }
+      .component-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+        gap: 14px;
+      }
+      .comp-card {
+        background: var(--panel);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 10px;
+      }
+      .comp-thumb {
+        width: 100%;
+        aspect-ratio: 800 / 500;
+        border-radius: 8px;
+        overflow: hidden;
+        background:
+          linear-gradient(45deg, #1b273d 25%, transparent 25%),
+          linear-gradient(-45deg, #1b273d 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #1b273d 75%),
+          linear-gradient(-45deg, transparent 75%, #1b273d 75%);
+        background-size: 16px 16px;
+        background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+        background-color: #0d1526;
+      }
+      .comp-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+      .comp-meta {
+        margin-top: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--cream);
+      }
+      .comp-role {
+        margin-top: 2px;
+        font-size: 11px;
+        color: var(--muted);
+        line-height: 1.35;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Scene 3 — Separated 2D Nativity SVG Component Kit</h1>
+      <p class="lead">
+        Toggle individual layers live: 3 separated angel SVGs (glow, trumpet, praise) mirrored left/right, Wise Men inside the stable behind Joseph, spaced silhouetted camels on the right, and 4 shepherds + 4-legged sheep on the left.
+      </p>
+
+      <div class="stage-layout">
+        <div class="card">
+          <div id="stage" class="canvas-stage"></div>
+          <div class="shot-bar">
+            <button type="button" data-shot="1">Shot 1: Sky, Star &amp; Angels</button>
+            <button type="button" data-shot="2">Shot 2: Stable, Trees &amp; Camels</button>
+            <button type="button" data-shot="3">Shot 3: Full Nativity Reveal</button>
+            <button type="button" data-shot="4" class="active">All Layers (Shot 4)</button>
+          </div>
+        </div>
+
+        <aside class="card controls">
+          <h2>Layer Toggles (Z-Order)</h2>
+          <div id="toggles" class="toggle-list"></div>
+        </aside>
+      </div>
+
+      <section class="grid-section">
+        <h2 class="grid-title">Isolated SVG Files (16 Unique Editable Components)</h2>
+        <div id="grid" class="component-grid"></div>
+      </section>
+    </div>
+
+    <script>
+      const LAYERS = [
+        { id: "sky-stars", file: "01-sky-stars.svg", label: "01 · Starry Midnight Sky", z: 1, shot: 1 },
+        { id: "bethlehem-star", file: "02-bethlehem-star.svg", label: "02 · Star of Bethlehem", z: 2, shot: 1 },
+        { id: "angels-glow-left", file: "11a-angels-glow.svg", label: "11a · Angels Glow (Left)", z: 3, shot: 1, mirror: false },
+        { id: "angels-glow-right", file: "11a-angels-glow.svg", label: "11a · Angels Glow (Right)", z: 3, shot: 1, mirror: true },
+        {
+          id: "angels-left",
+          label: "11b/c · 3 Angels (Left)",
+          z: 4,
+          shot: 1,
+          sprites: [
+            { file: "11b-angel-trumpet.svg", left: 1.5, top: 3, width: 14, mirror: false },
+            { file: "11c-angel-praise.svg", left: 12, top: 14, width: 13.5, mirror: false },
+            { file: "11b-angel-trumpet.svg", left: 22.5, top: 7, width: 12.5, mirror: false }
+          ]
+        },
+        {
+          id: "angels-right",
+          label: "11b/c · 3 Angels (Right — Mirrored)",
+          z: 4,
+          shot: 1,
+          sprites: [
+            { file: "11b-angel-trumpet.svg", left: 84.5, top: 3, width: 14, mirror: true },
+            { file: "11c-angel-praise.svg", left: 74.5, top: 14, width: 13.5, mirror: true },
+            { file: "11b-angel-trumpet.svg", left: 65, top: 7, width: 12.5, mirror: true }
+          ]
+        },
+        { id: "pine-trees", file: "03-pine-trees.svg", label: "03 · Pine Trees", z: 5, shot: 2 },
+        { id: "three-camels", file: "15-three-camels.svg", label: "15 · 3 Camels w/ Gifts (Spaced)", z: 6, shot: 2 },
+        { id: "snow-hill", file: "04-snow-hill.svg", label: "04 · Snowy Bethlehem Hill", z: 7, shot: 2 },
+        { id: "manger-glow", file: "06-manger-glow.svg", label: "06 · Golden Manger Glow", z: 8, shot: 3 },
+        { id: "stable-arch", file: "05-stable-arch.svg", label: "05 · Arched Wooden Stable", z: 9, shot: 2 },
+        { id: "baby-jesus-manger", file: "07-baby-jesus-manger.svg", label: "07 · Baby Jesus in Manger", z: 10, shot: 3 },
+        { id: "three-wise-men", file: "14-three-wise-men.svg", label: "14 · 3 Wise Men (Behind Joseph)", z: 10, shot: 3 },
+        { id: "mary", file: "08-mary.svg", label: "08 · Mary (Kneeling)", z: 11, shot: 3 },
+        { id: "joseph", file: "09-joseph.svg", label: "09 · Joseph (With Staff)", z: 11, shot: 3 },
+        { id: "shepherds", file: "12-shepherds.svg", label: "12 · 4 Shepherds (Left)", z: 12, shot: 3 },
+        { id: "shepherds-sheep", file: "13-shepherds-sheep.svg", label: "13 · Sheep of Shepherds (Left)", z: 13, shot: 3 }
+      ];
+
+      const UNIQUE_CARDS = [
+        { file: "01-sky-stars.svg", role: "Base midnight-teal sky & bokeh" },
+        { file: "02-bethlehem-star.svg", role: "Hero star + radial outer halo" },
+        { file: "03-pine-trees.svg", role: "Mid-ground left/right pine silhouettes" },
+        { file: "04-snow-hill.svg", role: "Curved snowy Bethlehem hill & shadow" },
+        { file: "05-stable-arch.svg", role: "Arched wooden stable & rafters" },
+        { file: "06-manger-glow.svg", role: "Backlit golden interior illumination" },
+        { file: "07-baby-jesus-manger.svg", role: "Baby Jesus crib, draped cloth & halo" },
+        { file: "08-mary.svg", role: "Stylized kneeling Mary" },
+        { file: "09-joseph.svg", role: "Stylized standing Joseph with staff" },
+        { file: "11a-angels-glow.svg", role: "Heavenly golden highlight behind angels" },
+        { file: "11b-angel-trumpet.svg", role: "Standalone herald angel with trumpet" },
+        { file: "11c-angel-praise.svg", role: "Standalone praising angel (no trumpet)" },
+        { file: "12-shepherds.svg", role: "4 shepherds kneeling & raising hands" },
+        { file: "13-shepherds-sheep.svg", role: "4 woolly sheep (all with legs)" },
+        { file: "14-three-wise-men.svg", role: "3 Wise Men behind Joseph facing left" },
+        { file: "15-three-camels.svg", role: "3 spaced silhouetted camels w/ gifts" }
+      ];
+
+      const stage = document.getElementById("stage");
+      const toggles = document.getElementById("toggles");
+      const grid = document.getElementById("grid");
+      const wrapById = new Map();
+      const chkById = new Map();
+
+      for (const layer of LAYERS) {
+        const wrap = document.createElement("div");
+        wrap.className = "layer-wrap";
+        wrap.style.zIndex = String(layer.z);
+
+        if (layer.sprites) {
+          for (const sp of layer.sprites) {
+            const img = document.createElement("img");
+            img.src = "./" + sp.file;
+            img.alt = layer.label;
+            img.className = "sprite-layer" + (sp.mirror ? " mirrored" : "");
+            img.style.left = sp.left + "%";
+            img.style.top = sp.top + "%";
+            img.style.width = sp.width + "%";
+            wrap.appendChild(img);
+          }
+        } else {
+          const img = document.createElement("img");
+          img.src = "./" + layer.file;
+          img.alt = layer.label;
+          img.className = "full-layer" + (layer.mirror ? " mirrored" : "");
+          wrap.appendChild(img);
+        }
+
+        stage.appendChild(wrap);
+        wrapById.set(layer.id, wrap);
+
+        const row = document.createElement("label");
+        row.className = "toggle-item";
+        const chk = document.createElement("input");
+        chk.type = "checkbox";
+        chk.checked = true;
+        chk.addEventListener("change", () => {
+          wrap.style.opacity = chk.checked ? "1" : "0";
+        });
+        chkById.set(layer.id, chk);
+        row.appendChild(chk);
+        const span = document.createElement("span");
+        span.textContent = layer.label;
+        row.appendChild(span);
+        toggles.appendChild(row);
+      }
+
+      for (const item of UNIQUE_CARDS) {
+        const card = document.createElement("div");
+        card.className = "comp-card";
+        card.innerHTML =
+          '<div class="comp-thumb"><img src="./' + item.file + '" alt="' + item.file + '" /></div>' +
+          '<div class="comp-meta">' + item.file + '</div>' +
+          '<div class="comp-role">' + item.role + '</div>';
+        grid.appendChild(card);
+      }
+
+      document.querySelectorAll(".shot-bar button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const maxShot = Number(btn.dataset.shot);
+          document.querySelectorAll(".shot-bar button").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          for (const layer of LAYERS) {
+            const visible = layer.shot <= maxShot;
+            chkById.get(layer.id).checked = visible;
+            wrapById.get(layer.id).style.opacity = visible ? "1" : "0";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
