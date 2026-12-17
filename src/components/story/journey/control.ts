@@ -77,7 +77,13 @@ export function control(
       duration,
       ease: "power2.out",
       onUpdate: render,
-      onComplete: land,
+      onComplete: () => {
+        // GSAP rounds interpolated values. Keep authored fractions exact
+        // when stepping between thirds in either direction.
+        clock.p = p;
+        render();
+        land();
+      },
     });
   }
   function activity() {

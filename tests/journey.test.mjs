@@ -1,4 +1,5 @@
 import test from "node:test";
+import { gsap } from "gsap";
 import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
 import { statSync } from "node:fs";
@@ -26,6 +27,22 @@ const hooks = registerHooks({
 });
 const { control } = await import("../src/components/story/journey/control.ts");
 hooks.deregister();
+
+test("assisted playback crosses fractional checkpoints with real GSAP rounding", (t) => {
+  const { c, advance, callbacks, exits } = setup(t, "choir", false);
+  callbacks.onEnd();
+  c.assist(true);
+  for (let i = 0; i < 3; i++) {
+    advance(1200);
+    const tween = gsap.globalTimeline.getChildren(false, true, false)
+      .find(item => item.duration() === 0.34 && item.progress() < 1);
+    assert.ok(tween);
+    tween.progress(1);
+    assert.equal(exits(), 0);
+  }
+  advance(1200);
+  assert.equal(exits(), 1);
+});
 
 test("review routes preserve chronology, narration inventory, optional sender and prayer boundary", () => {
   assert.deepEqual(

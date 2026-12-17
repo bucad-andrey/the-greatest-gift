@@ -26,6 +26,23 @@ body {
   padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
 }
 
+.prayer-reading > * {
+  flex-shrink: 0;
+}
+
+@media (max-height: 720px) {
+  .prayer-reading > [aria-hidden="true"] {
+    display: none;
+  }
+  .prayer-reading > h2 {
+    font-size: 1.55rem;
+  }
+  .prayer-reading [data-active] {
+    line-height: 1.38;
+    padding-block: 0.25rem;
+  }
+}
+
 .starlight-glow {
   box-shadow: 0 0 32px rgba(245, 158, 11, 0.25);
 }

@@ -495,7 +495,8 @@ export function StoryPlayer({ gift, prayerEntry }: StoryPlayerProps) {
       case 8:
       default:
         return (
-          <div className="flex min-h-0 w-full max-w-sm flex-col items-center text-center">
+          <div className="prayer-reading pointer-events-auto flex min-h-0 w-full max-w-sm flex-col items-center overflow-y-auto overscroll-contain text-center"
+            tabIndex={0} role="region" aria-label="Prayer text">
             <div
               className="mb-3 flex h-16 w-16 items-center justify-center rounded-full border border-salvation/40 bg-salvation/15 shadow-[0_0_24px_rgba(16,185,129,0.22)]"
               aria-hidden="true"
@@ -622,9 +623,14 @@ export function StoryPlayer({ gift, prayerEntry }: StoryPlayerProps) {
               </div>
 
               <div className="mt-3 flex items-center justify-between">
-                <span className="rounded-full border border-white/10 bg-midnight/50 px-3 py-1 text-xs font-medium text-cream/80 backdrop-blur-sm">
+                {fromJourney ? (
+                  <button className="min-h-12 px-3 text-sm" onClick={(event) => {
+                    event.stopPropagation();
+                    goPrev();
+                  }}>← Back</button>
+                ) : <span className="rounded-full border border-white/10 bg-midnight/50 px-3 py-1 text-xs font-medium text-cream/80 backdrop-blur-sm">
                   {clampedIndex + 1} / {activeScenes.length}
-                </span>
+                </span>}
 
                 <div className="flex items-center gap-2">
                   <button
