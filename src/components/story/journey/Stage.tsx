@@ -9,12 +9,14 @@ function Person({
   s = 1,
   robe = "#b94d42",
   veil = "#ffdb87",
+  beard = true,
 }: {
   x: number;
   y: number;
   s?: number;
   robe?: string;
   veil?: string;
+  beard?: boolean;
 }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -27,7 +29,7 @@ function Person({
       <circle cy="-43" r="8" fill="#b86745" />
       <path d="M-9 -43Q-8 -59 7 -50L10 -42L3 -46L-9 -42" fill={veil} />
       <circle cx="-4" cy="-43" r="1" fill="#241a34" />
-      <path d="M-8 -40Q-2 -33 6 -40Q5 -31 -3 -32Z" fill="#422537" />
+      {beard && <path d="M-8 -40Q-2 -33 6 -40Q5 -31 -3 -32Z" fill="#422537" />}
       <path
         d="M4 -29L-4 -21L-10 -24"
         fill="none"
@@ -132,7 +134,14 @@ function Manger() {
       />
       <g data-layer="newborn">
         <circle cx="210" cy="460" r="155" fill="url(#glow)" />
-        <Person x={156} y={522} s={1.95} robe="#40819a" veil="#ffe6bb" />
+        <Person
+          x={156}
+          y={522}
+          s={1.95}
+          robe="#40819a"
+          beard={false}
+          veil="#ffe6bb"
+        />
         <Person x={266} y={522} s={2.3} robe="#904034" />
         <path
           d="M177 502L241 545M241 502L177 545"
@@ -270,7 +279,14 @@ export function Stage({
           stroke="#987357"
           strokeWidth="8"
         />
-        <Person x={179} y={490} s={1.8} robe="#397ba3" veil="#fff0cf" />
+        <Person
+          x={179}
+          y={490}
+          s={1.8}
+          robe="#397ba3"
+          beard={false}
+          veil="#fff0cf"
+        />
         <Person x={273} y={552} s={2.15} />
         <circle cx="249" cy="505" r="54" fill="url(#glow)" />
         <rect x="244" y="494" width="10" height="18" fill={gold} />
@@ -320,25 +336,85 @@ export function Stage({
           height="186"
         />
       </g>
+      <g data-layer="house">
+        <path d="M27 535V320H185V535" fill="#b66b48" />
+        <path d="M185 320L214 343V530L185 535" fill="#673447" />
+        <path
+          d="M46 535V424a59 59 0 0 1 118 0V535"
+          fill="#40213c"
+          stroke="#eaa366"
+          strokeWidth="8"
+        />
+        <path d="M19 320H192" stroke="#f3bb76" strokeWidth="15" />
+        <circle cx="104" cy="453" r="110" fill="url(#glow)" />
+        <Person
+          x={79}
+          y={524}
+          s={2.1}
+          robe="#346590"
+          beard={false}
+          veil="#ffe6bb"
+        />
+        <g transform="translate(123 511) scale(-1 1)">
+          <circle cy="-35" r="25" fill="none" stroke={gold} strokeWidth="2" />
+          <path d="M-9 -24L-15 9H15L9 -24Z" fill="#fff4cf" />
+          <circle cy="-33" r="11" fill="#cb8056" />
+          <path
+            d="M-11 -32Q-12 -50 4 -45Q14 -44 11 -28L1 -39Z"
+            fill="#41243a"
+          />
+          <circle cx="-5" cy="-33" r="1.4" fill="#29132b" />
+        </g>
+      </g>
       <g data-layer="gifts">
-        {[118, 206, 294].map((x, i) => (
-          <g key={x}>
-            <Person
-              x={x}
-              y={560}
-              s={1.7}
-              robe={["#914136", "#275d66", "#6e3657"][i]}
+        {["#993d38", "#175360", "#6a3156"].map((color, i) => (
+          <g
+            key={color}
+            transform={`translate(${196 + 78 * i} ${532 - 14 * i})`}
+          >
+            <path d="M-22 6Q-28 -9 -7 -14L16 -22L34 7Z" fill={color} />
+            <g transform="rotate(-24)">
+              <Person x={6} y={0} robe={color} s={1.25} />
+            </g>
+            <path
+              d="M-32 -11H-7L-10 4H-29Z"
+              fill={["#ffc23c", "#ffdba4", "#bc7251"][i]}
+              stroke={gold}
+              strokeWidth="2"
             />
-            <rect
-              x={x - 32}
-              y="525"
-              width="30"
-              height="22"
-              rx="4"
-              fill={gold}
-            />
-            <path d={`M${x - 17} 525v22`} stroke="#af5435" strokeWidth="4" />
+            <path d="M-33 -14Q-19 -27 -6 -14Z" fill={gold} />
           </g>
+        ))}
+      </g>
+      <g data-layer="villagers">
+        <Person x={66} y={506} s={1.15} robe="#407487" />
+        <Person x={106} y={511} beard={false} veil="#ffe6bb" />
+        <Person x={342} y={500} s={1.3} robe="#562855" />
+      </g>
+      <g data-layer="fire">
+        <circle cx="212" cy="480" r="74" fill="url(#glow)" />
+        <path
+          d="M198 497Q184 478 210 446Q209 465 222 463Q244 496 198 497Z"
+          fill="#e66e38"
+        />
+        <path d="M204 498Q196 483 214 469Q232 495 204 498" fill={gold} />
+        <path
+          d="M188 506L232 495M188 495L232 506"
+          stroke="#40213b"
+          strokeWidth="6"
+        />
+      </g>
+      <g data-layer="water">
+        <path d="M-80 484Q37 450 190 484T530 475V650H-80Z" fill="#32617b" />
+        {many(13).map((i) => (
+          <path
+            key={i}
+            d={`M${120 + ((i * 53) % 144)} ${490 + i * 9}h${18 + i * 3}`}
+            stroke="#ffdf91"
+            opacity=".6"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
         ))}
       </g>
       <g data-layer="people">
@@ -386,6 +462,33 @@ export function Stage({
         <path
           d="M126 501L155 469L173 481L204 462L181 495L158 488Z"
           fill="#302339"
+        />
+      </g>
+      <g data-layer="guards">
+        {[38, 357].map((x) => (
+          <g key={x}>
+            <Person x={x} y={543} s={1.72} robe="#7c343b" veil="#998679" />
+            <path d={`M${x + 17} 542v-115`} stroke="#413141" strokeWidth="4" />
+            <circle cx={x} cy="519" r="18" fill="#8b4231" stroke={gold} />
+          </g>
+        ))}
+      </g>
+      <g data-layer="witnesses">
+        <Person
+          x={45}
+          y={548}
+          s={1.78}
+          robe="#753654"
+          beard={false}
+          veil="#ffe6bb"
+        />
+        <Person
+          x={93}
+          y={562}
+          s={1.65}
+          robe="#306a72"
+          beard={false}
+          veil="#ffe6bb"
         />
       </g>
       <g data-layer="hands">

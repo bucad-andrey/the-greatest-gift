@@ -69,4 +69,4 @@ Run the [verification sequence](../../.ai/verify.sh) with Node 22.16 or newer. T
 
 ← Jesus and disciples → ↓ Separation from God → ↑ Why Jesus came → Hold or tap • symbolic Cross → ← Burial and stone → → Roll the stone away → ↑ Eternal life → Tap • receive the gift → Prayer • explicit Amen only.
 
-The three-shot demonstration deliberately places the caravan before the choir to test opposite camera movements. The longer storyboard follows the planned chronology. Temporary figures represent the intended poses. Final dismounting, kneeling, village activity, detailed witnesses and environmental effects await artwork.
+The demonstration places the caravan before the choir to test changes of direction. The longer storyboard shows shepherds at the manger, a passage of time, then Magi bringing gifts to a child in a house. The caravan exits before the kneeling poses appear. Villagers, fire, soldiers, women at the tomb and reflected light use provisional artwork. The dismount is a transition between poses. Detailed movement awaits final artwork.

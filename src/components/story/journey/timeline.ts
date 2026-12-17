@@ -8,6 +8,7 @@ const tracks: Record<string, Record<string, [number, number]>> = {
   choir: { angel: [0, 0.62], choir: [0.28, 0.72], dawn: [0.4, 0.6] },
   birth: { family: [0, 0.6], newborn: [0.22, 0.78] },
   risen: { dawn: [0.18, 0.82] },
+  gifts: { caravan: [0, 0.5], house: [0.23, 0.5], gifts: [0.5, 0.5] },
 };
 function pose(layer: string, id: string, pan: number): Pose {
   const heaven = id === "star" || id === "time";
@@ -64,13 +65,13 @@ function pose(layer: string, id: string, pan: number): Pose {
       return [
         0,
         id === "stable" ? -36 : 0,
-        ["birth", "shepherds", "gifts"].includes(id) ? 1 : 0,
+        ["birth", "shepherds"].includes(id) ? 1 : 0,
       ];
     case "family":
       return [
         0,
         id === "stable" ? 25 : 0,
-        ["stable", "birth", "shepherds", "gifts"].includes(id) ? 1 : 0,
+        ["stable", "birth", "shepherds"].includes(id) ? 1 : 0,
       ];
     case "road":
       return [
@@ -94,6 +95,18 @@ function pose(layer: string, id: string, pan: number): Pose {
       return [0, id === "angel" || id === "choir" ? 0 : -480, 1];
     case "choir":
       return [0, id === "choir" ? 0 : -490, 1];
+    case "house":
+      return [id === "gifts" ? 0 : -120, 0, id === "gifts" ? 1 : 0];
+    case "fire":
+      return [0, 0, ["fields", "angel", "choir"].includes(id) ? 1 : 0];
+    case "villagers":
+      return [id === "village" ? 0 : -60, 0, id === "village" ? 1 : 0];
+    case "water":
+      return [0, id === "life" ? 0 : 120, id === "life" ? 1 : 0];
+    case "guards":
+      return [0, 0, id === "burial" ? 1 : 0];
+    case "witnesses":
+      return [id === "risen" ? 0 : -135, 0, id === "risen" ? 1 : 0];
     case "gifts":
       return [0, id === "gifts" ? 0 : -70, id === "gifts" ? 1 : 0];
     case "people":

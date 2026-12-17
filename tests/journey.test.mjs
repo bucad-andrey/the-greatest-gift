@@ -49,6 +49,36 @@ test("each travel shot takes one swipe and rejects an ambiguous diagonal", async
   }
 });
 
+test("the later visit uses a house, with gifts appearing after the caravan exits", async () => {
+  const { buildTimeline } = await import(
+    "../src/components/story/journey/timeline.ts"
+  );
+  const layers = Object.fromEntries(
+    ["house", "gifts", "caravan", "family", "newborn"].map((layer) => [
+      layer,
+      { dataset: { layer }, style: {} },
+    ]),
+  );
+  const stage = {
+    querySelectorAll: (q) =>
+      q === "[data-layer]" ? Object.values(layers) : [],
+  };
+  const timeline = buildTimeline(
+    stage,
+    script,
+    script.findIndex((s) => s.id === "gifts"),
+  );
+  timeline.progress(0.5);
+  assert.equal(layers.caravan.style.visibility, "hidden");
+  assert.equal(layers.house.style.visibility, "visible");
+  assert.equal(layers.gifts.style.visibility, "hidden");
+  timeline.progress(1);
+  assert.equal(layers.gifts.style.visibility, "visible");
+  assert.equal(layers.family.style.visibility, "hidden");
+  assert.equal(layers.newborn.style.visibility, "hidden");
+  timeline.kill();
+});
+
 test("the camera reveals the child at birth and rolls the stone in both directions", async () => {
   const { buildTimeline } = await import(
     "../src/components/story/journey/timeline.ts"
