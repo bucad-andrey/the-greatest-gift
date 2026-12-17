@@ -1,0 +1,248 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { registerHooks } from "node:module";
+import { statSync } from "node:fs";
+import {
+  journey,
+  lockAxis,
+  travel,
+  settle,
+  step,
+  canLeave,
+  script,
+} from "../src/lib/journey.ts";
+import { audioManager, AudioManager } from "../src/lib/audioManager.ts";
+
+const hooks = registerHooks({
+  resolve(spec, ctx, next) {
+    if (spec.startsWith("@/lib/"))
+      return next(
+        new URL("../src/" + spec.slice(2) + ".ts", import.meta.url).href,
+        ctx,
+      );
+    if (spec === "./timeline") return next("./timeline.ts", ctx);
+    return next(spec, ctx);
+  },
+});
+const { control } = await import("../src/components/story/journey/control.ts");
+hooks.deregister();
+
+test("review routes preserve chronology, narration inventory, optional sender and prayer boundary", () => {
+  assert.deepEqual(
+    journey(true, false).map((s) => s.id),
+    ["star", "caravan", "choir"],
+  );
+  assert.equal(
+    journey(false, false).some((s) => s.chapterId === 2),
+    false,
+  );
+  assert.equal(journey(false, true)[1].chapterId, 2);
+  assert.equal(script.at(-1).id, "receive");
+  assert.ok(
+    script.findIndex((s) => s.id === "shepherds") <
+      script.findIndex((s) => s.id === "caravan"),
+  );
+  assert.equal(new Set(script.map((s) => s.id)).size, script.length);
+  journey(false, true).forEach((s, i) => {
+    assert.equal(s.nextSequenceId, script[i + 1]?.id);
+    assert.ok(
+      statSync("public/rehearsal/" + s.narrationId + ".mp3").size > 1000,
+    );
+    assert.ok(s.chapterId < 8);
+  });
+});
+test("axis threshold, diagonal rejection and four directions at five portrait widths", () => {
+  assert.equal(lockAxis(7, 0), undefined);
+  assert.equal(lockAxis(8, 0), "x");
+  assert.equal(lockAxis(6, 8), "y");
+  assert.equal(lockAxis(71, 70), undefined);
+  for (const w of [360, 375, 390, 412, 430]) {
+    for (const [direction, x, y] of [
+      ["left", -w, 0],
+      ["right", w, 0],
+      ["up", 0, -844],
+      ["down", 0, 844],
+    ]) {
+      const shot = { ...script[0], direction, travelViewports: 1 };
+      assert.equal(travel(shot, 0, x / 2, y / 2, w, 844), 0.5);
+      assert.equal(travel(shot, 0.5, -x / 2, -y / 2, w, 844), 0);
+      assert.equal(travel(shot, 0.5, x, y, w, 844), 1);
+    }
+  }
+});
+test("step and settle respect shot boundaries", () => {
+  const s = script[2];
+  assert.equal(settle(s, 0.51), 2 / 3);
+  assert.equal(step(s, 1, false), 2 / 3);
+  assert.equal(step(s, 1, true), 1);
+  for (const [p, ready, dir] of [
+    [0.9, true, 1],
+    [1, false, 1],
+    [1, true, -1],
+  ])
+    assert.equal(canLeave(p, ready, dir), false);
+  assert.ok(canLeave(1, true, 1));
+});
+
+function setup(t, id, reduced = true) {
+  const root = new EventTarget();
+  let tick,
+    callbacks,
+    exits = 0,
+    now = 1000,
+    chimes = 0;
+  const layer = { dataset: { layer: "front" }, style: {} };
+  Object.assign(root, {
+    querySelectorAll: (q) => (q === "[data-layer]" ? [layer] : []),
+    clientWidth: 390,
+    clientHeight: 844,
+    setPointerCapture() {},
+    hasPointerCapture() {
+      return false;
+    },
+  });
+  globalThis.window = Object.assign(new EventTarget(), {
+    innerWidth: 390,
+    setInterval(fn) {
+      tick = fn;
+      return 0;
+    },
+  });
+  globalThis.document = { hidden: false };
+  t.mock.method(performance, "now", () => now);
+  t.mock.method(audioManager, "playMoment", (_id, _next, c) => {
+    callbacks = c;
+  });
+  for (const method of ["stopVoice", "pause", "resume", "swellBgm"])
+    t.mock.method(audioManager, method, () => {});
+  t.mock.method(audioManager, "playChime", () => chimes++);
+  const shots = journey(false, true);
+  const c = control(
+    root,
+    shots,
+    shots.findIndex((s) => s.id === id),
+    reduced,
+    {
+      ready() {},
+      finished() {
+        exits++;
+      },
+      activity() {},
+      progress() {},
+      help() {},
+    },
+  );
+  t.after(() => {
+    c.dispose();
+    delete globalThis.window;
+    delete globalThis.document;
+  });
+  return {
+    c,
+    layer,
+    callbacks,
+    exits: () => exits,
+    chimes: () => chimes,
+    advance(ms) {
+      now += ms;
+      tick();
+    },
+    send(type, x = 0, y = 0) {
+      root.dispatchEvent(
+        Object.assign(new Event(type), {
+          clientX: x,
+          clientY: y,
+          deltaX: x,
+          deltaY: y,
+          pointerId: 1,
+          isPrimary: true,
+          button: 0,
+        }),
+      );
+    },
+  };
+}
+
+test("camera reverses and cancellation restores the checkpoint", (t) => {
+  const { send, layer } = setup(t, "caravan", false);
+  const initial = layer.style.transform;
+  send("pointerdown", 330, 410);
+  send("pointermove", 120, 410);
+  assert.notEqual(layer.style.transform, initial);
+  send("pointermove", 330, 410);
+  assert.equal(layer.style.transform, initial);
+  send("pointermove", 120, 410);
+  send("pointercancel");
+  assert.equal(layer.style.transform, initial);
+});
+test("a single wheel burst cannot skip the shot, sideways noise is ignored", (t) => {
+  const { send, advance, callbacks, exits } = setup(t, "star");
+  callbacks.onEnd();
+  advance(210);
+  for (let i = 0; i < 8; i++) {
+    send("wheel", 100, 0);
+    advance(210);
+  }
+  for (let i = 0; i < 12; i++) send("wheel", 0, 100);
+  assert.equal(exits(), 0);
+  for (let i = 0; i < 3; i++) {
+    advance(210);
+    send("wheel", 0, 100);
+  }
+  assert.equal(exits(), 1);
+});
+test("choir chime plays once even on reversal and narration gates departure", (t) => {
+  const { c, callbacks, chimes, exits } = setup(t, "choir");
+  c.move();
+  c.move();
+  c.move();
+  c.move(-1);
+  c.move();
+  c.move();
+  assert.equal(chimes(), 1);
+  assert.equal(exits(), 0);
+  callbacks.onEnd();
+  c.move();
+  c.move();
+  assert.equal(exits(), 1);
+});
+test("hidden and paused time cannot consume fallback or assisted prayer boundary", (t) => {
+  const { c, callbacks, advance, exits } = setup(t, "receive");
+  callbacks.onLoadError();
+  c.assist(true);
+  document.hidden = true;
+  advance(15000);
+  document.hidden = false;
+  c.pause(true);
+  advance(20000);
+  c.pause(false);
+  advance(1200);
+  assert.equal(exits(), 0);
+  advance(8000);
+  assert.equal(exits(), 1);
+  advance(20000);
+  assert.equal(exits(), 1);
+});
+test("tap on Cross is a complete fallback", (t) => {
+  const { send, callbacks, c, exits } = setup(t, "cross");
+  callbacks.onEnd();
+  send("pointerdown", 200, 300);
+  send("pointerup", 200, 300);
+  c.move();
+  assert.equal(exits(), 1);
+});
+test("narration cannot allocate a Howl before the opening gesture", () => {
+  globalThis.window = {};
+  globalThis.document = {};
+  try {
+    const engine = new AudioManager({
+      createHowl() {
+        throw new Error("premature audio");
+      },
+    });
+    engine.playMoment("star", "choir", {});
+  } finally {
+    delete globalThis.window;
+    delete globalThis.document;
+  }
+});

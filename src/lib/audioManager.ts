@@ -274,6 +274,48 @@ export class AudioManager {
     this.setBgmVolume(BGM_BASE_VOLUME);
   }
 
+  private readonly moments = new Map<string, Howl>();
+
+  private moment(id: string): Howl {
+    let clip = this.moments.get(id);
+    if (!clip) {
+      clip = this.createHowl({ src: [`/rehearsal/${id}.mp3`], preload: true });
+      this.moments.set(id, clip);
+    }
+    return clip;
+  }
+
+  playMoment(id: string, next: string | undefined, callbacks: PlaySceneCallbacks): void {
+    if (!this.isBrowser() || !this.hasUnlocked) return;
+    this.stopVoice();
+    const token = this.playToken;
+    for (const [key, sound] of this.moments) {
+      if (key !== id && key !== next) {
+        sound.off().unload();
+        this.moments.delete(key);
+      }
+    }
+    const clip = this.moment(id);
+    if (next) this.moment(next);
+    this.currentVoHowl = clip;
+    this.voEnded = false;
+    this.setBgmVolume(BGM_DUCK_VOLUME);
+    const finish = (failed: boolean) => {
+      if (this.playToken !== token || this.voEnded) return;
+      this.voEnded = true;
+      this.setBgmVolume(BGM_BASE_VOLUME);
+      if (failed) callbacks.onLoadError?.();
+      else callbacks.onEnd?.();
+    };
+    clip.off().once("end", () => finish(false))
+      .once("loaderror", () => finish(true))
+      .once("playerror", () => finish(true))
+      .on("play", () => {
+        if (this.paused || this.playToken !== token) clip.pause();
+      });
+    if (!this.paused) clip.play();
+  }
+
   playScene(sceneId: StorySceneId, callbacks?: PlaySceneCallbacks): void {
     if (!this.isBrowser()) return;
 
@@ -533,7 +575,7 @@ export class AudioManager {
     }
 
     if (this.currentVoHowl) {
-      this.currentVoHowl.off().unload();
+      if (![...this.moments.values()].includes(this.currentVoHowl)) this.currentVoHowl.off().unload();
       this.currentVoHowl = null;
     }
 
@@ -541,6 +583,8 @@ export class AudioManager {
       howl.off().unload();
     }
     this.voHowls.clear();
+    for (const clip of this.moments.values()) clip.off().unload();
+    this.moments.clear();
     this.failedPreloads.clear();
 
     this.currentCallbacks = {};

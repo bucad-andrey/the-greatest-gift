@@ -1,0 +1,185 @@
+import { gsap } from "gsap";
+import type { StorySequence } from "@/lib/journey";
+
+type Pose = [number, number, number]; // x, y, opacity in the shared 420 × 840 viewBox
+function pose(layer: string, id: string, pan: number): Pose {
+  const heaven = id === "star" || id === "time";
+  const dawn = ["light", "risen", "life", "receive"].includes(id);
+  const hidden: Pose = [0, 0, 0];
+  switch (layer) {
+    case "sky":
+      return [pan * 0.07, heaven ? 105 : 0, 1];
+    case "star":
+      return [
+        0,
+        heaven ? 0 : ["choir", "angel"].includes(id) ? -58 : 49,
+        dawn ? 0 : 1,
+      ];
+    case "clouds":
+      return [pan * 0.18, heaven ? 172 : 0, 0.35];
+    case "mountains":
+      return [pan * 0.27, heaven ? 194 : 0, 1];
+    case "ground":
+      return [pan * 0.53, heaven ? 172 : 0, 1];
+    case "front":
+      return [pan, heaven ? 131 : 0, 1];
+    case "dawn":
+      return [0, 0, dawn ? 1 : id === "choir" ? 0.52 : 0];
+    case "town":
+      return [
+        heaven ? -335 : 0,
+        heaven ? 147 : 0,
+        [
+          "village",
+          "journey",
+          "caravan",
+          "gifts",
+          "choir",
+          "angel",
+          "ministry",
+        ].includes(id)
+          ? 1
+          : 0,
+      ];
+    case "letter":
+      return [
+        0,
+        id === "opening"
+          ? 0
+          : id === "letter"
+            ? -38
+            : id === "sender"
+              ? 74
+              : 440,
+        ["opening", "letter", "sender"].includes(id) ? 1 : 0,
+      ];
+    case "family":
+      return [
+        0,
+        id === "stable" ? 25 : 0,
+        ["stable", "birth", "shepherds", "gifts"].includes(id) ? 1 : 0,
+      ];
+    case "road":
+      return [
+        id === "village" ? 342 : id === "journey" ? 0 : -340,
+        0,
+        id === "journey" ? 1 : 0,
+      ];
+    case "sheep":
+      return [
+        id === "birth" ? -360 : id === "shepherds" ? 88 : 0,
+        0,
+        ["fields", "angel", "choir", "shepherds"].includes(id) ? 1 : 0,
+      ];
+    case "caravan":
+      return [
+        id === "caravan" ? 0 : id === "gifts" ? -420 : 391,
+        0,
+        id === "caravan" ? 1 : 0,
+      ];
+    case "angel":
+      return [0, id === "angel" || id === "choir" ? 0 : -480, 1];
+    case "choir":
+      return [0, id === "choir" ? 0 : -490, 1];
+    case "gifts":
+      return [0, id === "gifts" ? 0 : -70, id === "gifts" ? 1 : 0];
+    case "people":
+      return [id === "light" ? 390 : 0, 0, id === "ministry" ? 1 : 0];
+    case "shadow":
+      return [
+        0,
+        0,
+        id === "sin" || id === "reason" ? 1 : id === "cross" ? 0.35 : 0,
+      ];
+    case "cross":
+      return [
+        0,
+        id === "sin" ? 250 : 0,
+        ["reason", "cross"].includes(id) ? 1 : 0,
+      ];
+    case "tomb":
+      return [
+        id === "cross" ? 380 : 0,
+        0,
+        id === "burial" || id === "risen" ? 1 : 0,
+      ];
+    case "stone":
+      return [
+        id === "cross" ? 380 : id === "risen" ? 191 : 0,
+        0,
+        id === "burial" || id === "risen" ? 1 : 0,
+      ];
+    case "hands":
+      return [
+        0,
+        id === "life" ? 103 : 0,
+        ["life", "receive"].includes(id) ? 1 : 0,
+      ];
+    default:
+      return hidden;
+  }
+}
+export function buildTimeline(
+  stage: HTMLElement,
+  shots: StorySequence[],
+  index: number,
+) {
+  const timeline = gsap.timeline({
+    paused: true,
+    defaults: { duration: 1, ease: "none" },
+  });
+  const after = shots[index].timelineId;
+  const before = shots[index - 1]?.timelineId ?? "opening";
+  // Preserve each previous end pose exactly, including the accumulated camera offset.
+  function offset(end: number) {
+    return shots
+      .slice(0, end)
+      .reduce(
+        (v, s) =>
+          s.direction === "left"
+            ? Math.max(-405, v - 130)
+            : s.direction === "right"
+              ? Math.min(405, v + 130)
+              : v * 0.5,
+        0,
+      );
+  }
+  const start = offset(index),
+    end = offset(index + 1);
+  stage.querySelectorAll<SVGGElement>("[data-layer]").forEach((el) => {
+    const name = el.dataset.layer!;
+    const [x, y, opacity] = pose(name, before, start);
+    const [tx, ty, to] = pose(name, after, end);
+    const state = { x, y, opacity };
+    const render = () => {
+      el.style.transform = "translate(" + state.x + "px," + state.y + "px)";
+      el.style.opacity = String(state.opacity);
+      el.style.visibility = state.opacity === 0 ? "hidden" : "visible";
+    };
+    render();
+    if ((!opacity && !to) || (x === tx && y === ty && opacity === to)) return;
+    timeline.to(state, { x: tx, y: ty, opacity: to, onUpdate: render }, 0);
+  });
+  const riders = stage.querySelectorAll<SVGGElement>("[data-rider]");
+  const swing = { p: 0 };
+  timeline.to(
+    swing,
+    {
+      p: 1,
+      onUpdate: () =>
+        riders.forEach((el, i) => {
+          const wave =
+            after === "caravan"
+              ? Math.sin(swing.p * Math.PI * 10 + i) *
+                Math.sin(swing.p * Math.PI)
+              : 0;
+          el.setAttribute(
+            "transform",
+            `translate(0 ${wave * 4}) rotate(${wave * 3} 65 70)`,
+          );
+        }),
+    },
+    0,
+  );
+  return timeline;
+}
