@@ -1,5 +1,16 @@
 # 10-Day Christmas Shipping Roadmap (Dec 15 – Dec 24, 2026)
 
+## Cinematic revision • December 17–24
+
+- [x] Dec 17–18 • [Prototype and gesture engine](features/journey.md), review narration and [art brief](features/art-brief.md).
+- [ ] Dec 19 • Review portrait motion and artwork. Complete prayer and celebration on schedule.
+- [ ] Dec 20 • Integrate approved Nativity artwork and final recordings.
+- [ ] Dec 21–22 • Resolve Redemption art, personalize gifts and verify social cards.
+- [ ] Dec 23 • Check touch, Safari, Android, offline media recovery and frame pacing.
+- [ ] Dec 24 • Review launch readiness. Release only with separate authorization.
+
+Keep the existing player available until approval. Defer articulated movement, extra effects and optional sounds before reducing narrative coverage.
+
 **Project**: *The Greatest Gift* — Christmas Gospel Interactive Storytelling Website  
 **Target Launch**: Ship production-ready before **December 25, 2026** (Christmas Eve soft launch on **December 24, 2026**).  
 **Tracking Rule**: Keep checkboxes as `- [ ]` until all automated & manual verification checks for that day pass. Whenever a milestone is finished, update **`README.md`**, **`docs/ROADMAP.md`**, and **`christmas-gospel-flow.drawio`** together.  

@@ -1,4 +1,4 @@
-<mxfile host="app.diagrams.net" modified="2026-12-15T14:15:00.000Z" agent="Antigravity" version="24.7.17" pages="5">
+<mxfile host="app.diagrams.net" agent="Codex" version="24.7.17" pages="10">
   <diagram id="page-user-flow" name="1. User Flow">
     <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="1520" adaptiveColors="auto">
       <root>
@@ -604,6 +604,138 @@
         <mxCell id="s3_e56" value="Swipe → + Chime" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=2.5;fontColor=#065F46;fontStyle=1;endArrow=block;endFill=1;" edge="1" parent="1" source="shot5" target="shot6">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cinema-6" name="6. Cinematic journey">
+    <mxGraphModel page="1" pageWidth="990" pageHeight="840" grid="1">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="title" value="THE GREATEST GIFT   /   Cinematic journey" style="rounded=1;fillColor=#0b1120;fontColor=#ffdb87;fontSize=22;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="45" y="30" width="896" height="64" as="geometry"/></mxCell>
+        <mxCell id="n0" value="01  Open wax seal • unlock audio" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="45" y="128" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="n1" value="02  Christmas letter • optional sender" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="365" y="128" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n0" target="n1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n2" value="03  Bethlehem and the birth" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="685" y="128" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n3" value="04  Shepherds • later, the Magi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1c4355;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="685" y="262" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n4" value="05  Ministry, Cross and Resurrection" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1c4355;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="365" y="262" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n5" value="06  Receive the gift" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1c4355;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="45" y="262" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n4" target="n5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n6" value="07  Prayer • wait for explicit Amen" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#763d3d;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="45" y="396" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n5" target="n6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n7" value="08  Celebration" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#763d3d;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="365" y="396" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n6" target="n7"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n8" value="09  Planned • personalize and share" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#763d3d;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="685" y="396" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n7" target="n8"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cinema-7" name="7. Gesture and animation architecture">
+    <mxGraphModel page="1" pageWidth="990" pageHeight="840" grid="1">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="title" value="THE GREATEST GIFT   /   Gesture and animation architecture" style="rounded=1;fillColor=#0b1120;fontColor=#ffdb87;fontSize=22;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="45" y="30" width="896" height="64" as="geometry"/></mxCell>
+        <mxCell id="n0" value="01  Pointer • wheel • keys • assistance" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="45" y="128" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="n1" value="02  Axis lock • 8 px and 1.3× dominance" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="365" y="128" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n0" target="n1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n2" value="03  Normalized travel from gesture start" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="685" y="128" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n3" value="04  Seek paused GSAP timeline" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1c4355;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="685" y="262" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n4" value="05  Render depth, actors and light" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1c4355;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="365" y="262" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n5" value="06  Release • nearest checkpoint" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1c4355;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="45" y="262" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n4" target="n5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n6" value="07  Current sentence or timed fallback" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#763d3d;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="45" y="396" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n5" target="n6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n7" value="08  Fresh forward input at end" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#763d3d;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="365" y="396" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n6" target="n7"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n8" value="09  Next shot • stop assistance at prayer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#763d3d;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="685" y="396" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n7" target="n8"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cinema-8" name="8. Expanded Nativity storyboard">
+    <mxGraphModel page="1" pageWidth="990" pageHeight="840" grid="1">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="title" value="THE GREATEST GIFT   /   Expanded Nativity storyboard" style="rounded=1;fillColor=#0b1120;fontColor=#ffdb87;fontSize=22;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="45" y="30" width="896" height="64" as="geometry"/></mxCell>
+        <mxCell id="n0" value="01  Tap • open the gift" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="45" y="128" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="n1" value="02  ↑ Letter and optional tribute" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="365" y="128" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n0" target="n1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n2" value="03  ↑ Follow the star" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="685" y="128" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n3" value="04  ↓ Bethlehem" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1c4355;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="685" y="262" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n4" value="05  ← Mary and Joseph" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1c4355;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="365" y="262" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n5" value="06  ← Stable" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1c4355;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="45" y="262" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n4" target="n5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n6" value="07  ↓ Birth of Jesus" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#763d3d;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="45" y="396" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n5" target="n6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n7" value="08  → Shepherds in the fields" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#763d3d;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="365" y="396" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n6" target="n7"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n8" value="09  ↓ Announcing angel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#763d3d;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="685" y="396" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n7" target="n8"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n9" value="10  ↓ Heavenly choir" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="685" y="530" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n8" target="n9"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n10" value="11  → Shepherds approach" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="365" y="530" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n9" target="n10"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n11" value="12  ↑ Time passes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="45" y="530" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n10" target="n11"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n12" value="13  ← Wise Men arrive" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1c4355;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="45" y="664" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n11" target="n12"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n13" value="14  ↓ Three gifts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1c4355;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="365" y="664" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n12" target="n13"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n14" value="15  ↑ God's gift" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1c4355;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="685" y="664" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n13" target="n14"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cinema-9" name="9. Character and environment assets">
+    <mxGraphModel page="1" pageWidth="990" pageHeight="840" grid="1">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="title" value="THE GREATEST GIFT   /   Character and environment assets" style="rounded=1;fillColor=#0b1120;fontColor=#ffdb87;fontSize=22;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="45" y="30" width="896" height="64" as="geometry"/></mxCell>
+        <mxCell id="n0" value="01  Sky • stars and clouds" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="45" y="128" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="n1" value="02  Distance • hills and village" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="365" y="128" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="n2" value="03  Ground • paths, fire and water" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="685" y="128" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="n3" value="04  Mary, Joseph, donkey and villagers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1c4355;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="685" y="262" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="n4" value="05  Manger • swaddled Jesus" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1c4355;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="365" y="262" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="n5" value="06  Shepherds and sheep" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1c4355;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="45" y="262" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="n6" value="07  Announcing angel and choir" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#763d3d;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="45" y="396" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="n7" value="08  Three riders, camels and gifts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#763d3d;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="365" y="396" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="n8" value="09  Ministry • Jesus and disciples" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#763d3d;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="685" y="396" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="n9" value="10  Passion • soldiers and witnesses" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="685" y="530" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="n10" value="11  Tomb • women and separate stone" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="365" y="530" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="n11" value="12  Recipient • hands, heart and ribbon" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="45" y="530" width="256" height="82" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cinema-10" name="10. Redemption Arc">
+    <mxGraphModel page="1" pageWidth="990" pageHeight="840" grid="1">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="title" value="THE GREATEST GIFT   /   Redemption Arc" style="rounded=1;fillColor=#0b1120;fontColor=#ffdb87;fontSize=22;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="45" y="30" width="896" height="64" as="geometry"/></mxCell>
+        <mxCell id="n0" value="01  ← Jesus and disciples" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="45" y="128" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="n1" value="02  ↓ Separation from God" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="365" y="128" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n0" target="n1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n2" value="03  ↑ Why Jesus came" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#131E3A;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="685" y="128" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n3" value="04  Hold or tap • symbolic Cross" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1c4355;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="685" y="262" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n4" value="05  ← Burial and stone" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1c4355;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="365" y="262" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n5" value="06  → Roll the stone away" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1c4355;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="45" y="262" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n4" target="n5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n6" value="07  ↑ Eternal life" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#763d3d;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="45" y="396" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n5" target="n6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n7" value="08  Tap • receive the gift" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#763d3d;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="365" y="396" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n6" target="n7"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n8" value="09  Prayer • explicit Amen only" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#763d3d;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="685" y="396" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n7" target="n8"><mxGeometry relative="1" as="geometry"/></mxCell>
       </root>
     </mxGraphModel>
   </diagram>

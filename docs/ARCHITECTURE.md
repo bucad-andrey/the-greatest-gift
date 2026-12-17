@@ -1,5 +1,9 @@
 # Architecture & Storyboard Specification
 
+## December 17 revision
+
+The [cinematic player and sequence diagram](features/journey.md) define the development experience. [Artwork delivery](features/art-brief.md) and tabs 6–10 of the master diagram govern the new compositions. The earlier six-beat player below remains the production fallback during review.
+
 > Reference architecture for **The Greatest Gift** (`c:\Andrey\The Gospel`), aligned with the editable multi-page diagram in `christmas-gospel-flow.drawio`.
 
 ---

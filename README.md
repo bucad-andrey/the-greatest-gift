@@ -1,5 +1,12 @@
 # The Greatest Gift — Christmas Gospel Interactive Storytelling
 
+## Cinematic review
+
+Run `npm.cmd run dev` with Node 22.16+ and open [three shots](http://localhost:3000/?preview=cinema) or the [extended storyboard](http://localhost:3000/?preview=journey&demoSender=Andrey). The standard URL keeps the existing experience. See [controls and decisions](docs/features/journey.md) and the [Antigravity brief](docs/features/art-brief.md).
+
+- [x] Implement the development preview, four-direction controller and illustrative story sequences.
+- [ ] Approve final artwork, verify on physical devices and promote the revised player.
+
 > A responsive, **mobile-first interactive storytelling web app** sharing the true meaning of Christmas — the birth of Jesus Christ, the Perfect Gift, who offers us the Gift of Eternal Life — culminating in a voice-guided **Prayer of Salvation** and a **"Send This Gift to Someone You Love"** viral sharing loop.
 
 **Target Launch**: Before **December 25, 2026** (Christmas Eve soft launch on **December 24, 2026**).
