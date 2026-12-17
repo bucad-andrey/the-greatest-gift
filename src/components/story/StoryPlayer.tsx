@@ -35,20 +35,21 @@ import {
 
 export interface StoryPlayerProps {
   gift?: StoryGift | null;
+  prayerEntry?: { muted: boolean; onRestart: (back: boolean, muted: boolean) => void };
 }
 
 type StoryPhase = "landing" | "playing" | "celebration";
 
-export function StoryPlayer({ gift }: StoryPlayerProps) {
+export function StoryPlayer({ gift, prayerEntry }: StoryPlayerProps) {
   const prefersReducedMotion = useReducedMotion();
   const shouldReduceMotion = Boolean(prefersReducedMotion);
   const activeScenes = useMemo(() => getActiveScenes(gift), [gift]);
 
-  const [phase, setPhase] = useState<StoryPhase>("landing");
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [phase, setPhase] = useState<StoryPhase>(prayerEntry ? "playing" : "landing");
+  const [activeIndex, setActiveIndex] = useState(prayerEntry ? activeScenes.length - 1 : 0);
   const [isPaused, setIsPaused] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
-  const [audioUnlocked, setAudioUnlocked] = useState(false);
+  const [isMuted, setIsMuted] = useState(prayerEntry?.muted ?? false);
+  const [audioUnlocked, setAudioUnlocked] = useState(!!prayerEntry);
   const [sceneProgress, setSceneProgress] = useState(0);
   const [activeCaptionIndex, setActiveCaptionIndex] = useState(-1);
   const [prayerResetTick, setPrayerResetTick] = useState(0);
@@ -84,7 +85,8 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const lastSwipeAtRef = useRef(0);
 
-  useEffect(() => () => audioManager.dispose(), []);
+  const fromJourney = !!prayerEntry;
+  useEffect(() => () => { if (!fromJourney) audioManager.dispose(); }, [fromJourney]);
 
   useEffect(() => {
     setActiveIndex((prev) =>
@@ -282,10 +284,11 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
   }, []);
 
   const goPrev = useCallback(() => {
+    if (prayerEntry) return prayerEntry.onRestart(true, isMuted);
     if (clampedIndex <= 0) return;
     setIsPaused(false);
     setActiveIndex((prev) => Math.max(0, prev - 1));
-  }, [clampedIndex]);
+  }, [clampedIndex, prayerEntry, isMuted]);
 
   const goNext = useCallback(() => {
     if (currentScene.id === 8) return;
@@ -392,11 +395,12 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
   }, []);
 
   const handleReplay = useCallback(() => {
+    if (prayerEntry) return prayerEntry.onRestart(false, isMuted);
     setActiveIndex(0);
     setIsPaused(false);
     setPrayerResetTick(0);
     setPhase("playing");
-  }, []);
+  }, [prayerEntry, isMuted]);
 
   // Keyboard navigation while playing
   useEffect(() => {
@@ -578,6 +582,7 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
             <header className="absolute inset-x-0 top-0 z-30 safe-top px-4 pt-3">
               <div
                 aria-label="Story progress"
+                hidden={fromJourney}
                 className="flex w-full items-center gap-1.5"
               >
                 {activeScenes.map((scene, i) => {
