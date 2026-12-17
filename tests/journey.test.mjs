@@ -26,6 +26,62 @@ const hooks = registerHooks({
 const { control } = await import("../src/components/story/journey/control.ts");
 hooks.deregister();
 
+test("each travel shot takes one swipe and rejects an ambiguous diagonal", async (t) => {
+  for (const shot of script.filter((s) => s.action === "travel")) {
+    await t.test(shot.id, (sub) => {
+      const { send, callbacks, advance, exits } = setup(sub, shot.id);
+      callbacks.onEnd();
+      send("pointerdown", 190, 300);
+      send("pointerup", 260, 372);
+      advance(1800);
+      assert.equal(exits(), 0);
+      const [dx, dy] = {
+        down: [0, 80],
+        up: [0, -80],
+        left: [-80, 0],
+        right: [80, 0],
+      }[shot.direction];
+      send("pointerdown", 190, 300);
+      send("pointerup", 190 + dx, 300 + dy);
+      advance(1800);
+      assert.equal(exits(), 1);
+    });
+  }
+});
+
+test("the camera reveals the child at birth and rolls the stone in both directions", async () => {
+  const { buildTimeline } = await import(
+    "../src/components/story/journey/timeline.ts"
+  );
+  for (const [id, layer] of [
+    ["birth", "newborn"],
+    ["risen", "stone"],
+    ["choir", "choir"],
+    ["star", "letter"],
+  ]) {
+    const el = { dataset: { layer }, style: {} };
+    const stage = {
+      querySelectorAll: (q) => (q === "[data-layer]" ? [el] : []),
+    };
+    const timeline = buildTimeline(
+      stage,
+      script,
+      script.findIndex((s) => s.id === id),
+    );
+    const start = { ...el.style };
+    if (id === "birth") assert.equal(start.visibility, "hidden");
+    timeline.progress(0.2);
+    if (id === "choir" || id === "birth") assert.deepEqual(el.style, start);
+    timeline.progress(1);
+    if (id === "birth") assert.equal(el.style.opacity, "1");
+    if (id === "risen") assert.match(el.style.transform, /rotate\(2\./);
+    if (id === "star") assert.equal(el.style.visibility, "hidden");
+    timeline.progress(0);
+    assert.deepEqual(el.style, start);
+    timeline.kill();
+  }
+});
+
 test("one downward swipe completes the star and cues the next shot once", (t) => {
   const { send, callbacks, advance, exits } = setup(t, "star", false);
   callbacks.onEnd();

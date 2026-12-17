@@ -130,17 +130,19 @@ function Manger() {
         stroke="#da9354"
         strokeWidth="14"
       />
-      <circle cx="210" cy="460" r="155" fill="url(#glow)" />
-      <Person x={156} y={522} s={1.95} robe="#40819a" veil="#ffe6bb" />
-      <Person x={266} y={522} s={2.3} robe="#904034" />
-      <path
-        d="M177 502L241 545M241 502L177 545"
-        stroke="#b47640"
-        strokeWidth="8"
-      />
-      <rect x="179" y="481" width="62" height="24" rx="12" fill="#fff1ca" />
-      <circle cx="193" cy="489" r="10" fill="#d6915f" />
-      <path d="M166 498H254L238 518H182Z" fill="#d99141" />
+      <g data-layer="newborn">
+        <circle cx="210" cy="460" r="155" fill="url(#glow)" />
+        <Person x={156} y={522} s={1.95} robe="#40819a" veil="#ffe6bb" />
+        <Person x={266} y={522} s={2.3} robe="#904034" />
+        <path
+          d="M177 502L241 545M241 502L177 545"
+          stroke="#b47640"
+          strokeWidth="8"
+        />
+        <rect x="179" y="481" width="62" height="24" rx="12" fill="#fff1ca" />
+        <circle cx="193" cy="489" r="10" fill="#d6915f" />
+        <path d="M166 498H254L238 518H182Z" fill="#d99141" />
+      </g>
     </g>
   );
 }
@@ -373,6 +375,17 @@ export function Stage({
           fill="#47364a"
           stroke="#a77e69"
           strokeWidth="9"
+        />
+        <path
+          d="M125 451L151 421L188 404L215 408M168 544L212 552L254 519M260 445L237 430L218 443"
+          fill="none"
+          stroke="#82606a"
+          strokeWidth="7"
+          strokeLinecap="round"
+        />
+        <path
+          d="M126 501L155 469L173 481L204 462L181 495L158 488Z"
+          fill="#302339"
         />
       </g>
       <g data-layer="hands">

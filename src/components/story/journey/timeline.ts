@@ -2,6 +2,13 @@ import { gsap } from "gsap";
 import type { StorySequence } from "@/lib/journey";
 
 type Pose = [number, number, number]; // x, y, opacity in the shared 420 × 840 viewBox
+const tracks: Record<string, Record<string, [number, number]>> = {
+  star: { letter: [0, 0.55], clouds: [0.1, 0.8], star: [0.18, 0.82] },
+  caravan: { town: [0.24, 0.76], caravan: [0, 0.93] },
+  choir: { angel: [0, 0.62], choir: [0.28, 0.72], dawn: [0.4, 0.6] },
+  birth: { family: [0, 0.6], newborn: [0.22, 0.78] },
+  risen: { dawn: [0.18, 0.82] },
+};
 function pose(layer: string, id: string, pan: number): Pose {
   const heaven = id === "star" || id === "time";
   const dawn = ["light", "risen", "life", "receive"].includes(id);
@@ -52,6 +59,12 @@ function pose(layer: string, id: string, pan: number): Pose {
               ? 74
               : 440,
         ["opening", "letter", "sender"].includes(id) ? 1 : 0,
+      ];
+    case "newborn":
+      return [
+        0,
+        id === "stable" ? -36 : 0,
+        ["birth", "shepherds", "gifts"].includes(id) ? 1 : 0,
       ];
     case "family":
       return [
@@ -105,7 +118,7 @@ function pose(layer: string, id: string, pan: number): Pose {
       ];
     case "stone":
       return [
-        id === "cross" ? 380 : id === "risen" ? 191 : 0,
+        id === "cross" ? 380 : ["risen", "life"].includes(id) ? 191 : 0,
         0,
         id === "burial" || id === "risen" ? 1 : 0,
       ];
@@ -153,12 +166,23 @@ export function buildTimeline(
     const state = { x, y, opacity };
     const render = () => {
       el.style.transform = "translate(" + state.x + "px," + state.y + "px)";
+      if (name === "stone") {
+        el.style.transformOrigin = "196px 475px";
+        const roll = after === "risen" || before === "risen" ? state.x / 92 : 0;
+        el.style.transform += " rotate(" + roll + "rad)";
+      }
       el.style.opacity = String(state.opacity);
       el.style.visibility = state.opacity === 0 ? "hidden" : "visible";
     };
     render();
     if ((!opacity && !to) || (x === tx && y === ty && opacity === to)) return;
-    timeline.to(state, { x: tx, y: ty, opacity: to, onUpdate: render }, 0);
+    // Stagger reveals within a single reversible gesture, never on timers.
+    const [at, duration] = tracks[after]?.[name] ?? [0, 1];
+    timeline.to(
+      state,
+      { x: tx, y: ty, opacity: to, duration, onUpdate: render },
+      at,
+    );
   });
   const riders = stage.querySelectorAll<SVGGElement>("[data-rider]");
   const swing = { p: 0 };
