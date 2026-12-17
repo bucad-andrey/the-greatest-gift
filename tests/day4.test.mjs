@@ -9,11 +9,21 @@ import {
   preloadNativityAssets,
 } from "../src/lib/nativityAssets.ts";
 import {
+  NATIVITY_BEATS,
+  clampBeatIndex,
+  computeInteractiveNativityCamera,
   computeLayerReveal,
   computeNativityCamera,
   computeParallaxOffsetPct,
   computePeripheralOpacity,
+  getAngelDescentOffsetPct,
+  isLayerVisibleInBeat,
 } from "../src/lib/nativityChoreography.ts";
+import {
+  AudioManager,
+  JOY_TO_THE_WORLD_PATH,
+  audioManager,
+} from "../src/lib/audioManager.ts";
 
 const ROOT_DIR = process.cwd();
 const NATIVITY_DIR = path.join(ROOT_DIR, "public", "scenes", "nativity");
@@ -438,6 +448,192 @@ describe("Day 4 pure choreography math (src/lib/nativityChoreography.ts)", () =>
   });
 });
 
+describe("Day 4 interactive 6-beat Nativity state machine (src/lib/nativityChoreography.ts)", () => {
+  it("defines 6 ordered beats with expected IDs and gesture directions", () => {
+    assert.equal(NATIVITY_BEATS.length, 6);
+    assert.deepEqual(
+      NATIVITY_BEATS.map((b) => b.index),
+      [0, 1, 2, 3, 4, 5],
+    );
+    assert.deepEqual(
+      NATIVITY_BEATS.map((b) => b.id),
+      ["star", "manger", "wise-men", "jesus", "shepherds", "gathering-angels"],
+    );
+    assert.deepEqual(
+      NATIVITY_BEATS.map((b) => b.gesture),
+      ["down", "right", "left", "left", "right", "continue"],
+    );
+    for (const beat of NATIVITY_BEATS) {
+      assert.ok(beat.title.trim().length > 0);
+      assert.ok(beat.narration.trim().length > 0);
+      assert.ok(beat.promptLabel.trim().length > 0);
+    }
+    assert.equal(NATIVITY_BEATS[5].playJoyChime, true);
+  });
+
+  it("clampBeatIndex normalizes out-of-range and non-finite values safely", () => {
+    assert.equal(clampBeatIndex(-5), 0);
+    assert.equal(clampBeatIndex(-0), 0);
+    assert.equal(clampBeatIndex(Number.NaN), 0);
+    assert.equal(clampBeatIndex(Number.POSITIVE_INFINITY), 0);
+    assert.equal(clampBeatIndex(Number.NEGATIVE_INFINITY), 0);
+    assert.equal(clampBeatIndex(2.9), 2);
+    assert.equal(clampBeatIndex(5), 5);
+    assert.equal(clampBeatIndex(99), 5);
+  });
+
+  it("computeInteractiveNativityCamera stays within overscan bounds and locks under reducedMotion", () => {
+    for (let i = 0; i < NATIVITY_BEATS.length; i += 1) {
+      assert.deepEqual(computeInteractiveNativityCamera(i, true), {
+        scale: 1,
+        translateXPct: 0,
+        translateYPct: 0,
+      });
+
+      const cam = computeInteractiveNativityCamera(i, false);
+      const maxOverscan = Math.max(0, (cam.scale - 1) * 50) + 1e-8;
+      assert.ok(
+        Math.abs(cam.translateXPct) <= maxOverscan,
+        `Beat ${i} translateXPct (${cam.translateXPct}) exceeds overscan (${maxOverscan})`,
+      );
+      assert.ok(
+        Math.abs(cam.translateYPct) <= maxOverscan,
+        `Beat ${i} translateYPct (${cam.translateYPct}) exceeds overscan (${maxOverscan})`,
+      );
+    }
+
+    assert.deepEqual(computeInteractiveNativityCamera(5, false), {
+      scale: 1,
+      translateXPct: 0,
+      translateYPct: 0,
+    });
+  });
+
+  it("isLayerVisibleInBeat reveals each group in sequence, clears peripherals on Jesus zoom, and restores all 17 layers on Beat 5", () => {
+    const visibleAt = (beatIdx) =>
+      NATIVITY_LAYERS.filter((l) => isLayerVisibleInBeat(l.id, beatIdx)).map((l) => l.id);
+
+    assert.deepEqual(visibleAt(0), ["sky-stars", "bethlehem-star"]);
+
+    assert.ok(isLayerVisibleInBeat("stable-arch", 1));
+    assert.ok(!isLayerVisibleInBeat("baby-jesus-manger", 1));
+    assert.ok(!isLayerVisibleInBeat("three-wise-men", 1));
+
+    assert.ok(isLayerVisibleInBeat("three-camels", 2));
+    assert.ok(isLayerVisibleInBeat("three-wise-men", 2));
+
+    assert.ok(isLayerVisibleInBeat("manger-glow", 3));
+    assert.ok(isLayerVisibleInBeat("baby-jesus-manger", 3));
+    assert.ok(isLayerVisibleInBeat("mary", 3));
+    assert.ok(isLayerVisibleInBeat("joseph", 3));
+    for (const peripheralId of [
+      "bethlehem-star",
+      "three-camels",
+      "three-wise-men",
+      "shepherds",
+      "shepherds-sheep",
+      "angels-glow-left",
+      "angels-group-left",
+      "angels-glow-right",
+      "angels-group-right",
+    ]) {
+      assert.equal(
+        isLayerVisibleInBeat(peripheralId, 3),
+        false,
+        `Beat 3 (jesus) must clear peripheral layer ${peripheralId}`,
+      );
+    }
+
+    assert.ok(isLayerVisibleInBeat("shepherds", 4));
+    assert.ok(isLayerVisibleInBeat("shepherds-sheep", 4));
+    assert.ok(isLayerVisibleInBeat("angels-group-left", 4));
+    assert.ok(!isLayerVisibleInBeat("angels-group-right", 4));
+
+    assert.equal(visibleAt(5).length, 17);
+  });
+
+  it("getAngelDescentOffsetPct keeps left angels in-frame on Beat 4, descends right angels -28->0 on Beat 5, and honors reducedMotion", () => {
+    for (let i = 0; i < NATIVITY_BEATS.length; i += 1) {
+      assert.equal(getAngelDescentOffsetPct("angels-group-left", i, true), 0);
+      assert.equal(getAngelDescentOffsetPct("angels-group-right", i, true), 0);
+      assert.equal(getAngelDescentOffsetPct("baby-jesus-manger", i, false), 0);
+    }
+
+    for (let i = 0; i <= 3; i += 1) {
+      assert.equal(getAngelDescentOffsetPct("angels-group-left", i, false), -28);
+      assert.equal(getAngelDescentOffsetPct("angels-group-right", i, false), -28);
+    }
+
+    assert.equal(getAngelDescentOffsetPct("angels-group-left", 4, false), 0);
+    assert.equal(getAngelDescentOffsetPct("angels-group-right", 4, false), -28);
+
+    assert.equal(getAngelDescentOffsetPct("angels-group-left", 5, false), 0);
+    assert.equal(getAngelDescentOffsetPct("angels-group-right", 5, false), 0);
+  });
+});
+
+describe("Day 4 Joy to the World chime & audio bundle budget", () => {
+  const ALL_AUDIO_FILES = [
+    "soundtrack.mp3",
+    "joy-to-the-world.mp3",
+    "vo-01-greeting.mp3",
+    "vo-02-sender.mp3",
+    "vo-03-birth.mp3",
+    "vo-04-reason.mp3",
+    "vo-05-perfect-gift.mp3",
+    "vo-06-eternal-life.mp3",
+    "vo-07-receive.mp3",
+    "vo-08-prayer.mp3",
+  ];
+  const MAX_TOTAL_AUDIO_BYTES = 350 * 1024;
+
+  it("includes joy-to-the-world.mp3 and keeps all 10 public/audio/*.mp3 files strictly < 350 KB", async () => {
+    const audioDir = path.join(ROOT_DIR, "public", "audio");
+    let totalBytes = 0;
+
+    for (const filename of ALL_AUDIO_FILES) {
+      const fileStat = await stat(path.join(audioDir, filename));
+      assert.ok(fileStat.isFile(), `${filename} must be a regular file`);
+      assert.ok(fileStat.size > 0, `${filename} must be non-empty`);
+      totalBytes += fileStat.size;
+    }
+
+    assert.ok(
+      totalBytes < MAX_TOTAL_AUDIO_BYTES,
+      `Combined public/audio/*.mp3 size (${totalBytes} bytes) must be < ${MAX_TOTAL_AUDIO_BYTES} bytes`,
+    );
+  });
+
+  it("exports JOY_TO_THE_WORLD_PATH and SSR-safe playChime/stopChimes respecting mute, pause, visibility, and scene transitions", async () => {
+    assert.equal(JOY_TO_THE_WORLD_PATH, "/audio/joy-to-the-world.mp3");
+    assert.ok(audioManager instanceof AudioManager);
+    assert.equal(typeof audioManager.playChime, "function");
+    assert.equal(typeof audioManager.stopChimes, "function");
+
+    assert.equal(typeof window, "undefined");
+    assert.doesNotThrow(() => {
+      audioManager.playChime(JOY_TO_THE_WORLD_PATH, 0.75);
+      audioManager.stopChimes();
+    });
+
+    const raw = await readFile(
+      path.join(ROOT_DIR, "src", "lib", "audioManager.ts"),
+      "utf8",
+    );
+    const code = stripJsComments(raw);
+
+    assert.ok(code.includes("JOY_TO_THE_WORLD_PATH"));
+    assert.ok(code.includes("activeChimes"));
+    assert.ok(code.includes("preloadJoyChime"));
+    assert.match(code, /playChime[\s\S]*?this\.muted\s*\|\|\s*this\.paused/);
+    assert.match(code, /playChime[\s\S]*?visibilityState\s*===\s*["']hidden["']/);
+    assert.match(code, /playScene[\s\S]*?this\.stopChimes\s*\(/);
+    assert.match(code, /stopVoice[\s\S]*?this\.stopChimes\s*\(/);
+    assert.match(code, /replayCurrentScene[\s\S]*?this\.stopChimes\s*\(/);
+    assert.match(code, /dispose[\s\S]*?this\.stopChimes\s*\(/);
+  });
+});
+
 describe("Day 4 Scene3Birth, globals.css, and StoryPlayer.tsx structural invariants", () => {
   it("extends StorySceneComponentProps with optional sceneProgress & isPaused and exports Scene3Birth", async () => {
     const [typesRaw, indexRaw] = await Promise.all([
@@ -450,13 +646,14 @@ describe("Day 4 Scene3Birth, globals.css, and StoryPlayer.tsx structural invaria
 
     assert.match(typesCode, /\bsceneProgress\?\s*:\s*number\b/);
     assert.match(typesCode, /\bisPaused\?\s*:\s*boolean\b/);
+    assert.match(typesCode, /\bonPlayChime\?\s*:/);
     assert.match(
       indexCode,
       /export\s*\{[^}]*\bScene3Birth\b[^}]*\}\s*from\s*["']\.\/Scene3Birth["']/,
     );
   });
 
-  it("enforces Scene3Birth.tsx 800:500 frame lock, choreography wiring, pause/reduced-motion safety, and zero 100vh", async () => {
+  it("enforces Scene3Birth.tsx 800:500 frame lock, 6-beat choreography wiring, chime, gesture guards, pause/reduced-motion safety, and zero 100vh", async () => {
     const [scene3Raw, globalsRaw] = await Promise.all([
       readFile(path.join(SCENES_DIR, "Scene3Birth.tsx"), "utf8"),
       readFile(path.join(ROOT_DIR, "src", "app", "globals.css"), "utf8"),
@@ -470,14 +667,30 @@ describe("Day 4 Scene3Birth, globals.css, and StoryPlayer.tsx structural invaria
     assert.ok(code.includes("useReducedMotion"));
     assert.match(code, /\breducedMotion\b/);
     assert.ok(code.includes("NATIVITY_LAYERS"));
-    assert.ok(code.includes("computeNativityCamera"));
-    assert.ok(code.includes("computeLayerReveal"));
+    assert.ok(code.includes("NATIVITY_BEATS"));
+    assert.ok(code.includes("computeInteractiveNativityCamera"));
+    assert.ok(code.includes("isLayerVisibleInBeat"));
+    assert.ok(code.includes("getAngelDescentOffsetPct"));
     assert.ok(code.includes("computeParallaxOffsetPct"));
+
+    // Interactive 6-beat stage, dot indicator, and Joy to the World chime/banner
+    assert.ok(code.includes('data-interactive-stage="true"'));
+    assert.ok(code.includes('data-testid="nativity-camera"'));
+    assert.ok(code.includes('data-testid="nativity-beat-dot"'));
+    assert.ok(code.includes('data-testid="nativity-beat-prompt"'));
+    assert.ok(code.includes("touch-none"));
+    assert.ok(code.includes("stopPropagation"));
+    assert.ok(code.includes("Joy to the World!"));
+    assert.ok(code.includes("/audio/joy-to-the-world.mp3"));
+    assert.ok(code.includes("onPlayChime"));
+    assert.ok(code.includes("transition-transform"));
+    assert.ok(code.includes("duration-700"));
+    assert.ok(code.includes("duration-0"));
 
     // Pause-aware ambient animations
     assert.ok(code.includes("animationPlayState"));
     assert.ok(code.includes("camera.translateYPct"));
-    assert.ok(code.includes("style={copyStyle("));
+    assert.ok(code.includes("getAmbientBreatheStyle"));
     assert.doesNotMatch(code, /requestAnimationFrame|setInterval|setTimeout/);
     assert.match(code, /isPaused\s*\?\s*["']paused["']\s*:\s*["']running["']/);
 
@@ -501,6 +714,7 @@ describe("Day 4 Scene3Birth, globals.css, and StoryPlayer.tsx structural invaria
     // Ambient CSS keyframes
     assert.match(css, /@keyframes\s+nativity-angel-float\b/);
     assert.match(css, /@keyframes\s+nativity-glow-breathe\b/);
+    assert.match(css, /@keyframes\s+nativity-note-float\b/);
   });
 
   it("wires preloadNativityAssets() on gift open and <Scene3Birth /> in StoryPlayer.tsx while preserving Day 1-3 invariants", async () => {
@@ -524,6 +738,7 @@ describe("Day 4 Scene3Birth, globals.css, and StoryPlayer.tsx structural invaria
     assert.match(scene3CaseMatch[1], /<Scene3Birth\b/);
     assert.match(scene3CaseMatch[1], /\bsceneProgress\b/);
     assert.match(scene3CaseMatch[1], /\bisPaused\b/);
+    assert.match(scene3CaseMatch[1], /\bonPlayChime\b/);
 
     // Old <Star /> placeholder removed
     assert.doesNotMatch(code, /<Star\b/);

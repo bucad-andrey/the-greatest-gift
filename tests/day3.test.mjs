@@ -79,6 +79,11 @@ describe("Day 3 scene modules and barrel exports", () => {
     assert.match(typesCode, /\bscene\s*:\s*StoryScene\b/);
     assert.match(typesCode, /\bgift\??\s*:\s*StoryGift\s*\|\s*null\b/);
     assert.match(typesCode, /\breducedMotion\??\s*:\s*boolean\b/);
+    assert.match(typesCode, /\bonContinue\?\s*:\s*\(\s*\)\s*=>\s*void\b/);
+    assert.match(typesCode, /\bisLastLetterScene\?\s*:\s*boolean\b/);
+    assert.match(typesCode, /\bonRequestNext\?\s*:\s*\(\s*\)\s*=>\s*void\b/);
+    assert.match(typesCode, /\bonRequestPrev\?\s*:\s*\(\s*\)\s*=>\s*void\b/);
+    assert.match(typesCode, /\bonPlayChime\?\s*:\s*\(path:\s*string,\s*volume\?:\s*number\)\s*=>\s*void\b/);
 
     assert.match(
       indexCode,
@@ -281,6 +286,105 @@ describe("Day 3 scene component content contracts", () => {
       "Scene7Receive must include Salvation Emerald aura",
     );
   });
+
+  it("GiftLanding renders animated wax-sealed Christmas envelope while preserving Day 1 copy and safe areas", async () => {
+    const raw = await readFile(
+      path.join(ROOT_DIR, "src", "components", "story", "GiftLanding.tsx"),
+      "utf8",
+    );
+    const code = stripJsComments(raw);
+
+    assert.match(code, /<(?:motion\.)?svg\b/, "GiftLanding must render envelope SVG");
+    assert.ok(code.includes("waxSealFill"), "Must include crimson wax seal gradient");
+    assert.ok(code.includes("envelopePaper"), "Must include envelope paper gradient");
+    assert.ok(code.includes("envelopeFlap"), "Must include envelope flap gradient");
+    assert.ok(code.includes('aria-label="Open wax-sealed Christmas envelope"'));
+    assert.ok(code.includes("A Special Christmas Gift For You"));
+    assert.ok(code.includes("A special Christmas gift from"));
+    assert.ok(code.includes("Tap to Open Your Gift"));
+    assert.ok(code.includes("safe-top"));
+    assert.ok(code.includes("safe-bottom"));
+    assert.doesNotMatch(code, /\b100vh\b/);
+  });
+
+  it("Scene1Greeting and Scene2SenderTribute render opened Letter Cards with Follow the Star swipe-up/tap and double-tap guard", async () => {
+    const [scene1Raw, scene2Raw] = await Promise.all([
+      readFile(path.join(SCENES_DIR, "Scene1Greeting.tsx"), "utf8"),
+      readFile(path.join(SCENES_DIR, "Scene2SenderTribute.tsx"), "utf8"),
+    ]);
+    const scene1Code = stripJsComments(scene1Raw);
+    const scene2Code = stripJsComments(scene2Raw);
+
+    for (const [name, code] of [
+      ["Scene1Greeting.tsx", scene1Code],
+      ["Scene2SenderTribute.tsx", scene2Code],
+    ]) {
+      assert.ok(
+        code.includes('data-interactive-stage="true"'),
+        `${name} must mark letter stage with data-interactive-stage="true"`,
+      );
+      assert.ok(code.includes("pointer-events-auto"), `${name} must use pointer-events-auto`);
+      assert.ok(code.includes("touch-none"), `${name} must lock swipe surface with touch-none`);
+      assert.ok(code.includes("isLastLetterScene"), `${name} must handle isLastLetterScene`);
+      assert.ok(code.includes("hasTransitionedRef"), `${name} must guard against double-tap transitions`);
+      assert.ok(code.includes("isFlyingOut"), `${name} must animate fly-up transition`);
+      assert.ok(code.includes("onAnimationComplete"), `${name} must advance on fly-up completion`);
+      assert.ok(code.includes("stopPropagation"), `${name} must stop event propagation`);
+    }
+
+    assert.ok(scene1Code.includes("Follow the Star ↑"));
+    assert.ok(scene1Code.includes("Read Note →"));
+    assert.ok(scene2Code.includes("Swipe up or tap to Follow the Star ↑"));
+  });
+
+  it("Scene4Reason through Scene7Receive implement interactive Redemption beats with accessible fallbacks", async () => {
+    const [scene4Raw, scene5Raw, scene6Raw, scene7Raw] = await Promise.all([
+      readFile(path.join(SCENES_DIR, "Scene4Reason.tsx"), "utf8"),
+      readFile(path.join(SCENES_DIR, "Scene5PerfectGift.tsx"), "utf8"),
+      readFile(path.join(SCENES_DIR, "Scene6EternalLife.tsx"), "utf8"),
+      readFile(path.join(SCENES_DIR, "Scene7Receive.tsx"), "utf8"),
+    ]);
+    const scene4Code = stripJsComments(scene4Raw);
+    const scene5Code = stripJsComments(scene5Raw);
+    const scene6Code = stripJsComments(scene6Raw);
+    const scene7Code = stripJsComments(scene7Raw);
+
+    // Scene 4: Why He Came (Penalty of Sin -> Cross silhouette)
+    assert.ok(scene4Code.includes('data-interactive-stage="true"'));
+    assert.ok(scene4Code.includes("scene4CrossWood"));
+    assert.ok(scene4Code.includes("isRevealed"));
+    assert.match(scene4Code, /penalty/i);
+    assert.ok(scene4Code.includes("Tap or swipe to see why He came →"));
+    assert.ok(scene4Code.includes("Continue →"));
+    assert.ok(scene4Code.includes("stopPropagation"));
+
+    // Scene 5: The Cross (Press & Hold "Lay It at the Cross" + tap fallback)
+    assert.ok(scene5Code.includes('data-interactive-stage="true"'));
+    assert.ok(scene5Code.includes("HOLD_DURATION_MS"));
+    assert.ok(scene5Code.includes("RING_CIRCUMFERENCE"));
+    assert.ok(scene5Code.includes("shadowOverlayOpacity"));
+    assert.ok(scene5Code.includes("Hold to lay your burdens at the Cross"));
+    assert.ok(scene5Code.includes("Tap to lay burdens at the Cross"));
+    assert.ok(scene5Code.includes("Continue →"));
+    assert.ok(scene5Code.includes("stopPropagation"));
+
+    // Scene 6: Buried & Risen (Stone Tomb + Swipe Right to Roll Stone Away)
+    assert.ok(scene6Code.includes('data-interactive-stage="true"'));
+    assert.ok(scene6Code.includes("ROLL_THRESHOLD"));
+    assert.ok(scene6Code.includes('role="slider"'));
+    assert.ok(scene6Code.includes("scene6StoneGrad"));
+    assert.ok(scene6Code.includes("Swipe right to roll the stone away"));
+    assert.ok(scene6Code.includes("Tap to roll the stone away →"));
+    assert.ok(scene6Code.includes("Continue →"));
+    assert.ok(scene6Code.includes("stopPropagation"));
+
+    // Scene 7: Receive the Free Gift (Tap to Open Your Hands & Receive)
+    assert.ok(scene7Code.includes('data-interactive-stage="true"'));
+    assert.ok(scene7Code.includes("hasReceived"));
+    assert.match(scene7Code, /Tap to Open Your Hands.*Receive/);
+    assert.ok(scene7Code.includes("Pray to Receive Him →"));
+    assert.ok(scene7Code.includes("stopPropagation"));
+  });
 });
 
 describe("StoryPlayer.tsx Day 3 invariants", () => {
@@ -444,6 +548,39 @@ describe("StoryPlayer.tsx Day 3 invariants", () => {
       touchEndBlock,
       /\bgoPrev\s*\(\s*\)/,
       "handleTouchEnd must call goPrev() on swipe right",
+    );
+  });
+
+  it("enforces Guided Interactive Pacing, interactive stage touch guard, footer Back/Next fallback, and scene callback wiring", async () => {
+    const raw = await readFile(
+      path.join(ROOT_DIR, "src", "components", "story", "StoryPlayer.tsx"),
+      "utf8",
+    );
+    const code = stripJsComments(raw);
+
+    assert.ok(
+      code.includes('[data-interactive-stage="true"]'),
+      "StoryPlayer swipe guard must ignore [data-interactive-stage='true']",
+    );
+    assert.ok(code.includes("isLastLetterScene"));
+    assert.ok(code.includes("onContinue: goNext"));
+    assert.ok(code.includes("onRequestNext: goNext"));
+    assert.ok(code.includes("onRequestPrev: goPrev"));
+    assert.ok(code.includes("onPlayChime={handlePlayChime}"));
+    assert.ok(code.includes("← Back"));
+    assert.ok(code.includes("Next →"));
+
+    // Guided Interactive Pacing: handleSceneComplete on Scenes 1-7 sets progress=1 without advancing index
+    const completeMatch = code.match(
+      /const\s+handleSceneComplete\s*=\s*\(\)\s*=>\s*\{([\s\S]*?)\n\s*\};/,
+    );
+    assert.ok(completeMatch, "StoryPlayer must define handleSceneComplete");
+    assert.ok(completeMatch[1].includes("setSceneProgress(1)"));
+    assert.ok(completeMatch[1].includes("setActiveCaptionIndex(-1)"));
+    assert.doesNotMatch(
+      completeMatch[1],
+      /setActiveIndex\s*\(/,
+      "Guided Interactive Pacing must not auto-advance activeIndex when audio ends",
     );
   });
 });

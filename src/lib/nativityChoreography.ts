@@ -124,3 +124,215 @@ export function computeParallaxOffsetPct(
   const offset = cameraXPct * (parallaxDepth - 0.5) * 0.22;
   return normalizeZero(offset);
 }
+
+export type NativityBeatId =
+  | "star"
+  | "manger"
+  | "wise-men"
+  | "jesus"
+  | "shepherds"
+  | "gathering-angels";
+
+export type NativityGestureDirection = "down" | "right" | "left" | "continue";
+
+export interface NativityBeatSpec {
+  readonly index: number;
+  readonly id: NativityBeatId;
+  readonly title: string;
+  readonly narration: string;
+  readonly gesture: NativityGestureDirection;
+  readonly promptLabel: string;
+  readonly camera: NativityCameraState;
+  readonly visibleLayerIds: readonly string[];
+  readonly angelDescentOffsetPct: number;
+  readonly playJoyChime?: boolean;
+}
+
+export const NATIVITY_BEATS: readonly NativityBeatSpec[] = [
+  {
+    index: 0,
+    id: "star",
+    title: "The Star of Bethlehem",
+    narration:
+      "A radiant star appeared in the quiet midnight sky, signaling that heaven's promise had arrived.",
+    gesture: "down",
+    promptLabel: "Drag down to the Manger ↓",
+    camera: { scale: 1.55, translateXPct: 0, translateYPct: 26 },
+    visibleLayerIds: ["sky-stars", "bethlehem-star"],
+    angelDescentOffsetPct: -28,
+  },
+  {
+    index: 1,
+    id: "manger",
+    title: "A Humble Manger",
+    narration:
+      "Under the snowy hills of Bethlehem stood a quiet wooden stable, waiting to welcome the newborn King.",
+    gesture: "right",
+    promptLabel: "Swipe right → Wise Men",
+    camera: { scale: 1.1, translateXPct: 0, translateYPct: 4 },
+    visibleLayerIds: [
+      "sky-stars",
+      "bethlehem-star",
+      "pine-trees",
+      "snow-hill",
+      "stable-arch",
+    ],
+    angelDescentOffsetPct: -28,
+  },
+  {
+    index: 2,
+    id: "wise-men",
+    title: "The Wise Men Follow the Star",
+    narration:
+      "From the East, Wise Men journeyed with treasures in hand, guided by the light of His star.",
+    gesture: "left",
+    promptLabel: "← Swipe left · See Baby Jesus",
+    camera: { scale: 1.08, translateXPct: -3.6, translateYPct: 0.6 },
+    visibleLayerIds: [
+      "sky-stars",
+      "bethlehem-star",
+      "pine-trees",
+      "snow-hill",
+      "stable-arch",
+      "three-camels",
+      "three-wise-men",
+    ],
+    angelDescentOffsetPct: -28,
+  },
+  {
+    index: 3,
+    id: "jesus",
+    title: "Baby Jesus Is Born",
+    narration:
+      "God did not stay far away — He stepped into our world as a newborn baby, lying in a humble manger.",
+    gesture: "left",
+    promptLabel: "← Swipe left · Visit the Shepherds",
+    camera: { scale: 1.4, translateXPct: 0, translateYPct: -19 },
+    visibleLayerIds: [
+      "sky-stars",
+      "pine-trees",
+      "snow-hill",
+      "stable-arch",
+      "manger-glow",
+      "baby-jesus-manger",
+      "mary",
+      "joseph",
+    ],
+    angelDescentOffsetPct: -28,
+  },
+  {
+    index: 4,
+    id: "shepherds",
+    title: "The Shepherds Hear Good News",
+    narration:
+      "Angels lit up the hillside to call humble shepherds: Do not be afraid — a Savior has been born for you.",
+    gesture: "right",
+    promptLabel: "Swipe right → Gather at the Manger",
+    camera: { scale: 1.08, translateXPct: 3.6, translateYPct: 0.6 },
+    visibleLayerIds: [
+      "sky-stars",
+      "bethlehem-star",
+      "pine-trees",
+      "snow-hill",
+      "stable-arch",
+      "manger-glow",
+      "baby-jesus-manger",
+      "mary",
+      "joseph",
+      "angels-glow-left",
+      "angels-group-left",
+      "shepherds",
+      "shepherds-sheep",
+    ],
+    angelDescentOffsetPct: -28,
+  },
+  {
+    index: 5,
+    id: "gathering-angels",
+    title: "Joy to the World!",
+    narration:
+      "Heaven and earth gathered around the manger in worship, singing Glory to God and peace on earth.",
+    gesture: "continue",
+    promptLabel: "Why did He come? →",
+    camera: { scale: 1, translateXPct: 0, translateYPct: 0 },
+    visibleLayerIds: [
+      "sky-stars",
+      "bethlehem-star",
+      "angels-glow-left",
+      "angels-glow-right",
+      "angels-group-left",
+      "angels-group-right",
+      "pine-trees",
+      "three-camels",
+      "snow-hill",
+      "manger-glow",
+      "stable-arch",
+      "baby-jesus-manger",
+      "mary",
+      "joseph",
+      "three-wise-men",
+      "shepherds",
+      "shepherds-sheep",
+    ],
+    angelDescentOffsetPct: 0,
+    playJoyChime: true,
+  },
+] as const;
+
+const BEAT_VISIBLE_LAYER_SETS: readonly ReadonlySet<string>[] =
+  NATIVITY_BEATS.map((beat) => new Set(beat.visibleLayerIds));
+
+export function clampBeatIndex(beatIndex: number): number {
+  if (!Number.isFinite(beatIndex)) {
+    return 0;
+  }
+  const truncated = Math.trunc(beatIndex);
+  return normalizeZero(
+    Math.min(NATIVITY_BEATS.length - 1, Math.max(0, truncated))
+  );
+}
+
+export function computeInteractiveNativityCamera(
+  beatIndex: number,
+  reducedMotion: boolean
+): NativityCameraState {
+  if (reducedMotion) {
+    return { scale: 1, translateXPct: 0, translateYPct: 0 };
+  }
+  const { camera } = NATIVITY_BEATS[clampBeatIndex(beatIndex)];
+  const maxOverscan = Math.max(0, (camera.scale - 1) * 50);
+  const clampOverscan = (value: number) =>
+    normalizeZero(Math.min(maxOverscan, Math.max(-maxOverscan, value)));
+
+  return {
+    scale: camera.scale,
+    translateXPct: clampOverscan(camera.translateXPct),
+    translateYPct: clampOverscan(camera.translateYPct),
+  };
+}
+
+export function isLayerVisibleInBeat(
+  layerId: string,
+  beatIndex: number
+): boolean {
+  const idx = clampBeatIndex(beatIndex);
+  return BEAT_VISIBLE_LAYER_SETS[idx].has(layerId);
+}
+
+export function getAngelDescentOffsetPct(
+  layerId: string,
+  beatIndex: number,
+  reducedMotion: boolean
+): number {
+  if (reducedMotion) {
+    return 0;
+  }
+  const idx = clampBeatIndex(beatIndex);
+  if (layerId === "angels-group-left") {
+    return idx >= 4 ? 0 : NATIVITY_BEATS[idx].angelDescentOffsetPct;
+  }
+  if (layerId === "angels-group-right") {
+    return NATIVITY_BEATS[idx].angelDescentOffsetPct;
+  }
+  return 0;
+}

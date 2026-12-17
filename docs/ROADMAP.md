@@ -32,21 +32,22 @@
 ---
 
 ## Day 3 — Dec 17, 2026: Core Scenes (Scenes 1, 2, 4, 5, 6, 7)
-**Goal**: Replace Day 1 scene placeholders with crafted, animated Starlight Storybook scene components.
+**Goal**: Replace Day 1 scene placeholders with crafted, animated Starlight Storybook scene components and tactile interactive Gospel storytelling.
 
-- [x] Build `Scene1Greeting.tsx` (kinetic gold serif *"Merry Christmas"*, bokeh & starlight sparkles)
+- [x] Build `GiftLanding.tsx` (Wax-Sealed Christmas Envelope) and `Scene1Greeting.tsx` + `Scene2SenderTribute.tsx` as opened Christmas Letter Cards with `"Follow the Star ↑"` swipe-up / tap fly-up transition
 - [x] Build `Scene2SenderTribute.tsx` (circular sender portrait with golden halo, initials fallback, animated name & optional note card)
-- [x] Build `Scene4Reason.tsx`, `Scene5PerfectGift.tsx`, `Scene6EternalLife.tsx` (rising light particles + *John 3:16 · Romans 6:23*), and `Scene7Receive.tsx` (open-hands / glowing heart motif)
-- [x] Polish crossfade transitions and kinetic typography timing inside `StoryPlayer.tsx`
+- [x] Build the 4-beat **Gospel Redemption Arc** across `Scene4Reason.tsx` (Penalty of Sin — manger beam → Cross silhouette), `Scene5PerfectGift.tsx` (The Cross — Press & Hold *"Lay It at the Cross"*), `Scene6EternalLife.tsx` (Buried & Risen — Swipe Right to Roll Stone Away + *John 3:16 · Romans 6:23*), and `Scene7Receive.tsx` (The Free Gift — Tap to Open Your Hands & Receive)
+- [x] Upgrade `StoryPlayer.tsx` with **Guided Interactive Pacing** (waiting for scene gestures + `"Next →"` fallback instead of auto-skipping) alongside upper live captions and swipe polish
 
 ---
 
 ## Day 4 — Dec 18, 2026: Hero Scene 3 (The Birth of Jesus) & 2D Layered Art
-**Goal**: Source/create cohesive 2D storybook illustration layers and build the hero 2.5D parallax Nativity scene.
+**Goal**: Source/create cohesive 2D storybook illustration layers and build the hero 2.5D interactive Nativity scene.
 
 - [x] Consume and catalog the 16 separated Nativity SVG assets (`< 31 KB` combined) and 17 ordered layers under `public/scenes/nativity/` in `src/lib/nativityAssets.ts`
-- [x] Build `src/lib/nativityChoreography.ts` and `Scene3Birth.tsx` with a progress-driven 12-second, five-shot camera sequence (`Star → Shepherds → Jesus → Wise Men → Panorama`), depth parallax, and pause/reduced-motion-safe ambient star, manger, and angel animations
-- [x] Wire `preloadNativityAssets()` on gift open in `StoryPlayer.tsx` and verify all assets, math, and structural invariants with `tests/day4.test.mjs`
+- [x] Build `src/lib/nativityChoreography.ts` (continuous 12s 5-shot math + 6-beat interactive state machine `NATIVITY_BEATS`: `Star → Manger → Wise Men → Baby Jesus → Shepherds → Gathering + Angels Descending`) and `Scene3Birth.tsx` with touch/pointer gestures, 6-dot beat indicator, and pause/reduced-motion safety
+- [x] Synthesize `public/audio/joy-to-the-world.mp3` and add `audioManager.playChime()` / `stopChimes()` for Scene 3 Beat 5 (`"Joy to the World!"`) while keeping the combined placeholder audio bundle `< 350 KB`
+- [x] Wire `preloadNativityAssets()` on gift open in `StoryPlayer.tsx` and verify all assets, math, and structural invariants with `tests/day3.test.mjs` and `tests/day4.test.mjs`
 
 ---
 
@@ -62,8 +63,8 @@
 ## Day 6 — Dec 20, 2026: Voice-Over Recording & Audio Polish
 **Goal**: Record, clean, export, and integrate the real narration and ambient Christmas soundtrack.
 
-- [ ] Record all 8 voice-over clips in a quiet room and enhance clarity with Adobe Podcast Enhance
-- [ ] Export mono 96–128 kbps MP3s (`public/audio/vo-01-greeting.mp3` … `vo-08-prayer.mp3`) and royalty-free loop (`public/audio/soundtrack.mp3`), keeping total audio bundle `< 2 MB`
+- [ ] Record all 8 voice-over clips (including updated 6-beat Nativity & 4-beat Redemption narration from `docs/SCRIPT.md`) in a quiet room and enhance clarity with Adobe Podcast Enhance
+- [ ] Export mono 96–128 kbps MP3s (`public/audio/vo-01-greeting.mp3` … `vo-08-prayer.mp3`), polished `joy-to-the-world.mp3` chime, and royalty-free loop (`public/audio/soundtrack.mp3`), keeping total audio bundle `< 2 MB`
 - [ ] Run offline **Whisper** (segment/word-level timestamps) on the recorded voice-overs to generate accurate caption & `vo-08-prayer.mp3` line-by-line highlight timestamps, then save the reviewed JSON timings in `src/lib/storyConfig.ts` (or `src/data/transcripts.json`)
 - [ ] Verify seamless audio transitions, ducking ratios (35% → 18%), and end-of-prayer swell
 
@@ -81,9 +82,12 @@
 ---
 
 ## Day 8 — Dec 22, 2026: Dynamic Social Previews & Vercel Deployment
-**Goal**: Ship dynamic Messenger/WhatsApp/iMessage preview cards and deploy to HTTPS on Vercel.
+**Goal**: Ship anti-scam **"Teaser Note Snippet"** Messenger/WhatsApp/iMessage preview cards and deploy to HTTPS on Vercel.
 
-- [ ] Build `src/app/g/[slug]/opengraph-image.tsx` rendering dynamic Starlight Storybook preview cards (e.g., *"Andrey sent you a special Christmas Gift"*)
+- [ ] Build `src/app/g/[slug]/opengraph-image.tsx` (`1200×630` `ImageResponse`) per the **Day 8 "Teaser Note Snippet" Anti-Scam Spec** in `docs/ARCHITECTURE.md`:
+  - Bethlehem Midnight (`#0B1120`) & Deep Navy (`#131E3A`) card with Starlight Gold (`#F59E0B`) accents, subtle wax-sealed envelope graphic, and circular sender portrait/monogram
+  - 3 copy variants: (1) Personalized with `short_note` (`"{sender_name} wrote you a Christmas note:"` + first ~35–45 chars fading into soft blur + `"Tap to open letter · 2-min interactive story"`), (2) Personalized without `short_note` (`"{sender_name} left a Christmas letter for you"` + `"Tap to open · 2-min interactive story"`), (3) Default/missing slug (`"A Christmas Letter For You — The Greatest Gift"` + `"An interactive story of hope, light, and love"`)
+  - Anti-scam guardrails: zero ALL-CAPS, zero exclamation spam, zero `"FREE PRIZE / CLAIM NOW"` bait
 - [ ] Configure `metadataBase` and OpenGraph / Twitter metadata in `src/app/layout.tsx` and `src/app/g/[slug]/page.tsx`
 - [ ] Deploy to Vercel with Supabase environment variables and optional Vercel Analytics
 - [ ] Validate rich link previews across Messenger, WhatsApp, Viber, and iMessage

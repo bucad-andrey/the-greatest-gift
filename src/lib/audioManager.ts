@@ -6,6 +6,7 @@ export const BGM_BASE_VOLUME = 0.35;
 export const BGM_DUCK_VOLUME = 0.18;
 export const FADE_MS = 350;
 export const SOUNDTRACK_PATH = "/audio/soundtrack.mp3";
+export const JOY_TO_THE_WORLD_PATH = "/audio/joy-to-the-world.mp3";
 
 const SCENE_AUDIO_PATHS: Readonly<Record<StorySceneId, string>> = {
   1: "/audio/vo-01-greeting.mp3",
@@ -38,6 +39,8 @@ export class AudioManager {
   private voHowls = new Map<StorySceneId, Howl>();
   private failedPreloads = new Set<StorySceneId>();
   private currentVoHowl: Howl | null = null;
+  private activeChimes = new Set<Howl>();
+  private chimePreloadHowl: Howl | null = null;
   private currentSceneId: StorySceneId | null = null;
   private currentCallbacks: PlaySceneCallbacks = {};
 
@@ -147,6 +150,77 @@ export class AudioManager {
     this.currentVoHowl = null;
   }
 
+  private preloadJoyChime(): void {
+    if (!this.isBrowser() || !this.hasUnlocked || this.chimePreloadHowl) {
+      return;
+    }
+
+    let preloadFailed = false;
+    const howl = this.createHowl({
+      src: [JOY_TO_THE_WORLD_PATH],
+      preload: true,
+      volume: 0,
+      onloaderror: () => {
+        preloadFailed = true;
+        if (this.chimePreloadHowl === howl) {
+          this.chimePreloadHowl = null;
+        }
+        howl.off().unload();
+      },
+    });
+
+    if (preloadFailed) {
+      howl.off().unload();
+      return;
+    }
+    this.chimePreloadHowl = howl;
+  }
+
+  stopChimes(): void {
+    for (const chime of this.activeChimes) {
+      chime.off().unload();
+    }
+    this.activeChimes.clear();
+  }
+
+  playChime(path: string, volume = 0.75): void {
+    if (!this.isBrowser()) return;
+    if (!path || this.muted || this.paused) return;
+    if (typeof document !== "undefined" && document.visibilityState === "hidden") {
+      return;
+    }
+
+    this.stopChimes();
+
+    let cleaned = false;
+    let chimeHowl: Howl | null = null;
+    const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
+      if (chimeHowl) {
+        this.activeChimes.delete(chimeHowl);
+        chimeHowl.off().unload();
+      }
+    };
+
+    chimeHowl = this.createHowl({
+      src: [path],
+      preload: true,
+      volume,
+      onend: cleanup,
+      onloaderror: cleanup,
+      onplayerror: cleanup,
+    });
+
+    if (cleaned) {
+      chimeHowl.off().unload();
+      return;
+    }
+
+    this.activeChimes.add(chimeHowl);
+    chimeHowl.play();
+  }
+
   unlockAndStartBgm(): void {
     if (!this.isBrowser()) return;
 
@@ -205,11 +279,16 @@ export class AudioManager {
 
     const token = ++this.playToken;
     this.stopCurrentVoInternal();
+    this.stopChimes();
 
     this.currentSceneId = sceneId;
     this.currentCallbacks = callbacks ?? {};
     this.voEnded = false;
     this.hasUnlocked = true;
+
+    if (sceneId === 3 && this.hasUnlocked) {
+      this.preloadJoyChime();
+    }
 
     this.setBgmVolume(BGM_DUCK_VOLUME);
 
@@ -294,6 +373,9 @@ export class AudioManager {
 
   preloadScene(sceneId: StorySceneId): void {
     if (!this.isBrowser() || !this.hasUnlocked) return;
+    if (sceneId === 3) {
+      this.preloadJoyChime();
+    }
     if (this.voHowls.has(sceneId) || this.failedPreloads.has(sceneId)) return;
 
     const audioPath = this.getAudioPath(sceneId);
@@ -324,6 +406,9 @@ export class AudioManager {
     this.paused = true;
     this.bgmHowl?.pause();
     this.currentVoHowl?.pause();
+    for (const chime of this.activeChimes) {
+      chime.pause();
+    }
   }
 
   resume(): void {
@@ -367,6 +452,16 @@ export class AudioManager {
     if (this.currentVoHowl && !this.voEnded && !this.currentVoHowl.playing()) {
       this.currentVoHowl.play();
     }
+
+    const isHidden =
+      typeof document !== "undefined" && document.visibilityState === "hidden";
+    if (!isHidden) {
+      for (const chime of this.activeChimes) {
+        if (!chime.playing()) {
+          chime.play();
+        }
+      }
+    }
   }
 
   setMuted(muted: boolean): void {
@@ -401,6 +496,7 @@ export class AudioManager {
     if (!this.isBrowser()) return;
     this.playToken += 1;
     this.stopCurrentVoInternal();
+    this.stopChimes();
     this.voEnded = true;
   }
 
@@ -412,6 +508,7 @@ export class AudioManager {
 
   replayCurrentScene(): void {
     if (!this.isBrowser() || this.currentSceneId === null) return;
+    this.stopChimes();
     this.paused = false;
     if (this.bgmHowl && !this.bgmHowl.playing()) {
       this.bgmHowl.play();
@@ -422,6 +519,13 @@ export class AudioManager {
   dispose(): void {
     this.playToken += 1;
     this.bgmSessionToken += 1;
+
+    this.stopChimes();
+
+    if (this.chimePreloadHowl) {
+      this.chimePreloadHowl.off().unload();
+      this.chimePreloadHowl = null;
+    }
 
     if (this.bgmHowl) {
       this.bgmHowl.off().unload();

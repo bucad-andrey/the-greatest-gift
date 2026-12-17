@@ -6,4 +6,9 @@ export interface StorySceneComponentProps {
   reducedMotion?: boolean;
   sceneProgress?: number;
   isPaused?: boolean;
+  onContinue?: () => void;
+  isLastLetterScene?: boolean;
+  onRequestNext?: () => void;
+  onRequestPrev?: () => void;
+  onPlayChime?: (path: string, volume?: number) => void;
 }

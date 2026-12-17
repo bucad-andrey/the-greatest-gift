@@ -118,9 +118,8 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
         return;
       }
 
-      setActiveIndex((prev) =>
-        prev < activeScenesRef.current.length - 1 ? prev + 1 : prev
-      );
+      setSceneProgress(1);
+      setActiveCaptionIndex(-1);
     };
     completeSceneRef.current = handleSceneComplete;
 
@@ -188,7 +187,7 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
 
   // RAF progress & live caption / prayer-line sync loop
   useEffect(() => {
-    if (phase !== "playing" || isPaused) {
+    if (phase !== "playing" || isPaused || completedRef.current) {
       lastTickRef.current = null;
       return;
     }
@@ -197,6 +196,10 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
     lastTickRef.current = performance.now();
 
     const updateProgress = (now: number) => {
+      if (completedRef.current) {
+        return;
+      }
+
       const deltaMs = Math.max(0, now - (lastTickRef.current ?? now));
       lastTickRef.current = now;
 
@@ -265,6 +268,7 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
     currentScene.id,
     currentScene.defaultDurationMs,
     sceneCaptions,
+    prayerResetTick,
   ]);
 
   const handleOpenGift = useCallback(() => {
@@ -311,7 +315,9 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
       const target = e.target;
       if (
         target instanceof Element &&
-        target.closest('button, a, input, textarea, select, [role="button"]')
+        target.closest(
+          'button, a, input, textarea, select, [role="button"], [data-interactive-stage="true"]'
+        )
       ) {
         touchStartRef.current = null;
         return;
@@ -425,22 +431,39 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
     };
   }, [phase, goPrev, goNext, handleTogglePause]);
 
+  const handlePlayChime = useCallback((path: string, volume?: number) => {
+    audioManager.playChime(path, volume);
+  }, []);
+
+  const isLastLetterScene =
+    currentScene.id === 2 ||
+    (currentScene.id === 1 && activeScenes.length === 7);
+
   const renderSceneContent = () => {
+    const sharedProps = {
+      scene: currentScene,
+      gift,
+      reducedMotion: shouldReduceMotion,
+      sceneProgress,
+      isPaused,
+      onContinue: goNext,
+      onRequestNext: goNext,
+      onRequestPrev: goPrev,
+    };
+
     switch (currentScene.id) {
       case 1:
         return (
           <Scene1Greeting
-            scene={currentScene}
-            gift={gift}
-            reducedMotion={shouldReduceMotion}
+            {...sharedProps}
+            isLastLetterScene={isLastLetterScene}
           />
         );
       case 2:
         return (
           <Scene2SenderTribute
-            scene={currentScene}
-            gift={gift}
-            reducedMotion={shouldReduceMotion}
+            {...sharedProps}
+            isLastLetterScene={isLastLetterScene}
           />
         );
       case 3:
@@ -451,40 +474,20 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
             reducedMotion={shouldReduceMotion}
             sceneProgress={sceneProgress}
             isPaused={isPaused}
+            onContinue={goNext}
+            onRequestNext={goNext}
+            onRequestPrev={goPrev}
+            onPlayChime={handlePlayChime}
           />
         );
       case 4:
-        return (
-          <Scene4Reason
-            scene={currentScene}
-            gift={gift}
-            reducedMotion={shouldReduceMotion}
-          />
-        );
+        return <Scene4Reason {...sharedProps} />;
       case 5:
-        return (
-          <Scene5PerfectGift
-            scene={currentScene}
-            gift={gift}
-            reducedMotion={shouldReduceMotion}
-          />
-        );
+        return <Scene5PerfectGift {...sharedProps} />;
       case 6:
-        return (
-          <Scene6EternalLife
-            scene={currentScene}
-            gift={gift}
-            reducedMotion={shouldReduceMotion}
-          />
-        );
+        return <Scene6EternalLife {...sharedProps} />;
       case 7:
-        return (
-          <Scene7Receive
-            scene={currentScene}
-            gift={gift}
-            reducedMotion={shouldReduceMotion}
-          />
-        );
+        return <Scene7Receive {...sharedProps} />;
       case 8:
       default:
         return (
@@ -745,9 +748,47 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
                   </button>
                 </div>
               ) : (
-                <footer className="flex shrink-0 items-center justify-between pt-2 text-[11px] text-cream/55">
-                  <span>{clampedIndex > 0 ? "Tap left · Back" : ""}</span>
-                  <span>{isPaused ? "Paused" : "Tap right · Next"}</span>
+                <footer className="pointer-events-auto relative z-30 flex shrink-0 items-center justify-between pt-2 text-xs text-cream/70">
+                  <button
+                    type="button"
+                    disabled={clampedIndex <= 0}
+                    aria-hidden={clampedIndex <= 0}
+                    tabIndex={clampedIndex <= 0 ? -1 : 0}
+                    onTouchStart={(e) => e.stopPropagation()}
+                    onTouchEnd={(e) => e.stopPropagation()}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      goPrev();
+                    }}
+                    className={`min-h-[40px] rounded-full border border-white/10 bg-midnight/45 px-3 py-1.5 font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-starlight ${
+                      clampedIndex <= 0
+                        ? "pointer-events-none invisible"
+                        : "cursor-pointer hover:border-starlight/40 hover:text-cream"
+                    }`}
+                  >
+                    ← Back
+                  </button>
+                  <span className="px-2 text-center text-[11px] text-cream/55">
+                    {isPaused
+                      ? "Paused"
+                      : sceneProgress >= 1
+                        ? "Ready to continue"
+                        : "Tap or swipe"}
+                  </span>
+                  <button
+                    type="button"
+                    onTouchStart={(e) => e.stopPropagation()}
+                    onTouchEnd={(e) => e.stopPropagation()}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      goNext();
+                    }}
+                    className="min-h-[40px] cursor-pointer rounded-full border border-white/10 bg-midnight/45 px-3 py-1.5 font-medium transition hover:border-starlight/40 hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-starlight"
+                  >
+                    Next →
+                  </button>
                 </footer>
               )}
             </div>

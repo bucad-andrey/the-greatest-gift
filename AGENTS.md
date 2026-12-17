@@ -6,7 +6,7 @@
 
 - **Mission**: Build a responsive, **mobile-first interactive storytelling web app** (*"The Greatest Gift"*) that shares the Gospel through the true meaning of Christmas — the birth of Jesus Christ, the Perfect Gift, who offers us the Gift of Eternal Life — culminating in a voice-guided **Prayer of Salvation** and a **"Send This Gift to Someone You Love"** viral personalization loop.
 - **Target Launch / Hard Deadline**: Ship production-ready before **December 25, 2026** (10-day roadmap: **December 15 – December 24, 2026**, soft launch on Christmas Eve).
-- **Primary Experience**: Instagram-Stories-style interactive vertical storybook (`Tap to Open Your Gift` → 7 or 8 paced scenes → Prayer of Salvation → Celebration & Personalize/Share).
+- **Primary Experience**: Instagram-Stories-style interactive vertical storybook (`Tap to Open Your Gift` wax-sealed envelope → opened letter card(s) with `"Follow the Star ↑"` fly-up → 6-beat interactive Nativity → 4-beat Gospel Redemption Arc → Prayer of Salvation → Celebration & Personalize/Share).
 
 ---
 
@@ -71,8 +71,10 @@ These behavioral rules are **non-negotiable** across all milestones:
    - Audio MUST NEVER autoplay on initial page load.
    - The user's tap on **"Tap to Open Your Gift"** (`GiftLanding`) is the explicit Web Audio unlock gesture (`Howler.ctx.resume()` / silent 1-sample `AudioBuffer` unlock for iOS Safari) that starts playback.
    - *(Day 1 note: Day 1 unlocks Web Audio safely without fetching `/audio/*.mp3` files so zero `404` errors occur before Day 2/Day 6 audio wiring.)*
-2. **BGM Ducking Plan (Day 2+)**:
+2. **BGM Ducking & Interactive Chime Plan (Day 2+)**:
    - Ambient soundtrack (`public/audio/soundtrack.mp3`) fades in at **35% volume** after opening the gift, smoothly **ducks to 18%** under each scene voice-over (`vo-01..08.mp3`), swells warmly after Scene 8 prayer completion, and respects global Mute/Unmute & Pause/Play state.
+   - `audioManager.playChime(path, volume?)` & `stopChimes()` play the one-shot `"Joy to the World!"` chime (`JOY_TO_THE_WORLD_PATH = "/audio/joy-to-the-world.mp3"`) on Scene 3 Beat 5 (`gathering-angels`), strictly respecting `isMuted`, `isPaused`, and `document.visibilityState === "hidden"`, preloaded post-gesture via `preloadScene(3)`/`playScene(3)`, and never stacking or bleeding across scene transitions.
+   - **Guided Interactive Pacing**: Scenes 1–7 play their voice-over and highlight captions cleanly, then wait (`sceneProgress = 1`) for the user's tactile gesture (or accessible tap / `"Next →"` fallback) rather than auto-skipping past interactive beats.
 3. **Optional Scene 2 Contract (Sender Tribute)**:
    - Scene 2 (`optional: true`) is **skipped cleanly** when no valid sender data is present (`gift` is `null`/`undefined` or `senderName.trim()` is empty) — yielding **7 active scenes** (`[1, 3, 4, 5, 6, 7, 8]`) and **7 progress bar segments**.
    - When valid sender data exists (via `?demoSender=` on Day 1 or `/g/[slug]` on Day 7+), all **8 active scenes** (`[1, 2, 3, 4, 5, 6, 7, 8]`) and **8 segments** render.
@@ -101,46 +103,46 @@ These behavioral rules are **non-negotiable** across all milestones:
 - `src/app/globals.css` — Tailwind v4 `@import "tailwindcss";`, `@theme inline` Starlight Storybook tokens, `.safe-top`, `.safe-bottom`, `.starlight-glow`.
 - `src/lib/storyConfig.ts` — `StoryGift`, `StoryScene`, `STORY_SCENES` (Scenes 1–8), `PRAYER_LINES`, and `getActiveScenes(gift)`.
 - `src/components/story/SnowfallCanvas.tsx` — GPU-friendly ambient snow & twinkling starlight canvas (`prefers-reduced-motion` + visibility-aware).
-- `src/components/story/GiftLanding.tsx` — *"Tap to Open Your Gift"* spring-animated landing screen supporting personalized & default greetings.
-- `src/components/story/StoryPlayer.tsx` — `max-w-[480px] h-[100dvh]` interactive player with segmented HUD, Pause/Mute, left/right tap & keyboard navigation, Scene 1–8 placeholders, Scene 8 prayer gate, and Celebration stub.
+- `src/components/story/GiftLanding.tsx` — *"Tap to Open Your Gift"* spring-animated **Wax-Sealed Christmas Envelope** landing screen supporting personalized & default greetings.
+- `src/components/story/StoryPlayer.tsx` — `max-w-[480px] h-[100dvh]` interactive player with segmented HUD, Pause/Mute, Guided Interactive Pacing, left/right tap & keyboard navigation, footer `"← Back"` / `"Next →"` controls, Scene 8 prayer gate, and Celebration stub.
 - `src/app/page.tsx` — Entry route (`/`), async `searchParams` supporting `?demoSender=` preview for Scene 2 on Day 1.
 - `tests/day1.test.mjs` — Black-box Node `node:test` verification suite (Milestone 3).
 
 ### Day 2 Implemented Files
 - `docs/SCRIPT.md` — Complete 8-scene voice-over recording script (`vo-01-greeting` .. `vo-08-prayer`) with Primary English & Natural Taglish side-by-side, universal Scene 2 phrasing, and exact Scene 8 `PRAYER_LINES`.
 - `src/data/transcripts.json` — Typed `CaptionCue[]` (`{ text, startMs, endMs }`) for Scenes `"1"`–`"8"`, aligned to placeholder MP3 durations and Scene 8 `PRAYER_LINES`.
-- `src/lib/audioManager.ts` — SSR-safe Howler.js audio engine (`BGM_BASE_VOLUME = 0.35`, `BGM_DUCK_VOLUME = 0.18`, `FADE_MS = 350`) with tap-to-unlock BGM, ducking, preloading, `visibilitychange` pause/resume, mute progression, `swellBgm()`, and `replayCurrentScene()`.
-- `scripts/generate-placeholder-audio.mjs` — Zero-dependency FFmpeg generator producing the 9 lightweight placeholder MP3 assets in `public/audio/`.
+- `src/lib/audioManager.ts` — SSR-safe Howler.js audio engine (`BGM_BASE_VOLUME = 0.35`, `BGM_DUCK_VOLUME = 0.18`, `FADE_MS = 350`, `JOY_TO_THE_WORLD_PATH = "/audio/joy-to-the-world.mp3"`) with tap-to-unlock BGM, ducking, preloading, `playChime()` / `stopChimes()`, `visibilitychange` pause/resume, mute progression, `swellBgm()`, and `replayCurrentScene()`.
+- `scripts/generate-placeholder-audio.mjs` — Zero-dependency FFmpeg generator producing the lightweight placeholder MP3 assets in `public/audio/` (including `joy-to-the-world.mp3`).
 - `scripts/import-whisper.mjs` — Zero-dependency Node CLI converter normalizing OpenAI Whisper / `faster-whisper` JSON exports into validated `src/data/transcripts.json`.
-- `public/audio/soundtrack.mp3` and `public/audio/vo-01-greeting.mp3` … `public/audio/vo-08-prayer.mp3` — Synthesized Day 2 placeholder MP3 tracks (`< 350 KB` total; replaced by final recordings on Day 6).
+- `public/audio/soundtrack.mp3`, `public/audio/joy-to-the-world.mp3`, and `public/audio/vo-01-greeting.mp3` … `public/audio/vo-08-prayer.mp3` — Synthesized placeholder MP3 tracks (`< 350 KB` total; replaced by final recordings on Day 6).
 - `src/lib/storyConfig.ts` *(updated)* — Added `CaptionCue`, `SceneTranscriptMap`, `getSceneCaptions()`, and `getActiveCaptionIndex()`.
 - `src/components/story/StoryPlayer.tsx` *(updated)* — Wired `audioManager`, live RAF progress & caption/prayer-line highlighting, `visibilitychange` auto-pause, muted/load-error timer fallback, Scene 8 *"Read again"* replay, and `swellBgm()`.
 - `tests/day2.test.mjs` — Black-box Node `node:test` verification suite for Day 2 audio, captions, Whisper importer, and player invariants.
 
-### Day 3 Implemented Files
-- `src/components/story/scenes/types.ts` — Shared `StorySceneComponentProps` interface for animated scene components.
-- `src/components/story/scenes/index.ts` — Barrel exports for all Day 3 core scene components and types.
-- `src/components/story/scenes/Scene1Greeting.tsx` — Scene 1 kinetic Playfair Display *"Merry Christmas"* greeting, golden bokeh orbs, and 8-point starlight SVG emblem.
-- `src/components/story/scenes/Scene2SenderTribute.tsx` — Scene 2 circular sender portrait (`h-28 w-28`) with rotating dashed golden halo, initials fallback, *"From {senderName}"* badge, and optional frosted-glass quote card.
-- `src/components/story/scenes/Scene4Reason.tsx` — Scene 4 custom Star of Bethlehem radial light beams over a Bethlehem ridge silhouette with kinetic title & subtitle.
-- `src/components/story/scenes/Scene5PerfectGift.tsx` — Scene 5 custom Radiant Gift SVG (crimson box, golden ribbon/bow) with rotating light rays and floating sparkles.
-- `src/components/story/scenes/Scene6EternalLife.tsx` — Scene 6 rising golden embers and illuminated Scripture card (*Romans 6:23b*, *John 3:16 · Romans 6:23* pill).
-- `src/components/story/scenes/Scene7Receive.tsx` — Scene 7 custom Open Hands & Glowing Heart SVG with breathing emerald-and-gold aura.
-- `src/components/story/StoryPlayer.tsx` *(updated)* — Relocated `data-testid="live-caption"` into the upper `min-h-[52px]` zone below `<header>`, removed `"Scene {currentScene.id}"` dev label, wired the 6 core scene components while keeping Scene 3 and Scene 8 ready for Days 4–5, and added horizontal swipe left/right navigation honoring the Scene 8 Prayer Gate.
-- `tests/day3.test.mjs` — Black-box Node `node:test` verification suite for Day 3 scene components, upper captions, swipe gestures, reduced motion, and scope boundaries.
+### Day 3 Implemented Files (Core Scenes & 4-Beat Gospel Redemption Arc)
+- `src/components/story/scenes/types.ts` — Shared `StorySceneComponentProps` interface (`scene`, `gift`, `reducedMotion`, `sceneProgress`, `isPaused`, `onContinue`, `isLastLetterScene`, `onRequestNext`, `onRequestPrev`, `onPlayChime`).
+- `src/components/story/scenes/index.ts` — Barrel exports for all core scene components and types.
+- `src/components/story/scenes/Scene1Greeting.tsx` — Scene 1 opened **Christmas Letter Card** with kinetic Playfair Display *"Merry Christmas"* greeting, golden bokeh orbs, 8-point starlight SVG emblem, and `"Follow the Star ↑"` swipe-up / tap fly-up transition when `isLastLetterScene` is `true` (or `"Read Note →"` when Scene 2 follows).
+- `src/components/story/scenes/Scene2SenderTribute.tsx` — Scene 2 opened **Christmas Letter Card** with circular sender portrait (`h-28 w-28`), rotating dashed golden halo, initials fallback, *"From {senderName}"* badge, optional frosted-glass `<blockquote>` note, and `"Follow the Star ↑"` fly-up transition.
+- `src/components/story/scenes/Scene4Reason.tsx` — Redemption Beat 1 (*Why He Came — The Penalty of Sin*): Star of Bethlehem & ridge silhouette morphing the manger beam into a wooden Cross silhouette on tap/swipe.
+- `src/components/story/scenes/Scene5PerfectGift.tsx` — Redemption Beat 2 (*The Cross — Crucified for Us*): crimson & Starlight Gold Cross with **Press & Hold ("Hold to lay your burdens at the Cross")** circular progress ring (~1.2s hold + tap fallback) dissolving shadows into golden light rays.
+- `src/components/story/scenes/Scene6EternalLife.tsx` — Redemption Beat 3 (*Buried & Risen — The Empty Tomb*): inline SVG Stone Tomb with **Swipe Right to Roll the Stone Away** track (>70% threshold + tap fallback), sunrise gold, rising embers, and illuminated Scripture card (*Romans 6:23b*, *John 3:16 · Romans 6:23* pill).
+- `src/components/story/scenes/Scene7Receive.tsx` — Redemption Beat 4 (*The Free Gift — Receive It*): Open Hands & Glowing Heart SVG with **Tap to Open Your Hands & Receive** blooming the emerald-and-gold aura into Scene 8.
+- `src/components/story/StoryPlayer.tsx` *(updated)* — Relocated `data-testid="live-caption"` into the upper `min-h-[52px]` zone below `<header>`, wired Guided Interactive Pacing + interactive stage guards (`[data-interactive-stage="true"]`), and added horizontal swipe left/right navigation honoring the Scene 8 Prayer Gate.
+- `tests/day3.test.mjs` — Black-box Node `node:test` verification suite for Day 3 scene components, interactive Redemption beats, upper captions, swipe gestures, reduced motion, and scope boundaries.
 
-### Day 4 Implemented Files
+### Day 4 Implemented Files (6-Beat Interactive Nativity)
 
-- [Session and shot timing](docs/sessions/day4-cinematic-nativity.md) — Run `node scripts/generate-placeholder-audio.mjs vo-03-birth.mp3` to rebuild only the 12-second review track. Keep the final recording separate from placeholder regeneration. Scene 3 divides the shot times by 12 and uses normalized player progress. The static preview groups remain independent.
+- [Session and shot timing](docs/sessions/day4-cinematic-nativity.md) — Run `node scripts/generate-placeholder-audio.mjs vo-03-birth.mp3` to rebuild only the 12-second review track. Keep the final recording separate from placeholder regeneration.
 - `public/scenes/nativity/*` — 16 separated Nativity SVG assets (`01-sky-stars.svg` … `15-three-camels.svg`, `< 31 KB` combined), `manifest.json` (17 ordered layers), and `preview.html`.
 - `src/lib/nativityAssets.ts` — `NATIVITY_SVG_URLS`, `NATIVITY_LAYERS` (17 ordered layers with five-shot reveal windows and angel sprite placements), and SSR-safe idempotent `preloadNativityAssets()`.
-- `src/lib/nativityChoreography.ts` — Pure deterministic math (`computeNativityCamera`, `computeLayerReveal`, `computeParallaxOffsetPct`) driving the 12-second, five-shot camera sequence (`Star → Shepherds → Jesus → Wise Men → Panorama`), depth parallax, and `reducedMotion` locks.
-- `src/components/story/scenes/Scene3Birth.tsx` — 17-layer coordinate-locked `800:500` Nativity stage (`max-w-[calc(44dvh*1.6)]`), pause-aware CSS ambient star/manger glow & floating angels, and accessible title/subtitle.
-- `src/components/story/scenes/types.ts` *(updated)* — Extended `StorySceneComponentProps` with optional `sceneProgress` and `isPaused`.
+- `src/lib/nativityChoreography.ts` — Preserved pure continuous math (`computeNativityCamera`, `computeLayerReveal`, `computeParallaxOffsetPct`, `computePeripheralOpacity`) **plus** the 6-beat interactive state machine (`NativityBeatId`, `NativityGestureDirection`, `NativityBeatSpec`, `NATIVITY_BEATS` for `star` → `manger` → `wise-men` → `jesus` → `shepherds` → `gathering-angels`, `clampBeatIndex`, `computeInteractiveNativityCamera`, `isLayerVisibleInBeat`, `getAngelDescentOffsetPct`).
+- `src/components/story/scenes/Scene3Birth.tsx` — 17-layer coordinate-locked `800:500` Nativity stage (`max-w-[calc(44dvh*1.6)]`) in 6-beat interactive mode: envelope-to-star arrival animation, pointer/touch drag & swipe + tap fallbacks, 6-dot beat progress indicator, descending angel choirs (`translateY(-28% → 0%)`), floating musical notes + *"Joy to the World!"* chime (`joy-to-the-world.mp3`) & banner, and `isPaused` / `reducedMotion` safety.
+- `src/components/story/scenes/types.ts` *(updated)* — Extended `StorySceneComponentProps` with `sceneProgress`, `isPaused`, `onContinue`, `isLastLetterScene`, `onRequestNext`, `onRequestPrev`, and `onPlayChime`.
 - `src/components/story/scenes/index.ts` *(updated)* — Exported `Scene3Birth`.
 - `src/app/globals.css` *(updated)* — Added GPU-composited `@keyframes nativity-angel-float` and `@keyframes nativity-glow-breathe`.
-- `src/components/story/StoryPlayer.tsx` *(updated)* — Wired `preloadNativityAssets()` inside `handleOpenGift` and `<Scene3Birth />` in `case 3:`.
-- `tests/day4.test.mjs` — Black-box and unit `node:test` verification suite for Nativity SVG assets, `manifest.json` alignment, preloader idempotency, choreography math, `Scene3Birth.tsx` & `StoryPlayer.tsx` invariants, and Day 5–10 scope guard.
+- `src/components/story/StoryPlayer.tsx` *(updated)* — Wired `preloadNativityAssets()` inside `handleOpenGift`, `<Scene3Birth />` in `case 3:`, and `onPlayChime={(path, vol) => audioManager.playChime(path, vol)}`.
+- `tests/day4.test.mjs` — Black-box and unit `node:test` verification suite for Nativity SVG assets, `manifest.json` alignment, preloader idempotency, continuous & 6-beat choreography math, `joy-to-the-world.mp3` & `< 350 KB` audio budget, `Scene3Birth.tsx` & `StoryPlayer.tsx` invariants, and Day 5–10 scope guard.
 
 ### Planned Files (Days 5–10 — Do Not Pre-Create Until Scheduled Day)
 - `public/audio/` — Final studio/quiet-room voice-over & soundtrack MP3 recordings replacing Day 2 placeholders (Day 6).
@@ -150,7 +152,7 @@ These behavioral rules are **non-negotiable** across all milestones:
 - `src/app/create/page.tsx` & `src/components/create/PersonalizeForm.tsx` — Gift creator with client-side photo compression & Web Share API (Day 7).
 - `src/app/api/gifts/route.ts` — `POST` endpoint validating & persisting personalized gifts + slugs (Day 7).
 - `src/app/g/[slug]/page.tsx` — Personalized gift route backed by Supabase (Day 7).
-- `src/app/g/[slug]/opengraph-image.tsx` — Dynamic OpenGraph social preview card generator (Day 8).
+- `src/app/g/[slug]/opengraph-image.tsx` — Dynamic OpenGraph social preview card generator implementing the **Day 8 "Teaser Note Snippet" Anti-Scam Spec** (documented in `docs/ARCHITECTURE.md` §4 & `docs/ROADMAP.md`, not yet created).
 
 ---
 

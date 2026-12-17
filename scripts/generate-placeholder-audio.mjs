@@ -47,28 +47,28 @@ const ASSET_SPECS = [
   {
     filename: "vo-04-reason.mp3",
     role: "Scene 4 placeholder chime + soft room-tone tail",
-    durationSec: 5,
+    durationSec: 6,
     baseHz: 493.88,
     fifthHz: 739.99,
   },
   {
     filename: "vo-05-perfect-gift.mp3",
     role: "Scene 5 placeholder chime + soft room-tone tail",
-    durationSec: 5,
+    durationSec: 6,
     baseHz: 523.25,
     fifthHz: 783.99,
   },
   {
     filename: "vo-06-eternal-life.mp3",
     role: "Scene 6 placeholder chime + soft room-tone tail",
-    durationSec: 6,
+    durationSec: 8,
     baseHz: 587.33,
     fifthHz: 880.0,
   },
   {
     filename: "vo-07-receive.mp3",
     role: "Scene 7 placeholder chime + soft room-tone tail",
-    durationSec: 5,
+    durationSec: 6,
     baseHz: 659.25,
     fifthHz: 987.77,
   },
@@ -79,6 +79,32 @@ const ASSET_SPECS = [
     baseHz: 440.0,
     fifthHz: 659.25,
     cueStepSec: 2,
+  },
+  {
+    filename: "joy-to-the-world.mp3",
+    role: "Scene 3 Beat 5 Joy to the World descending bell melody chime",
+    durationSec: 6,
+    buildFilter: (durationSec) => {
+      const notes = [
+        [0.0, 523.25, 3.2], // C5
+        [0.75, 493.88, 3.5], // B4
+        [1.35, 440.0, 3.8], // A4
+        [1.8, 392.0, 2.8], // G4
+        [2.7, 349.23, 3.6], // F4
+        [3.25, 329.63, 3.5], // E4
+        [3.85, 293.66, 3.5], // D4
+        [4.45, 261.63, 2.0], // C4
+      ];
+      const noteExprs = notes.map(([t0, hz, decay]) => {
+        const dt = `(t-${t0.toFixed(2)})`;
+        return `gte(t\\,${t0.toFixed(2)})*(1-exp(-80*${dt}))*exp(-${decay}*${dt})*(0.24*sin(2*PI*${hz}*${dt})+0.08*sin(2*PI*${(hz * 2).toFixed(2)}*${dt})+0.03*sin(2*PI*${(hz * 3).toFixed(2)}*${dt}))`;
+      });
+      const fadeOutStart = (durationSec - 0.6).toFixed(2);
+      return (
+        `aevalsrc=(${noteExprs.join("+")}):s=24000:d=${durationSec},` +
+        `lowpass=f=2400,afade=t=in:st=0:d=0.02,afade=t=out:st=${fadeOutStart}:d=0.6,volume=0.85`
+      );
+    },
   },
 ];
 
@@ -143,15 +169,18 @@ async function main() {
   await mkdir(OUTPUT_DIR, { recursive: true });
 
   console.log(`Using ffmpeg: ${ffmpegBin}`);
-  const only = process.argv[2];
-  if (only && !ASSET_SPECS.some((spec) => spec.filename === only)) {
-    throw new Error(`Unknown placeholder: ${only}`);
+  const targets = process.argv.slice(2);
+  for (const target of targets) {
+    if (!ASSET_SPECS.some((spec) => spec.filename === target)) {
+      throw new Error(`Unknown placeholder: ${target}`);
+    }
   }
+  const targetSet = targets.length > 0 ? new Set(targets) : null;
   let totalBytes = 0;
 
   for (const spec of ASSET_SPECS) {
     const outPath = path.join(OUTPUT_DIR, spec.filename);
-    if (only && spec.filename !== only) {
+    if (targetSet && !targetSet.has(spec.filename)) {
       totalBytes += (await stat(outPath)).size;
       continue;
     }
