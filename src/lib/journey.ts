@@ -24,9 +24,6 @@ function shot(
   caption: string,
   action: StorySequence["action"] = "travel",
 ): StorySequence {
-  const long = ["star", "caravan", "journey", "choir", "shepherds"].includes(
-    id,
-  );
   return {
     id,
     chapterId,
@@ -36,9 +33,9 @@ function shot(
     action,
     timelineId: id,
     narrationId: id,
-    travelViewports: long ? 1.12 : 0.54,
+    travelViewports: 0.55,
     reversible: action === "travel",
-    checkpoints: long ? [0, 1 / 3, 2 / 3, 1] : [0, 0.5, 1],
+    checkpoints: [0, 1],
   };
 }
 
@@ -60,7 +57,7 @@ export const script = [
   shot(
     "star",
     3,
-    "up",
+    "down",
     "Follow the star",
     "Above Bethlehem, a star shone in the night sky.",
   ),
@@ -237,16 +234,6 @@ export function travel(
     1,
     Math.max(s.reversible ? 0 : origin, origin + delta / s.travelViewports),
   );
-}
-export function settle(s: StorySequence, p: number) {
-  return s.checkpoints.reduce((a, b) =>
-    Math.abs(p - b) < Math.abs(p - a) ? b : a,
-  );
-}
-export function step(s: StorySequence, p: number, forward: boolean) {
-  return forward
-    ? (s.checkpoints.find((v) => v > p) ?? 1)
-    : ([...s.checkpoints].reverse().find((v) => v < p) ?? 0);
 }
 export function canLeave(
   progress: number,

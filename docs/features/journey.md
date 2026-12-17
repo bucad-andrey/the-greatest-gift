@@ -1,6 +1,6 @@
 # A journey through Bethlehem
 
-Run `npm.cmd run dev` and open `/?preview=cinema`. Open the envelope, drag up until the letter disappears, then use a fresh upward swipe. Drag left to bring the caravan across the hills. Continue and drag down to reveal the angels. Pull back before leaving a shot to retrace it.
+Run `npm.cmd run dev` and open `/?preview=cinema`. Open the envelope, swipe down once to reveal the star. Drag left to bring the caravan across the hills. Then drag down to reveal the angels. Pull back before leaving a shot to retrace it.
 
 The longer development storyboard is at `/?preview=journey&demoSender=Andrey`. Remove demoSender for the default letter. The production build ignores both preview switches. Do not promote this treatment until mobile review and final art approval. The existing prayer and celebration stub are reused. Gift persistence, social cards and final recordings are scheduled separately.
 
@@ -12,13 +12,13 @@ flowchart TD
  B --> C[Input controller]
  C -->|drag| D[Seek one GSAP timeline]
  D -->|cancel| E[Restore previous checkpoint]
- D -->|release| F[Settle to closest pose]
+ D -->|release| F[Complete or restore pose]
  E --> C
  F -->|within shot| C
  F -->|end| G{Line complete?}
  G -->|no| H[Wait for voice or fallback clock]
  H --> G
- G -->|yes and fresh input| I{More shots?}
+ G -->|yes| I{More shots?}
  I -->|yes| B
  I -->|no| J[Stop assistance and enter prayer]
  J -->|explicit Amen| K[Celebrate]
@@ -26,7 +26,7 @@ flowchart TD
 
 The [sequence registry](../../src/lib/journey.ts) builds both orders. A shot specifies its chapter, direction, action, travel distance, checkpoints, caption, narration and timeline IDs. Add a shot there, supply the matching review MP3, then define the end poses in [timeline.ts](../../src/components/story/journey/timeline.ts). The previous pose is the start. The stage stays mounted across cuts. The clock and GSAP objects remain outside React state.
 
-At 390 px wide, a 146 px left drag moves the caravan about one third of its 1.12 viewport journey. A reverse drag subtracts that same distance. Release settles at an authored pose. After the 8 px threshold an axis needs 1.3 times the competing displacement. A final forward gesture must exceed 36 px to change shots. Vertical wheels read down for forward and up for back. Horizontal trackpads map to the specified horizontal direction. Arrow keys follow the gesture. Space, Enter and the visible prompt step forward. Reopen earlier shots through Chapters.
+A single 36 px forward swipe completes a shot. While touching the screen you can reverse the motion. Short or diagonal movements return to the start. After narration the controller cues the next shot without another tap. Vertical wheels read down for forward and up for back. Horizontal trackpads map to the specified horizontal direction. Arrow keys follow the gesture. Space, Enter and the visible prompt step forward. Reopen earlier shots through Chapters.
 
 [The controller](../../src/components/story/journey/control.ts) owns pointer capture, pause, wheel bursts, assistance and cleanup. Inactivity of eight seconds or two failed gestures offers optional playback. Reaching prayer disposes that controller. Captions are one sentence per shot. Local Zira rehearsal MP3s are separate from the Day 6 masters. Howler retains current and upcoming review clips, ducks music under speech and ignores obsolete callbacks. On playback error the caption holds for at least three seconds. A watchdog handles stalled loads. The star and scenery render inline even without network art. A skipped angel asset leaves the caption and glow. No analytics or external API receives gift data in this preview.
 
@@ -34,7 +34,7 @@ At 390 px wide, a 146 px left drag moves the caravan about one third of its 1.12
 
 | Questions | Decisions and purpose |
 | --- | --- |
-| 1–4 | Follow the finger, settle gently, author all four directions per shot, reverse within the active shot and allow multiple comfortable drags. |
+| 1–4 | Follow the finger, settle gently, author all four directions per shot, reverse within the active shot and complete each movement in one swipe. |
 | 5–9 | Use full-screen minimalist cartoon figures, simple faces, ancient Bethlehem with festive light and an emotional palette from midnight through gold, crimson, sunrise and emerald. |
 | 10–11 | Use the [art inventory](art-brief.md). Exclude the ox, innkeeper and separate healing recipients. Retain the central angel and combine choir and trumpet roles. |
 | 12–14 | Riders approach on camels then dismount. One angel precedes the choir. Omit unrelated tapping games. |
@@ -53,7 +53,7 @@ Run the [verification sequence](../../.ai/verify.sh) with Node 22.16 or newer. T
 
 1. Tap • open the gift
 2. ↑ Letter and optional tribute
-3. ↑ Follow the star
+3. ↓ Follow the star
 4. ↓ Bethlehem
 5. ← Mary and Joseph
 6. ← Stable

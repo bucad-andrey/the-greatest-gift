@@ -133,11 +133,7 @@ export function Journey({
     ? "Replay"
     : ended
       ? spoken
-        ? index === shots.length - 1
-          ? demo
-            ? "Finish"
-            : "Begin prayer"
-          : "Continue"
+        ? "✦"
         : "Listen…"
       : shot.action === "hold"
         ? "Hold the Cross or tap here"
@@ -239,7 +235,7 @@ export function Journey({
             </h1>
             <button
               className="pointer-events-auto flex min-h-12 items-center gap-2 rounded-full px-5 text-sm text-[#ffdf9b] hover:bg-white/10"
-              disabled={stopped || (ended && !spoken)}
+              disabled={stopped || ended}
               aria-label={ended ? label : "Advance " + shot.title}
               onClick={() => controller.current?.move()}
             >

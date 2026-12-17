@@ -7,8 +7,6 @@ import {
   journey,
   lockAxis,
   travel,
-  settle,
-  step,
   canLeave,
   script,
 } from "../src/lib/journey.ts";
@@ -28,19 +26,20 @@ const hooks = registerHooks({
 const { control } = await import("../src/components/story/journey/control.ts");
 hooks.deregister();
 
-test("assisted playback crosses fractional checkpoints with real GSAP rounding", (t) => {
-  const { c, advance, callbacks, exits } = setup(t, "choir", false);
+test("one downward swipe completes the star and cues the next shot once", (t) => {
+  const { send, callbacks, advance, exits } = setup(t, "star", false);
   callbacks.onEnd();
-  c.assist(true);
-  for (let i = 0; i < 3; i++) {
-    advance(1200);
-    const tween = gsap.globalTimeline.getChildren(false, true, false)
-      .find(item => item.duration() === 0.34 && item.progress() < 1);
-    assert.ok(tween);
-    tween.progress(1);
-    assert.equal(exits(), 0);
-  }
-  advance(1200);
+  send("pointerdown", 180, 200);
+  send("pointermove", 180, 280);
+  send("pointerup", 180, 280);
+  const tween = gsap.globalTimeline
+    .getChildren(false, true, false)
+    .find((item) => item.duration() > 0.35);
+  assert.ok(tween);
+  tween.progress(1);
+  assert.equal(exits(), 0);
+  advance(600);
+  advance(2000);
   assert.equal(exits(), 1);
 });
 
@@ -88,10 +87,7 @@ test("axis threshold, diagonal rejection and four directions at five portrait wi
   }
 });
 test("step and settle respect shot boundaries", () => {
-  const s = script[2];
-  assert.equal(settle(s, 0.51), 2 / 3);
-  assert.equal(step(s, 1, false), 2 / 3);
-  assert.equal(step(s, 1, true), 1);
+  for (const shot of script) assert.deepEqual(shot.checkpoints, [0, 1]);
   for (const [p, ready, dir] of [
     [0.9, true, 1],
     [1, false, 1],
@@ -202,14 +198,11 @@ test("a single wheel burst cannot skip the shot, sideways noise is ignored", (t)
   }
   for (let i = 0; i < 12; i++) send("wheel", 0, 100);
   assert.equal(exits(), 0);
-  for (let i = 0; i < 3; i++) {
-    advance(210);
-    send("wheel", 0, 100);
-  }
+  advance(600);
   assert.equal(exits(), 1);
 });
 test("choir chime plays once even on reversal and narration gates departure", (t) => {
-  const { c, callbacks, chimes, exits } = setup(t, "choir");
+  const { c, callbacks, chimes, exits, advance } = setup(t, "choir");
   c.move();
   c.move();
   c.move();
@@ -219,8 +212,7 @@ test("choir chime plays once even on reversal and narration gates departure", (t
   assert.equal(chimes(), 1);
   assert.equal(exits(), 0);
   callbacks.onEnd();
-  c.move();
-  c.move();
+  advance(1600);
   assert.equal(exits(), 1);
 });
 test("hidden and paused time cannot consume fallback or assisted prayer boundary", (t) => {
@@ -241,11 +233,11 @@ test("hidden and paused time cannot consume fallback or assisted prayer boundary
   assert.equal(exits(), 1);
 });
 test("tap on Cross is a complete fallback", (t) => {
-  const { send, callbacks, c, exits } = setup(t, "cross");
+  const { send, callbacks, advance, exits } = setup(t, "cross");
   callbacks.onEnd();
   send("pointerdown", 200, 300);
   send("pointerup", 200, 300);
-  c.move();
+  advance(600);
   assert.equal(exits(), 1);
 });
 test("narration cannot allocate a Howl before the opening gesture", () => {

@@ -3,8 +3,6 @@ import { audioManager, JOY_TO_THE_WORLD_PATH } from "@/lib/audioManager";
 import {
   canLeave,
   lockAxis,
-  settle,
-  step,
   travel,
   type StorySequence,
   type Axis,
@@ -58,6 +56,7 @@ export function control(
     timeline.progress(reduced ? Number(clock.p >= 0.5) : clock.p);
   }
   function land() {
+    idle = 0;
     events.progress(clock.p === 1);
     if (clock.p === 1 && shot.id === "choir" && !chimed) {
       chimed = true;
@@ -78,8 +77,6 @@ export function control(
       ease: "power2.out",
       onUpdate: render,
       onComplete: () => {
-        // GSAP rounds interpolated values. Keep authored fractions exact
-        // when stepping between thirds in either direction.
         clock.p = p;
         render();
         land();
@@ -95,20 +92,9 @@ export function control(
   }
   function move(sign = 1) {
     if (stopped || leaving || pointer || tween?.isActive()) return;
-    activity();
-    if (canLeave(clock.p, narrated, sign)) {
-      leaving = true;
-      events.finished();
-      return;
-    }
     if (clock.p === 1 && sign > 0) return;
-    go(
-      shot.action === "travel"
-        ? step(shot, clock.p, sign > 0)
-        : sign > 0
-          ? 1
-          : 0,
-    );
+    activity();
+    go(sign > 0 ? 1 : 0, 1.15);
   }
   function down(e: PointerEvent) {
     if (
@@ -188,19 +174,17 @@ export function control(
       ? e.clientX - downPoint.x
       : e.clientY - downPoint.y;
     const forward = delta * (["left", "up"].includes(shot.direction) ? -1 : 1);
-    if (
-      start === 1 &&
-      axis === (horizontal ? "x" : "y") &&
-      forward > 36 &&
-      lockAxis(e.clientX - downPoint.x, e.clientY - downPoint.y) === axis
-    ) {
-      move();
-      return;
-    }
-    const end = settle(shot, clock.p);
+    const aligned =
+      axis &&
+      lockAxis(e.clientX - downPoint.x, e.clientY - downPoint.y) === axis;
+    const end =
+      aligned && Math.abs(forward) >= 36 ? Number(forward > 0) : start;
     if (end === start) miss();
     else failures = 0;
-    go(end);
+    go(
+      end,
+      end === start ? 0.24 : Math.max(0.35, 1.35 * Math.abs(end - clock.p)),
+    );
   }
   function cancel(e?: PointerEvent) {
     if (!pointer || (e && e.pointerId !== pointer.id)) return;
@@ -276,7 +260,11 @@ export function control(
     }
     if (pointer || tween?.isActive()) return;
     idle += dt;
-    if (assisted && idle > 1050 && (clock.p < 1 || narrated)) move();
+    // One gesture owns one shot. The following shot waits for new input.
+    if (canLeave(clock.p, narrated, 1) && idle >= (chimed ? 1500 : 450)) {
+      leaving = true;
+      events.finished();
+    } else if (assisted && idle > 1050 && clock.p < 1) move();
     else if (!assisted && idle > 8000) {
       events.help();
       idle = 0;
