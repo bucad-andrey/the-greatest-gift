@@ -65,9 +65,9 @@ Keep the existing player available until approval. Defer articulated movement, e
 ## Day 5 — Dec 19, 2026: Scene 8 (Prayer of Salvation) & Celebration Screen
 **Goal**: Build the interactive line-by-line prayer experience and the full post-prayer Celebration & Next Steps screen.
 
-- [ ] Build `Scene8Prayer.tsx` with line-by-line highlighting synced to prayer timestamps, *"Amen, I Prayed This"* emerald CTA, and *"Read again"* replay button
-- [ ] Build `CelebrationScreen.tsx` with golden starlight burst, welcoming message, next-step Scripture/reading links (e.g., YouVersion), **Replay**, and **"Send This Gift to Someone You Love"** CTA
-- [ ] Verify Scene 8 never auto-advances or allows accidental right-tap skips
+- [x] Build `Scene8Prayer.tsx` with line-by-line highlighting synced to prayer timestamps, *"Amen, I Prayed This"* emerald CTA, and *"Read again"* replay button
+- [x] Build `CelebrationScreen.tsx` with golden starlight burst, welcoming message, next-step Scripture/reading links (e.g., YouVersion), **Replay**, and **"Send This Gift to Someone You Love"** CTA
+- [x] Verify Scene 8 never auto-advances or allows accidental right-tap skips
 
 ---
 

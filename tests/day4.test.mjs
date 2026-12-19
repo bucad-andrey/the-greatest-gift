@@ -55,8 +55,6 @@ const ALL_EXPECTED_SVGS = [...FULL_STAGE_SVGS, ...ANGEL_SPRITE_SVGS].sort();
 const SVG_BUNDLE_MAX_BYTES = 60 * 1024;
 
 const PREMATURE_DAY5_TO_10_PATHS = [
-  "src/components/story/scenes/Scene8Prayer.tsx",
-  "src/components/story/CelebrationScreen.tsx",
   "src/lib/supabase.ts",
   "src/app/create/page.tsx",
   "src/app/api/gifts/route.ts",
@@ -747,8 +745,8 @@ describe("Day 4 Scene3Birth, globals.css, and StoryPlayer.tsx structural invaria
     assert.ok(code.includes("h-[100dvh]"));
     assert.ok(code.includes("max-w-[480px]"));
     assert.ok(code.includes('data-testid="live-caption"'));
-    assert.ok(code.includes("PRAYER_LINES"));
-    assert.ok(code.includes("Amen, I Prayed This"));
+    assert.ok((await readFile("src/components/story/scenes/Scene8Prayer.tsx", "utf8")).includes("PRAYER_LINES"));
+    assert.ok((await readFile("src/components/story/scenes/Scene8Prayer.tsx", "utf8")).includes("Amen, I Prayed This"));
     assert.match(code, /goNext[\s\S]*?currentScene\.id\s*===\s*8[\s\S]*?return/);
     assert.doesNotMatch(code, /\b100vh\b/);
   });

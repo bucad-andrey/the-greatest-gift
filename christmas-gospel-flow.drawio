@@ -625,9 +625,9 @@
         <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n4" target="n5"><mxGeometry relative="1" as="geometry"/></mxCell>
         <mxCell id="n6" value="07  Prayer • wait for explicit Amen" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#763d3d;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="45" y="396" width="256" height="82" as="geometry"/></mxCell>
         <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n5" target="n6"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="n7" value="08  Celebration" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#763d3d;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="365" y="396" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="n7" value="08  Celebration • Scripture, replay and share" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#763d3d;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="365" y="396" width="256" height="82" as="geometry"/></mxCell>
         <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n6" target="n7"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="n8" value="09  Planned • personalize and share" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#763d3d;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="685" y="396" width="256" height="82" as="geometry"/></mxCell>
+        <mxCell id="n8" value="09  Planned • personalize a gift" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#763d3d;fontColor=#FEF3C7;fontSize=16;spacing=12;strokeColor=#e1ad55;" vertex="1" parent="1"><mxGeometry x="685" y="396" width="256" height="82" as="geometry"/></mxCell>
         <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#ba7927;strokeWidth=2;endArrow=block;" edge="1" parent="1" source="n7" target="n8"><mxGeometry relative="1" as="geometry"/></mxCell>
       </root>
     </mxGraphModel>

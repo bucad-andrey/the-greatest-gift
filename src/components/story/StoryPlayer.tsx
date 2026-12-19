@@ -3,24 +3,22 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  CheckCircle2,
   Pause,
   Play,
-  RotateCcw,
-  Sparkles,
   Volume2,
   VolumeX,
 } from "lucide-react";
 import { audioManager } from "@/lib/audioManager";
 import { preloadNativityAssets } from "@/lib/nativityAssets";
 import {
-  PRAYER_LINES,
   getActiveCaptionIndex,
   getActiveScenes,
   getSceneCaptions,
   type StoryGift,
   type StoryScene,
 } from "@/lib/storyConfig";
+import { CelebrationScreen } from "./CelebrationScreen";
+import { Scene8Prayer, PrayerActions } from "./scenes/Scene8Prayer";
 import { GiftLanding } from "./GiftLanding";
 import { SnowfallCanvas } from "./SnowfallCanvas";
 import {
@@ -495,60 +493,14 @@ export function StoryPlayer({ gift, prayerEntry }: StoryPlayerProps) {
       case 8:
       default:
         return (
-          <div className="prayer-reading pointer-events-auto flex min-h-0 w-full max-w-sm flex-col items-center overflow-y-auto overscroll-contain text-center"
-            tabIndex={0} role="region" aria-label="Prayer text">
-            <div
-              className="mb-3 flex h-16 w-16 items-center justify-center rounded-full border border-salvation/40 bg-salvation/15 shadow-[0_0_24px_rgba(16,185,129,0.22)]"
-              aria-hidden="true"
-            >
-              <Sparkles className="h-7 w-7 text-salvation" />
-            </div>
-            <h2 className="max-w-xs font-serif text-3xl font-semibold leading-tight text-cream">
-              {currentScene.title}
-            </h2>
-            <p className="mt-2 max-w-xs text-sm leading-relaxed text-cream/85 sm:text-base">
-              {currentScene.subtitle}
-            </p>
-            <div
-              key={prayerResetTick}
-              className="mt-3.5 w-full max-w-sm space-y-2 rounded-2xl border border-salvation/30 bg-midnight/70 p-3.5 text-left backdrop-blur-sm"
-            >
-              {PRAYER_LINES.map((line, idx) => {
-                const isActive =
-                  !prayerAudioFinished && idx === activeCaptionIndex;
-                const isSpoken =
-                  prayerAudioFinished ||
-                  (activeCaptionIndex >= 0 && idx < activeCaptionIndex);
-
-                return (
-                  <motion.p
-                    key={line}
-                    data-active={isActive ? "true" : "false"}
-                    initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={
-                      shouldReduceMotion
-                        ? { duration: 0 }
-                        : {
-                            duration: 0.45,
-                            delay: idx * 0.14,
-                            ease: "easeOut",
-                          }
-                    }
-                    className={`rounded-lg px-2.5 py-1.5 font-serif text-sm leading-relaxed transition-colors duration-300 ${
-                      isActive
-                        ? "bg-salvation/20 font-semibold text-cream ring-1 ring-salvation/50 shadow-[0_0_16px_rgba(16,185,129,0.2)]"
-                        : isSpoken
-                          ? "text-cream/95"
-                          : "text-cream/70"
-                    }`}
-                  >
-                    {line}
-                  </motion.p>
-                );
-              })}
-            </div>
-          </div>
+          <Scene8Prayer
+            title={currentScene.title}
+            subtitle={currentScene.subtitle}
+            activeCaptionIndex={activeCaptionIndex}
+            prayerAudioFinished={prayerAudioFinished}
+            prayerResetTick={prayerResetTick}
+            shouldReduceMotion={shouldReduceMotion}
+          />
         );
     }
   };
@@ -736,28 +688,7 @@ export function StoryPlayer({ gift, prayerEntry }: StoryPlayerProps) {
 
               {/* Bottom Bar: Scene 8 Prayer Gate OR Navigation Hint */}
               {currentScene.id === 8 ? (
-                <div className="pointer-events-auto relative z-30 mx-auto flex w-full max-w-xs shrink-0 flex-col gap-2.5 pt-3">
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleAmen();
-                    }}
-                    className="min-h-[50px] w-full cursor-pointer rounded-full bg-salvation px-6 py-3 text-base font-semibold text-midnight shadow-[0_0_24px_rgba(16,185,129,0.4)] transition hover:brightness-105 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-salvation"
-                  >
-                    Amen, I Prayed This
-                  </button>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleReadAgain();
-                    }}
-                    className="min-h-[40px] w-full cursor-pointer rounded-full border border-white/15 bg-midnight/50 px-4 py-2 text-xs font-medium text-cream/80 transition hover:border-starlight/40 hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-starlight"
-                  >
-                    Read again
-                  </button>
-                </div>
+                <PrayerActions onAmen={handleAmen} onReadAgain={handleReadAgain} />
               ) : (
                 <footer className="pointer-events-auto relative z-30 flex shrink-0 items-center justify-between pt-2 text-xs text-cream/70">
                   <button
@@ -807,68 +738,7 @@ export function StoryPlayer({ gift, prayerEntry }: StoryPlayerProps) {
         )}
 
         {phase === "celebration" && (
-          <section
-            aria-label="Celebration"
-            className="relative z-30 flex h-full w-full flex-col items-center justify-between px-6 py-10 text-center safe-top safe-bottom"
-          >
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-salvation/35 bg-salvation/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-salvation">
-              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Welcome Home</span>
-            </div>
-
-            <motion.div
-              initial={
-                shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94 }
-              }
-              animate={
-                shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }
-              }
-              transition={{
-                duration: shouldReduceMotion ? 0.15 : 0.5,
-                ease: "easeOut",
-              }}
-              className="flex max-w-xs flex-col items-center space-y-4"
-            >
-              <div className="flex h-24 w-24 items-center justify-center rounded-full border border-starlight/45 bg-gradient-to-br from-salvation/25 via-navy to-starlight/20 starlight-glow">
-                <Sparkles className="h-11 w-11 text-starlight" aria-hidden="true" />
-              </div>
-
-              <h2 className="font-serif text-3xl font-semibold leading-snug text-cream">
-                Heaven Rejoices With You Today
-              </h2>
-
-              <p className="text-sm leading-relaxed text-cream/80 sm:text-base">
-                The greatest gift of Christmas is now yours — eternal life,
-                peace with God, and a light that never fades.
-              </p>
-            </motion.div>
-
-            <div className="w-full max-w-xs space-y-3">
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleReplay();
-                }}
-                className="flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-starlight px-6 py-3 text-base font-semibold text-midnight shadow-lg transition hover:brightness-105 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-starlight"
-              >
-                <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                <span>Replay Story</span>
-              </button>
-
-              <div
-                aria-disabled="true"
-                className="rounded-2xl border border-starlight/25 bg-midnight/60 px-4 py-3 text-center"
-              >
-                <p className="text-sm font-medium text-cream/90">
-                  Send This Gift to Someone You Love
-                </p>
-                <p className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.14em] text-starlight/80">
-                  Coming in Day 7
-                </p>
-              </div>
-            </div>
-          </section>
+          <CelebrationScreen reducedMotion={shouldReduceMotion} onReplay={handleReplay} />
         )}
       </div>
     </main>

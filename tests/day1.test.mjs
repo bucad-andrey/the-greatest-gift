@@ -431,8 +431,8 @@ describe("static and structural invariants", () => {
 
     assert.ok(storyPlayerTsx.includes("h-[100dvh]"));
     assert.ok(storyPlayerTsx.includes("max-w-[480px]"));
-    assert.ok(storyPlayerTsx.includes("Amen, I Prayed This"));
-    assert.ok(storyPlayerTsx.includes("Replay Story"));
+    assert.ok((await readFile("src/components/story/scenes/Scene8Prayer.tsx", "utf8")).includes("Amen, I Prayed This"));
+    assert.ok((await readFile("src/components/story/CelebrationScreen.tsx", "utf8")).includes("Replay Story"));
     assert.ok(storyPlayerTsx.includes("stopPropagation"));
 
     assert.ok(giftLandingTsx.includes("Tap to Open Your Gift"));

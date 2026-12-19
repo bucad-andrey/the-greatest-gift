@@ -24,8 +24,6 @@ const EXPECTED_SCENE_FILES = [
 ];
 
 const PREMATURE_DAY4_TO_10_PATHS = [
-  "src/components/story/scenes/Scene8Prayer.tsx",
-  "src/components/story/CelebrationScreen.tsx",
   "src/lib/supabase.ts",
   "src/app/create/page.tsx",
   "src/app/api/gifts/route.ts",
@@ -441,9 +439,9 @@ describe("StoryPlayer.tsx Day 3 invariants", () => {
     );
 
     // Scene 8 prayer card & Prayer Gate preserved for Day 5
-    assert.ok(code.includes("PRAYER_LINES"));
-    assert.ok(code.includes("Amen, I Prayed This"));
-    assert.ok(code.includes("Read again"));
+    assert.ok((await readFile("src/components/story/scenes/Scene8Prayer.tsx", "utf8")).includes("PRAYER_LINES"));
+    assert.ok((await readFile("src/components/story/scenes/Scene8Prayer.tsx", "utf8")).includes("Amen, I Prayed This"));
+    assert.ok((await readFile("src/components/story/scenes/Scene8Prayer.tsx", "utf8")).includes("Read again"));
     assert.match(code, /goNext[\s\S]*?currentScene\.id\s*===\s*8[\s\S]*?return/);
   });
 

@@ -2,7 +2,7 @@
 
 Run `npm.cmd run dev` and open `/?preview=cinema`. Open the envelope, swipe down once to reveal the star. Drag left to bring the caravan across the hills. Then drag down to reveal the angels. Pull back before leaving a shot to retrace it.
 
-The longer development storyboard is at `/?preview=journey&demoSender=Andrey`. Remove demoSender for the default letter. The production build ignores both preview switches. Do not promote this treatment until mobile review and final art approval. The existing prayer and celebration stub are reused. Gift persistence, social cards and final recordings are scheduled separately.
+The longer development storyboard is at `/?preview=journey&demoSender=Andrey`. Remove demoSender for the default letter. The production build ignores both preview switches. Do not promote this treatment until mobile review and final art approval. Both players end at the same prayer and celebration. The Amen button opens the celebration, which offers Scripture, replay and sharing the public gift link. Gift persistence, social cards and final recordings are scheduled separately.
 
 ## How a drag becomes a picture
 
