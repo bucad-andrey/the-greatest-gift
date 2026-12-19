@@ -53,7 +53,7 @@ export function control(
   let last = performance.now();
   const fallback = Math.max(3000, shot.caption.split(" ").length * 400);
   function render() {
-    timeline.progress(reduced ? Number(clock.p >= 0.5) : clock.p);
+    timeline.progress(reduced ? Number(clock.p === 1) : clock.p);
   }
   function land() {
     idle = 0;
@@ -121,8 +121,11 @@ export function control(
         p: 1,
         duration: 1.2,
         ease: "none",
-        onUpdate: render,
-        onComplete: land,
+        onUpdate: reduced ? undefined : render,
+        onComplete: () => {
+          render();
+          land();
+        },
       });
     }
   }
@@ -146,7 +149,7 @@ export function control(
       surface.clientWidth,
       surface.clientHeight,
     );
-    render();
+    if (!reduced) render();
   }
   function up(e: PointerEvent) {
     if (!pointer || pointer.id !== e.pointerId) return;

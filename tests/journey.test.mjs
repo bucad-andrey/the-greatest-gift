@@ -112,6 +112,23 @@ test("the camera reveals the child at birth and rolls the stone in both directio
   }
 });
 
+test("reduced motion keeps the star scene still until a swipe is accepted", (t) => {
+  const { send, layer, callbacks, advance, exits } = setup(t, "star");
+  callbacks.onEnd();
+  const origin = layer.style.transform;
+  send("pointerdown", 180, 200);
+  send("pointermove", 180, 710);
+  assert.equal(layer.style.transform, origin);
+  send("pointercancel");
+  advance(1000);
+  assert.equal(exits(), 0);
+  send("pointerdown", 180, 200);
+  send("pointerup", 180, 280);
+  assert.notEqual(layer.style.transform, origin);
+  advance(650);
+  assert.equal(exits(), 1);
+});
+
 test("one downward swipe completes the star and cues the next shot once", (t) => {
   const { send, callbacks, advance, exits } = setup(t, "star", false);
   callbacks.onEnd();

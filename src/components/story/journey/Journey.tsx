@@ -156,7 +156,6 @@ export function Journey({
                 navigator.hardwareConcurrency <= 4,
             );
             audioManager.unlockAndStartBgm();
-            audioManager.preloadScene(3);
             open(true);
           }}
         />

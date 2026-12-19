@@ -297,6 +297,7 @@ export class AudioManager {
     }
     const clip = this.moment(id);
     if (next) this.moment(next);
+    if (id === "choir" || next === "choir") this.preloadJoyChime();
     this.currentVoHowl = clip;
     this.voEnded = false;
     this.setBgmVolume(BGM_DUCK_VOLUME);
