@@ -127,15 +127,14 @@ export function control(
     }
   }
   function drag(e: PointerEvent) {
-    if (
-      !pointer ||
-      pointer.id !== e.pointerId ||
-      stopped ||
-      shot.action !== "travel"
-    )
+    if (!pointer || pointer.id !== e.pointerId || stopped) return;
+    const dx = e.clientX - pointer.x;
+    const dy = e.clientY - pointer.y;
+    if (shot.action === "hold" && clock.p < 1 && Math.hypot(dx, dy) >= 16) {
+      cancel(e);
       return;
-    const dx = e.clientX - pointer.x,
-      dy = e.clientY - pointer.y;
+    }
+    if (shot.action !== "travel") return;
     if (!pointer.axis && lockAxis(dx, dy) === (horizontal ? "x" : "y"))
       pointer.axis = horizontal ? "x" : "y";
     if (pointer.axis !== (horizontal ? "x" : "y")) return;
@@ -152,6 +151,7 @@ export function control(
   function up(e: PointerEvent) {
     if (!pointer || pointer.id !== e.pointerId) return;
     drag(e);
+    if (!pointer) return;
     const downPoint = pointer;
     const start = pointer.start;
     const axis = pointer.axis;
@@ -192,6 +192,7 @@ export function control(
     pointer = undefined;
     if (surface.hasPointerCapture(id)) surface.releasePointerCapture(id);
     tween?.kill();
+    tween = undefined;
     clock.p = start;
     render();
     events.progress(start === 1);

@@ -318,6 +318,31 @@ test("hidden and paused time cannot consume fallback or assisted prayer boundary
   advance(20000);
   assert.equal(exits(), 1);
 });
+test("dragging during a Cross hold cancels it and a fresh hold can finish", (t) => {
+  const { send, callbacks, advance, exits } = setup(t, "cross", false);
+  const holdTween = () =>
+    gsap.globalTimeline
+      .getChildren(false, true, false)
+      .find((tween) => tween.duration() === 1.2 && tween.progress() < 1);
+  callbacks.onEnd();
+  send("pointerdown", 200, 300);
+  const interrupted = holdTween();
+  assert.ok(interrupted);
+  interrupted.progress(0.6);
+  send("pointermove", 224, 302);
+  assert.equal(holdTween(), undefined);
+  send("pointerup", 224, 302);
+  advance(1800);
+  assert.equal(exits(), 0);
+
+  send("pointerdown", 200, 300);
+  const deliberate = holdTween();
+  assert.ok(deliberate);
+  deliberate.progress(1);
+  send("pointerup", 200, 300);
+  advance(600);
+  assert.equal(exits(), 1);
+});
 test("tap on Cross is a complete fallback", (t) => {
   const { send, callbacks, advance, exits } = setup(t, "cross");
   callbacks.onEnd();
