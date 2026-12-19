@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" width="240" height="220" role="img" aria-label="Small gentle Bethlehem lamb standing">
+  <defs>
+    <linearGradient id="nativity-lamb-standing__wool" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#DFCFAF"/>
+    </linearGradient>
+    <linearGradient id="nativity-lamb-standing__head" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B4B58"/>
+      <stop offset="100%" stop-color="#32283A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at feet (120, 202 -> 0.50, 0.918) -->
+  <g id="root" data-part="root" data-anchor="120,202">
+    <ellipse cx="120" cy="202" rx="52" ry="9" fill="#0B1120" opacity="0.38"/>
+
+    <g data-part="legs" stroke="#3A2E42" stroke-width="9" stroke-linecap="round">
+      <line x1="88" y1="154" x2="86" y2="198"/>
+      <line x1="104" y1="156" x2="104" y2="200"/>
+      <line x1="136" y1="156" x2="136" y2="200"/>
+      <line x1="150" y1="154" x2="152" y2="198"/>
+    </g>
+
+    <g data-part="body" fill="url(#nativity-lamb-standing__wool)">
+      <circle cx="88" cy="128" r="27"/>
+      <circle cx="118" cy="116" r="32"/>
+      <circle cx="148" cy="128" r="27"/>
+      <ellipse cx="118" cy="144" rx="54" ry="22"/>
+    </g>
+
+    <g data-part="head" data-pivot="166,118">
+      <ellipse cx="174" cy="114" rx="20" ry="15" transform="rotate(-12 174 114)" fill="url(#nativity-lamb-standing__head)"/>
+      <circle cx="164" cy="102" r="10" fill="url(#nativity-lamb-standing__wool)"/>
+      <ellipse cx="158" cy="112" rx="11" ry="5" transform="rotate(-34 158 112)" fill="#4A3B4C"/>
+      <circle cx="182" cy="111" r="2.2" fill="#FEF3C7"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 560" width="520" height="560" role="img" aria-label="Central announcing angel with halo, swept wings, and open arms">
+  <defs>
+    <radialGradient id="nativity-angel-announce__aura" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.72"/>
+      <stop offset="38%" stop-color="#FDE68A" stop-opacity="0.34"/>
+      <stop offset="72%" stop-color="#F59E0B" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nativity-angel-announce__wingBack" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="52%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <linearGradient id="nativity-angel-announce__wingFront" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#F0F9FF"/>
+      <stop offset="58%" stop-color="#DBEAFE"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </linearGradient>
+    <linearGradient id="nativity-angel-announce__robe" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="58%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="nativity-angel-announce__robeFold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.32"/>
+    </linearGradient>
+    <linearGradient id="nativity-angel-announce__skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6CEAA"/>
+      <stop offset="100%" stop-color="#DFA57C"/>
+    </linearGradient>
+    <linearGradient id="nativity-angel-announce__hair" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="65%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at torso (260, 280 -> 0.50, 0.50) -->
+  <g id="root" data-part="root" data-anchor="260,280">
+    <!-- Warm divine aura -->
+    <g data-part="aura" data-pivot="260,260">
+      <circle cx="260" cy="260" r="230" fill="url(#nativity-angel-announce__aura)"/>
+    </g>
+
+    <!-- Far swept wing (right / back) -->
+    <g data-part="wings-back" data-pivot="276,228">
+      <path
+        d="M276,228 C334,148 418,108 474,126 C458,162 418,186 382,198 C416,204 434,222 416,240 C382,254 334,250 286,246 Z"
+        fill="url(#nativity-angel-announce__wingBack)"
+        opacity="0.88"
+      />
+      <path
+        d="M282,236 C332,190 382,170 426,174 C394,202 356,220 294,242 Z"
+        fill="#FFFBEB"
+        opacity="0.4"
+      />
+    </g>
+
+    <!-- Near swept wing (left / primary sweeping silhouette like 11c-angel-praise.svg) -->
+    <g data-part="wings-front" data-pivot="244,228">
+      <path
+        d="M244,228 C186,144 96,102 42,126 C58,164 100,188 138,200 C102,208 86,226 106,244 C140,256 188,252 236,246 Z"
+        fill="url(#nativity-angel-announce__wingFront)"
+        opacity="0.95"
+      />
+      <!-- Feather tier accent -->
+      <path
+        d="M238,236 C188,188 136,168 90,174 C124,202 162,222 226,242 Z"
+        fill="#FFFBEB"
+        opacity="0.46"
+      />
+    </g>
+
+    <!-- Flowing robe & gentle floating feet -->
+    <g data-part="feet" data-pivot="254,458">
+      <path d="M236,448 L222,478" stroke="#E6B28B" stroke-width="11" stroke-linecap="round"/>
+      <path d="M272,452 L260,484" stroke="#E6B28B" stroke-width="11" stroke-linecap="round"/>
+    </g>
+
+    <g data-part="robe" data-pivot="260,250">
+      <path
+        d="M232,222 L288,222 C308,302 328,392 342,448 C302,462 254,468 202,454 C188,448 176,442 168,434 C194,376 216,302 232,222 Z"
+        fill="url(#nativity-angel-announce__robe)"
+      />
+      <!-- Subtle vertical drapery fold -->
+      <path
+        d="M262,248 C274,316 286,386 296,456 C276,460 256,460 236,456 C244,388 252,316 262,248 Z"
+        fill="url(#nativity-angel-announce__robeFold)"
+      />
+      <!-- Starlight Gold waist sash -->
+      <path
+        d="M227,282 Q260,294 294,282 L297,295 Q260,308 224,295 Z"
+        fill="#F59E0B"
+        opacity="0.88"
+      />
+      <!-- Golden hem trim -->
+      <path
+        d="M174,426 C214,444 282,452 336,438"
+        fill="none"
+        stroke="#F59E0B"
+        stroke-width="5"
+        stroke-linecap="round"
+      />
+    </g>
+
+    <!-- Back / right welcoming open arm -->
+    <g data-part="arm-back" data-pivot="284,234">
+      <path
+        d="M280,224 L388,186 L396,214 L290,264 Z"
+        fill="url(#nativity-angel-announce__robe)"
+      />
+      <path d="M380,189 L388,216" stroke="#F59E0B" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Open welcoming hand -->
+      <ellipse cx="406" cy="195" rx="13" ry="10" transform="rotate(-18 406 195)" fill="url(#nativity-angel-announce__skin)"/>
+    </g>
+
+    <!-- Upper torso / collar anchor -->
+    <g data-part="torso" data-pivot="260,236">
+      <path
+        d="M230,222 Q260,210 290,222 L294,284 Q260,295 226,284 Z"
+        fill="url(#nativity-angel-announce__robe)"
+      />
+      <!-- Neck -->
+      <rect x="249" y="194" width="22" height="30" rx="10" fill="url(#nativity-angel-announce__skin)"/>
+      <!-- Gold neckline accent -->
+      <path d="M236,221 Q260,234 284,221" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Front / left welcoming open arm -->
+    <g data-part="arm-front" data-pivot="236,234">
+      <path
+        d="M240,224 L132,190 L124,218 L230,264 Z"
+        fill="url(#nativity-angel-announce__robe)"
+      />
+      <path d="M140,193 L132,220" stroke="#F59E0B" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Open welcoming hand -->
+      <ellipse cx="114" cy="199" rx="13" ry="10" transform="rotate(18 114 199)" fill="url(#nativity-angel-announce__skin)"/>
+    </g>
+
+    <!-- Head, golden hair, restrained serene face, and halo -->
+    <g data-part="head" data-pivot="260,186">
+      <!-- Halo (matches 11c-angel-praise.svg iconic ring) -->
+      <g data-part="halo" data-pivot="260,104">
+        <ellipse
+          cx="260"
+          cy="104"
+          rx="48"
+          ry="13"
+          fill="none"
+          stroke="#FDE68A"
+          stroke-width="7.5"
+        />
+        <ellipse
+          cx="260"
+          cy="104"
+          rx="48"
+          ry="13"
+          fill="none"
+          stroke="#FFFBEB"
+          stroke-width="2.5"
+          opacity="0.9"
+        />
+      </g>
+
+      <!-- Back hair volume -->
+      <path
+        d="M216,176 C210,136 232,118 260,118 C288,118 310,136 304,176 C300,198 292,208 286,204 L234,204 C228,208 220,198 216,176 Z"
+        fill="url(#nativity-angel-announce__hair)"
+      />
+
+      <!-- Face oval (natural proportion) -->
+      <ellipse cx="260" cy="166" rx="33" ry="37" fill="url(#nativity-angel-announce__skin)"/>
+
+      <!-- Front sweeping golden hair bangs -->
+      <path
+        d="M226,162 C226,128 248,116 270,122 C288,126 296,142 294,160 C282,146 266,142 248,148 C238,152 232,158 226,162 Z"
+        fill="url(#nativity-angel-announce__hair)"
+      />
+
+      <!-- Restrained serene facial features -->
+      <g data-part="face">
+        <path d="M244,166 Q249,162 254,166" fill="none" stroke="#5C3A2E" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M266,166 Q271,162 276,166" fill="none" stroke="#5C3A2E" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M254,182 Q260,187 266,182" fill="none" stroke="#8C5340" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="241" cy="174" rx="5.5" ry="3" fill="#F4A28C" opacity="0.38"/>
+        <ellipse cx="279" cy="174" rx="5.5" ry="3" fill="#F4A28C" opacity="0.38"/>
+      </g>
+    </g>
+  </g>
+</svg>

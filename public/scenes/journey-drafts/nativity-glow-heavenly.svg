@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1200" width="1080" height="1200" role="img" aria-label="Heavenly golden glow bloom behind announcing angel and choir">
+  <defs>
+    <radialGradient id="nativity-glow-heavenly__core" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.72"/>
+      <stop offset="30%" stop-color="#FDE68A" stop-opacity="0.42"/>
+      <stop offset="65%" stop-color="#F59E0B" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nativity-glow-heavenly__fanRay" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#F59E0B" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g id="root" data-part="root" data-anchor="540,520">
+    <!-- Radiant heavenly sunburst rays -->
+    <g data-part="sunburst" data-pivot="540,480" fill="url(#nativity-glow-heavenly__fanRay)">
+      <polygon points="540,480 60,180 220,120"/>
+      <polygon points="540,480 340,40 490,20"/>
+      <polygon points="540,480 590,20 740,40"/>
+      <polygon points="540,480 860,120 1020,180"/>
+      <polygon points="540,480 140,1080 390,1140"/>
+      <polygon points="540,480 690,1140 940,1080"/>
+    </g>
+
+    <!-- Primary golden cloud bloom -->
+    <g data-part="bloom" data-pivot="540,500">
+      <circle cx="540" cy="500" r="510" fill="url(#nativity-glow-heavenly__core)"/>
+    </g>
+  </g>
+</svg>

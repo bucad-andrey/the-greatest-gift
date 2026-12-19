@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 520" width="540" height="520" role="img" aria-label="Mary seated gently riding on the donkey toward Bethlehem">
+  <defs>
+    <linearGradient id="nativity-mary-donkey-travel__coat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A89A90"/>
+      <stop offset="58%" stop-color="#7D6F6A"/>
+      <stop offset="100%" stop-color="#4D4249"/>
+    </linearGradient>
+    <linearGradient id="nativity-mary-donkey-travel__shade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#615557"/>
+      <stop offset="100%" stop-color="#372F3B"/>
+    </linearGradient>
+    <linearGradient id="nativity-mary-donkey-travel__blanket" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B9483E"/>
+      <stop offset="100%" stop-color="#6D2532"/>
+    </linearGradient>
+    <linearGradient id="nativity-mary-donkey-travel__mantle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82A6"/>
+      <stop offset="58%" stop-color="#22577A"/>
+      <stop offset="100%" stop-color="#173753"/>
+    </linearGradient>
+    <linearGradient id="nativity-mary-donkey-travel__veil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="65%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#E5CFA0"/>
+    </linearGradient>
+    <linearGradient id="nativity-mary-donkey-travel__skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E7B38B"/>
+      <stop offset="100%" stop-color="#C0845D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at rider saddle (282, 276 -> 0.522, 0.531) facing left -->
+  <g id="root" data-part="root" data-anchor="282,276">
+    <!-- Ground shadow -->
+    <ellipse cx="274" cy="482" rx="154" ry="15" fill="#0B1120" opacity="0.45"/>
+
+    <!-- Donkey far legs -->
+    <g data-part="donkey-legs-back" data-pivot="276,360">
+      <path d="M206,356 L186,422 L176,476 L196,476 L210,422 L232,358 Z" fill="url(#nativity-mary-donkey-travel__shade)"/>
+      <ellipse cx="186" cy="477" rx="12" ry="5.5" fill="#2A2330"/>
+      <path d="M352,352 L376,418 L392,474 L412,470 L394,412 L374,348 Z" fill="url(#nativity-mary-donkey-travel__shade)"/>
+      <ellipse cx="402" cy="473" rx="12" ry="5.5" fill="#2A2330"/>
+    </g>
+
+    <!-- Donkey tail -->
+    <g data-part="donkey-tail" data-pivot="404,296">
+      <path d="M402,296 Q432,328 426,382" fill="none" stroke="#5A4E52" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="426" cy="388" rx="8" ry="12" fill="#372F3B"/>
+    </g>
+
+    <!-- Donkey torso -->
+    <g data-part="donkey-body" data-pivot="284,316">
+      <path
+        d="M174,312 C184,272 224,268 282,268 C344,268 398,274 408,314 C414,356 384,380 334,378 C286,382 226,382 192,370 C172,362 168,340 174,312 Z"
+        fill="url(#nativity-mary-donkey-travel__coat)"
+      />
+      <path d="M210,368 Q286,384 356,368 Q286,356 210,368 Z" fill="#D8CEC5" opacity="0.52"/>
+    </g>
+
+    <!-- Donkey neck, head & long ears -->
+    <g data-part="donkey-neck-head" data-pivot="190,308">
+      <path d="M194,342 L144,284 L164,244 L222,276 Z" fill="url(#nativity-mary-donkey-travel__coat)"/>
+      <path d="M168,248 Q192,250 212,274" fill="none" stroke="#3D343E" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="150" cy="206" rx="10" ry="34" transform="rotate(-18 150 206)" fill="#7D6F6A"/>
+      <ellipse cx="166" cy="206" rx="9.5" ry="33" transform="rotate(6 166 206)" fill="#A89A90"/>
+      <ellipse cx="166" cy="208" rx="4.5" ry="22" transform="rotate(6 166 208)" fill="#D6C4B8" opacity="0.65"/>
+      <path d="M168,242 C148,230 118,242 98,268 C84,284 86,302 104,306 C128,310 150,296 172,282 Z" fill="url(#nativity-mary-donkey-travel__coat)"/>
+      <ellipse cx="100" cy="288" rx="16" ry="15" fill="#DDD2C8"/>
+      <circle cx="130" cy="264" r="3.5" fill="#221926"/>
+      <!-- Leather bridle & reins leading to Mary's hand -->
+      <path d="M106,272 Q122,288 144,276 M132,290 Q176,314 226,228" fill="none" stroke="#5A392E" stroke-width="3.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- Donkey near legs -->
+    <g data-part="donkey-legs-front" data-pivot="276,360">
+      <path d="M206,358 L216,422 L210,482 L232,482 L240,420 L240,358 Z" fill="url(#nativity-mary-donkey-travel__coat)"/>
+      <ellipse cx="220" cy="483" rx="13" ry="6" fill="#372F3B"/>
+      <path d="M332,356 L350,420 L342,482 L364,482 L374,416 L364,352 Z" fill="url(#nativity-mary-donkey-travel__coat)"/>
+      <ellipse cx="352" cy="483" rx="13" ry="6" fill="#372F3B"/>
+    </g>
+
+    <!-- Saddle blanket draped over donkey's back -->
+    <g data-part="saddle" data-pivot="282,276">
+      <path d="M222,268 Q284,260 348,270 L358,340 Q288,362 216,338 Z" fill="url(#nativity-mary-donkey-travel__blanket)"/>
+      <path d="M222,326 Q288,348 352,328" fill="none" stroke="#FDE68A" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Mary seated naturally ON the saddle (sidesaddle, knees bent over donkey's flank) -->
+    <g data-part="rider" data-pivot="282,276">
+      <!-- Seated hips & bent legs draped down over the donkey's side -->
+      <g data-part="robe" data-pivot="282,276">
+        <!-- Seated hips nestled into saddle -->
+        <path
+          d="M254,234 L318,236 C332,266 326,294 294,302 L246,304 C228,304 222,292 224,278 C228,258 240,244 254,234 Z"
+          fill="url(#nativity-mary-donkey-travel__mantle)"
+        />
+        <!-- Bent knee & lower skirt hanging down along the donkey's side -->
+        <path
+          d="M224,278 C216,282 214,296 220,318 L242,386 C262,392 284,386 296,374 L288,298 Z"
+          fill="url(#nativity-mary-donkey-travel__mantle)"
+        />
+        <!-- Cream under-tunic peeking along knee/shin drape -->
+        <path d="M222,298 L250,302 L262,384 L240,384 Z" fill="#FEF3C7" opacity="0.9"/>
+        <!-- Fold highlight along thigh/knee -->
+        <path d="M234,284 Q266,284 296,294" fill="none" stroke="#60A5FA" stroke-width="3" opacity="0.32" stroke-linecap="round"/>
+        <!-- Hanging sandal foot resting beside donkey's flank -->
+        <ellipse cx="256" cy="394" rx="19" ry="8.5" transform="rotate(10 256 394)" fill="#5A392E"/>
+      </g>
+
+      <!-- Back arm holding donkey reins -->
+      <g data-part="arm-back" data-pivot="268,204">
+        <path d="M270,196 L224,218 L230,236 L278,218 Z" fill="#173753"/>
+        <circle cx="224" cy="228" r="9.5" fill="url(#nativity-mary-donkey-travel__skin)"/>
+      </g>
+
+      <!-- Upper torso seated upright -->
+      <g data-part="torso" data-pivot="286,204">
+        <path d="M254,154 Q288,144 318,160 L324,250 Q284,264 246,246 Z" fill="url(#nativity-mary-donkey-travel__mantle)"/>
+        <!-- Flowing cream veil cascading down Mary's back -->
+        <path d="M300,140 C338,166 356,216 360,278 C338,276 322,266 312,240 Z" fill="url(#nativity-mary-donkey-travel__veil)" opacity="0.96"/>
+      </g>
+
+      <!-- Front arm resting tenderly over her lap/waist -->
+      <g data-part="arm-front" data-pivot="296,192">
+        <path d="M298,186 L252,226 L264,242 L312,206 Z" fill="url(#nativity-mary-donkey-travel__mantle)"/>
+        <circle cx="250" cy="236" r="10" fill="url(#nativity-mary-donkey-travel__skin)"/>
+      </g>
+
+      <!-- Head & luminous cream veil -->
+      <g data-part="head" data-pivot="282,148">
+        <rect x="274" y="134" width="18" height="22" rx="8" fill="url(#nativity-mary-donkey-travel__skin)"/>
+        <ellipse cx="278" cy="114" rx="25" ry="29" fill="url(#nativity-mary-donkey-travel__skin)"/>
+        <path d="M254,102 C254,72 282,64 306,76 C320,86 322,114 312,142 L294,134 C296,112 286,96 254,102 Z" fill="url(#nativity-mary-donkey-travel__veil)"/>
+        <path d="M258,102 Q286,90 310,106" fill="none" stroke="#F59E0B" stroke-width="2.5" opacity="0.65"/>
+        <g data-part="face">
+          <path d="M261,112 Q266,109 270,112" fill="none" stroke="#4A2D28" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M260,127 Q266,131 271,128" fill="none" stroke="#8C5340" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

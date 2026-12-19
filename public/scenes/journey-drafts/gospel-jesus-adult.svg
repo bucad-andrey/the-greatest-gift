@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" width="420" height="560" role="img" aria-label="Adult Jesus teaching with warm open arms">
+  <defs>
+    <radialGradient id="gospel-jesus-adult__aura" cx="50%" cy="32%" r="46%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.52"/>
+      <stop offset="50%" stop-color="#FDE68A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gospel-jesus-adult__tunic" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="58%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#E2D2B4"/>
+    </linearGradient>
+    <linearGradient id="gospel-jesus-adult__mantle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B93836"/>
+      <stop offset="60%" stop-color="#8A252E"/>
+      <stop offset="100%" stop-color="#531724"/>
+    </linearGradient>
+    <linearGradient id="gospel-jesus-adult__skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E3AC84"/>
+      <stop offset="100%" stop-color="#B57B56"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at feet (210, 536 -> 0.50, 0.957) -->
+  <g id="root" data-part="root" data-anchor="210,536">
+    <circle cx="210" cy="186" r="186" fill="url(#gospel-jesus-adult__aura)"/>
+    <ellipse cx="210" cy="538" rx="82" ry="12" fill="#0B1120" opacity="0.44"/>
+
+    <g data-part="feet" data-pivot="210,528">
+      <ellipse cx="182" cy="534" rx="20" ry="8" fill="#5A392E"/>
+      <ellipse cx="238" cy="534" rx="20" ry="8" fill="#5A392E"/>
+    </g>
+
+    <!-- Cream robe & flowing crimson mantle -->
+    <g data-part="robe" data-pivot="210,360">
+      <path d="M164,226 L256,226 L278,526 Q210,538 142,526 Z" fill="url(#gospel-jesus-adult__tunic)"/>
+      <!-- Flowing crimson mantle over left shoulder & cascading down -->
+      <path d="M162,190 L248,274 L272,504 C244,514 218,512 198,498 L174,312 L148,224 Z" fill="url(#gospel-jesus-adult__mantle)"/>
+      <path d="M162,312 Q210,324 258,312 L260,324 Q210,336 160,324 Z" fill="#D99B52"/>
+    </g>
+
+    <!-- Left open welcoming arm -->
+    <g data-part="arm-left" data-pivot="166,222">
+      <path d="M172,208 L82,256 L94,278 L182,238 Z" fill="url(#gospel-jesus-adult__tunic)"/>
+      <ellipse cx="76" cy="270" rx="13" ry="10" transform="rotate(24 76 270)" fill="url(#gospel-jesus-adult__skin)"/>
+    </g>
+
+    <!-- Right open teaching arm -->
+    <g data-part="arm-right" data-pivot="254,222">
+      <path d="M248,208 L338,242 L328,266 L240,238 Z" fill="url(#gospel-jesus-adult__tunic)"/>
+      <ellipse cx="344" cy="256" rx="13" ry="10" transform="rotate(-20 344 256)" fill="url(#gospel-jesus-adult__skin)"/>
+    </g>
+
+    <!-- Upper torso -->
+    <g data-part="torso" data-pivot="210,236">
+      <path d="M166,186 Q210,174 254,186 L258,314 Q210,326 162,314 Z" fill="url(#gospel-jesus-adult__tunic)"/>
+      <path d="M166,186 L242,278 L220,294 L156,214 Z" fill="url(#gospel-jesus-adult__mantle)"/>
+    </g>
+
+    <!-- Head, shoulder-length hair, sculpted beard & compassionate expression -->
+    <g data-part="head" data-pivot="210,170">
+      <rect x="200" y="154" width="20" height="28" rx="8" fill="url(#gospel-jesus-adult__skin)"/>
+      <!-- Shoulder-length dark chestnut hair -->
+      <path
+        d="M172,138 C168,100 188,84 210,84 C232,84 252,100 248,138 C252,166 254,186 244,196 L176,196 C166,186 168,166 172,138 Z"
+        fill="#4A2D26"
+      />
+      <ellipse cx="210" cy="134" rx="27" ry="32" fill="url(#gospel-jesus-adult__skin)"/>
+      <!-- Parted front hair -->
+      <path d="M182,126 C184,96 206,88 210,104 C214,88 236,96 238,126 C228,112 218,108 210,114 C202,108 192,112 182,126 Z" fill="#4A2D26"/>
+      <!-- Sculpted full beard -->
+      <path d="M184,138 C184,166 198,178 210,178 C222,178 236,166 236,138 C226,152 218,154 210,154 C202,154 194,152 184,138 Z" fill="#4A2D26"/>
+      <!-- Compassionate restrained eyes & warm smile -->
+      <g data-part="face">
+        <circle cx="198" cy="130" r="2.6" fill="#241518"/>
+        <circle cx="222" cy="130" r="2.6" fill="#241518"/>
+        <path d="M203,147 Q210,152 217,147" fill="none" stroke="#8C5340" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 520" width="380" height="520" role="img" aria-label="Joseph walking toward Bethlehem with staff and glowing lantern">
+  <defs>
+    <linearGradient id="nativity-joseph-walk__tunic" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8C5A3C"/>
+      <stop offset="60%" stop-color="#5E3A2B"/>
+      <stop offset="100%" stop-color="#362226"/>
+    </linearGradient>
+    <linearGradient id="nativity-joseph-walk__cloak" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B07A54"/>
+      <stop offset="65%" stop-color="#754935"/>
+      <stop offset="100%" stop-color="#472C2A"/>
+    </linearGradient>
+    <linearGradient id="nativity-joseph-walk__skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DDA27A"/>
+      <stop offset="100%" stop-color="#AC714D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at feet (190, 496 -> 0.50, 0.954) facing left -->
+  <g id="root" data-part="root" data-anchor="190,496">
+    <ellipse cx="190" cy="498" rx="68" ry="11" fill="#0B1120" opacity="0.45"/>
+
+    <!-- Walking feet / sandals -->
+    <g data-part="feet" data-pivot="190,486">
+      <ellipse cx="154" cy="492" rx="20" ry="8" fill="#3D2422"/>
+      <ellipse cx="222" cy="494" rx="20" ry="8" fill="#52302A"/>
+    </g>
+
+    <!-- Full-length earth-tone tunic & cloak -->
+    <g data-part="robe" data-pivot="190,320">
+      <path d="M150,218 L234,218 L260,484 Q194,498 134,480 Z" fill="url(#nativity-joseph-walk__tunic)"/>
+      <path d="M188,218 L244,224 L268,454 Q232,464 202,452 Z" fill="url(#nativity-joseph-walk__cloak)" opacity="0.92"/>
+      <!-- Woven waist rope belt -->
+      <path d="M148,292 Q192,304 238,292 L240,305 Q192,318 146,305 Z" fill="#D99B52"/>
+    </g>
+
+    <!-- Back arm holding travel staff -->
+    <g data-part="arm-back" data-pivot="212,214">
+      <path d="M214,206 L258,266 L242,278 L198,224 Z" fill="#5E3A2B"/>
+      <circle cx="254" cy="274" r="10.5" fill="url(#nativity-joseph-walk__skin)"/>
+      <g data-part="staff" data-pivot="254,274">
+        <path d="M242,118 L268,494" stroke="#6E4632" stroke-width="9" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- Upper torso & shoulder shawl -->
+    <g data-part="torso" data-pivot="192,220">
+      <path d="M152,172 Q194,158 236,174 L242,294 Q192,306 146,292 Z" fill="url(#nativity-joseph-walk__tunic)"/>
+      <path d="M152,172 Q196,198 238,176 L246,238 Q202,254 150,230 Z" fill="url(#nativity-joseph-walk__cloak)"/>
+    </g>
+
+    <!-- Head, keffiyeh headcloth & warm beard -->
+    <g data-part="head" data-pivot="188,162">
+      <rect x="178" y="148" width="20" height="24" rx="8" fill="url(#nativity-joseph-walk__skin)"/>
+      <ellipse cx="184" cy="128" rx="26" ry="30" fill="url(#nativity-joseph-walk__skin)"/>
+      <!-- Beard -->
+      <path d="M158,132 C160,156 178,166 196,156 C204,150 208,140 206,132 C194,142 176,144 158,132 Z" fill="#3D262B"/>
+      <circle cx="170" cy="124" r="2.8" fill="#1E1320"/>
+      <!-- Warm cream headcloth + cord -->
+      <path d="M156,114 C156,82 186,74 212,86 C226,96 228,130 222,168 L204,156 C204,132 194,112 156,114 Z" fill="#E9D8B8"/>
+      <path d="M158,108 Q188,98 216,110" fill="none" stroke="#5A392E" stroke-width="5.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Front arm holding glowing brass lantern -->
+    <g data-part="arm-front" data-pivot="166,210">
+      <path d="M172,202 L114,256 L128,272 L184,224 Z" fill="url(#nativity-joseph-walk__cloak)"/>
+      <circle cx="114" cy="266" r="10.5" fill="url(#nativity-joseph-walk__skin)"/>
+      <g data-part="prop" data-pivot="110,276">
+        <path d="M110,268 V288" stroke="#92400E" stroke-width="3.5"/>
+        <path d="M94,292 Q110,280 126,292 Z" fill="#92400E"/>
+        <rect x="97" y="292" width="26" height="36" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="3.5"/>
+        <ellipse cx="110" cy="310" rx="7" ry="11" fill="#F59E0B"/>
+        <ellipse cx="110" cy="312" rx="3.5" ry="6" fill="#FFFFFF"/>
+        <rect x="93" y="328" width="34" height="7" rx="3" fill="#92400E"/>
+      </g>
+    </g>
+  </g>
+</svg>

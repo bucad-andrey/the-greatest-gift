@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" width="640" height="520" role="img" aria-label="Festive Christmas crimson and Starlight Gold gift box with satin ribbon bow">
+  <defs>
+    <radialGradient id="closing-gift-ribbon__glow" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.72"/>
+      <stop offset="42%" stop-color="#F59E0B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="closing-gift-ribbon__box" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DC2626"/>
+      <stop offset="58%" stop-color="#B91C1C"/>
+      <stop offset="100%" stop-color="#7F1D1D"/>
+    </linearGradient>
+    <linearGradient id="closing-gift-ribbon__gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="48%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at base (320, 466 -> 0.50, 0.896) -->
+  <g id="root" data-part="root" data-anchor="320,466">
+    <circle cx="320" cy="246" r="244" fill="url(#closing-gift-ribbon__glow)"/>
+    <ellipse cx="320" cy="468" rx="188" ry="18" fill="#0B1120" opacity="0.46"/>
+
+    <!-- Gift box base -->
+    <g data-part="box-base">
+      <rect x="148" y="218" width="344" height="244" rx="16" fill="url(#closing-gift-ribbon__box)"/>
+      <!-- Subtle warm shadow under lid -->
+      <rect x="148" y="218" width="344" height="18" fill="#450A0A" opacity="0.35"/>
+      <!-- Vertical golden satin ribbon -->
+      <rect x="292" y="218" width="56" height="244" fill="url(#closing-gift-ribbon__gold)"/>
+    </g>
+
+    <!-- Gift lid (separately animatable for opening spring reveal!) -->
+    <g data-part="box-lid" data-pivot="320,186">
+      <rect x="130" y="156" width="380" height="68" rx="14" fill="url(#closing-gift-ribbon__box)"/>
+      <rect x="292" y="156" width="56" height="68" fill="url(#closing-gift-ribbon__gold)"/>
+      <!-- Flowing festive satin ribbon bow -->
+      <g data-part="ribbon-bow" data-pivot="320,154">
+        <path d="M320,156 C252,72 154,96 178,150 C196,174 264,166 320,156 Z" fill="url(#closing-gift-ribbon__gold)"/>
+        <path d="M320,156 C388,72 486,96 462,150 C444,174 376,166 320,156 Z" fill="url(#closing-gift-ribbon__gold)"/>
+        <!-- Trailing ribbon tails -->
+        <path d="M294,162 C254,198 228,236 218,274 L244,264 L256,282 C268,242 288,204 316,172 Z" fill="#F59E0B" opacity="0.92"/>
+        <path d="M346,162 C386,198 412,236 422,274 L396,264 L384,282 C372,242 352,204 324,172 Z" fill="#F59E0B" opacity="0.92"/>
+        <!-- Center bow knot -->
+        <rect x="296" y="132" width="48" height="44" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="5"/>
+      </g>
+    </g>
+
+    <!-- Festive starlight sparkles -->
+    <g data-part="sparkles" fill="#FFFBEB">
+      <path d="M126,112 L130,126 L144,130 L130,134 L126,148 L122,134 L108,130 L122,126 Z"/>
+      <path d="M518,104 L521,116 L533,119 L521,122 L518,134 L515,122 L503,119 L515,116 Z"/>
+      <circle cx="488" cy="64" r="5" opacity="0.8"/>
+      <circle cx="164" cy="70" r="4.5" opacity="0.75"/>
+    </g>
+  </g>
+</svg>

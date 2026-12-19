@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 520" width="380" height="520" role="img" aria-label="Universal modern-day recipient in cozy winter coat and scarf looking toward the light">
+  <defs>
+    <linearGradient id="gospel-recipient-modern__coat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#274060"/>
+      <stop offset="58%" stop-color="#182B47"/>
+      <stop offset="100%" stop-color="#0E1A30"/>
+    </linearGradient>
+    <linearGradient id="gospel-recipient-modern__scarf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="55%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="gospel-recipient-modern__rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at feet (190, 496 -> 0.50, 0.954) — universal 3/4 back view gazing upward into the light -->
+  <g id="root" data-part="root" data-anchor="190,496">
+    <ellipse cx="190" cy="498" rx="74" ry="11" fill="#0B1120" opacity="0.48"/>
+
+    <!-- Modern boots & trousers -->
+    <g data-part="legs" data-pivot="190,420">
+      <rect x="150" y="372" width="30" height="114" rx="10" fill="#131E3A"/>
+      <rect x="198" y="372" width="30" height="114" rx="10" fill="#0F172A"/>
+      <ellipse cx="164" cy="490" rx="22" ry="9" fill="#2A1D24"/>
+      <ellipse cx="214" cy="490" rx="22" ry="9" fill="#1F151D"/>
+    </g>
+
+    <!-- Both arms naturally in winter coat sleeves -->
+    <g data-part="arm-left" data-pivot="136,210">
+      <path d="M142,192 C116,226 108,284 114,344 L138,342 C136,294 142,248 158,214 Z" fill="url(#gospel-recipient-modern__coat)"/>
+      <circle cx="126" cy="348" r="11" fill="#D49A72"/>
+    </g>
+    <g data-part="arm-right" data-pivot="244,210">
+      <path d="M238,192 C264,226 272,284 266,344 L242,342 C244,294 238,248 222,214 Z" fill="url(#gospel-recipient-modern__coat)"/>
+      <circle cx="254" cy="348" r="11" fill="#D49A72"/>
+    </g>
+
+    <!-- Tailored cozy winter coat (3/4 back view) -->
+    <g data-part="torso" data-pivot="190,266">
+      <path
+        d="M138,186 Q190,170 242,186 L256,386 Q190,400 124,386 Z"
+        fill="url(#gospel-recipient-modern__coat)"
+      />
+      <!-- Soft golden rim-light along shoulders from the star/Cross ahead -->
+      <path d="M140,186 Q190,172 240,186" fill="none" stroke="url(#gospel-recipient-modern__rim)" stroke-width="5" stroke-linecap="round"/>
+      <!-- Subtle coat center seam & belt -->
+      <line x1="190" y1="204" x2="190" y2="390" stroke="#0B1120" stroke-width="2.5" opacity="0.35"/>
+      <path d="M134,274 Q190,284 246,274 L248,286 Q190,296 132,286 Z" fill="#131E3A"/>
+    </g>
+
+    <!-- Warm golden-cream knit scarf trailing gently down back -->
+    <g data-part="scarf" data-pivot="192,184">
+      <path d="M156,168 Q190,188 224,168 L228,194 Q190,214 152,194 Z" fill="url(#gospel-recipient-modern__scarf)"/>
+      <path d="M196,192 C214,224 228,266 234,316 L206,320 C200,276 188,236 176,202 Z" fill="url(#gospel-recipient-modern__scarf)"/>
+      <!-- Subtle crimson festive stripe near scarf end -->
+      <path d="M204,296 L232,292" stroke="#DC2626" stroke-width="6" stroke-linecap="round"/>
+    </g>
+
+    <!-- Back of head tilted gently upward looking into the light -->
+    <g data-part="head" data-pivot="190,152">
+      <rect x="180" y="148" width="20" height="24" rx="8" fill="#C98D67"/>
+      <ellipse cx="190" cy="124" rx="28" ry="31" fill="#2A2030"/>
+      <!-- Warm starlight rim highlight crowning the silhouette -->
+      <path d="M164,114 C168,94 212,94 216,114" fill="none" stroke="#FEF3C7" stroke-width="3.5" opacity="0.55" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

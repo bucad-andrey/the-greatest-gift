@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1200" width="1080" height="1200" role="img" aria-label="Delicate starlight constellations overlay">
+  <defs>
+    <radialGradient id="nativity-constellations-overlay__spark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="1"/>
+      <stop offset="45%" stop-color="#FDE68A" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="root" data-part="root" data-anchor="540,600">
+    <!-- Constellation threads -->
+    <g data-part="lines" stroke="#FEF3C7" stroke-width="1.35" stroke-linecap="round" stroke-dasharray="3 6" opacity="0.28" fill="none">
+      <polyline points="112,248 192,192 276,232 342,162 406,198"/>
+      <polyline points="682,188 756,154 834,202 912,148 978,224"/>
+      <polyline points="134,586 218,528 308,564 268,654"/>
+      <polyline points="776,512 858,468 944,522 902,618 814,592"/>
+    </g>
+
+    <!-- Glowing constellation nodes -->
+    <g data-part="nodes">
+      <circle cx="192" cy="192" r="14" fill="url(#nativity-constellations-overlay__spark)"/>
+      <circle cx="342" cy="162" r="16" fill="url(#nativity-constellations-overlay__spark)"/>
+      <circle cx="756" cy="154" r="15" fill="url(#nativity-constellations-overlay__spark)"/>
+      <circle cx="912" cy="148" r="17" fill="url(#nativity-constellations-overlay__spark)"/>
+      <circle cx="218" cy="528" r="15" fill="url(#nativity-constellations-overlay__spark)"/>
+      <circle cx="858" cy="468" r="16" fill="url(#nativity-constellations-overlay__spark)"/>
+
+      <g fill="#FFFBEB">
+        <circle cx="112" cy="248" r="3.2"/>
+        <circle cx="192" cy="192" r="4"/>
+        <circle cx="276" cy="232" r="3.2"/>
+        <circle cx="342" cy="162" r="4.2"/>
+        <circle cx="406" cy="198" r="2.8"/>
+        <circle cx="682" cy="188" r="2.8"/>
+        <circle cx="756" cy="154" r="4"/>
+        <circle cx="834" cy="202" r="3.4"/>
+        <circle cx="912" cy="148" r="4.4"/>
+        <circle cx="978" cy="224" r="3.2"/>
+        <circle cx="134" cy="586" r="3"/>
+        <circle cx="218" cy="528" r="4"/>
+        <circle cx="308" cy="564" r="3"/>
+        <circle cx="268" cy="654" r="2.8"/>
+        <circle cx="776" cy="512" r="3"/>
+        <circle cx="858" cy="468" r="4.2"/>
+        <circle cx="944" cy="522" r="3.2"/>
+        <circle cx="902" cy="618" r="3"/>
+        <circle cx="814" cy="592" r="2.8"/>
+      </g>
+    </g>
+  </g>
+</svg>

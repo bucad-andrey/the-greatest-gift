@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 720" width="760" height="720" role="img" aria-label="Ancient Bethlehem stone house with warm arched doorway">
+  <defs>
+    <linearGradient id="visit-house-bethlehem__wallFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C88A65"/>
+      <stop offset="58%" stop-color="#9A5F4D"/>
+      <stop offset="100%" stop-color="#5B3844"/>
+    </linearGradient>
+    <linearGradient id="visit-house-bethlehem__wallSide" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#76474C"/>
+      <stop offset="100%" stop-color="#37243D"/>
+    </linearGradient>
+    <linearGradient id="visit-house-bethlehem__dome" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E4AE80"/>
+      <stop offset="60%" stop-color="#A66A54"/>
+      <stop offset="100%" stop-color="#5E3A46"/>
+    </linearGradient>
+    <radialGradient id="visit-house-bethlehem__doorGlow" cx="50%" cy="62%" r="54%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.95"/>
+      <stop offset="42%" stop-color="#FDE68A" stop-opacity="0.62"/>
+      <stop offset="78%" stop-color="#F59E0B" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Anchored at ground base (380, 684 -> 0.50, 0.95) -->
+  <g id="root" data-part="root" data-anchor="380,684">
+    <!-- Subtle ground shadow -->
+    <ellipse cx="380" cy="686" rx="330" ry="22" fill="#0B1120" opacity="0.45"/>
+
+    <!-- Rooftop dome & parapet -->
+    <g data-part="roof">
+      <path d="M180,210 Q320,96 460,210 Z" fill="url(#visit-house-bethlehem__dome)"/>
+      <rect x="66" y="204" width="510" height="24" rx="5" fill="#E8B782"/>
+      <polygon points="576,204 684,242 684,264 576,228" fill="#8C594B"/>
+    </g>
+
+    <!-- Main sandstone house walls -->
+    <g data-part="walls">
+      <rect x="82" y="228" width="478" height="454" fill="url(#visit-house-bethlehem__wallFront)"/>
+      <polygon points="560,228 668,264 668,668 560,682" fill="url(#visit-house-bethlehem__wallSide)"/>
+      <!-- Subtle horizontal stone masonry courses -->
+      <g stroke="#FEF3C7" stroke-width="2" opacity="0.14">
+        <line x1="82" y1="308" x2="560" y2="308"/>
+        <line x1="82" y1="392" x2="560" y2="392"/>
+        <line x1="82" y1="478" x2="560" y2="478"/>
+      </g>
+    </g>
+
+    <!-- Upper arched window -->
+    <g data-part="window">
+      <path d="M448,368 V318 A28,28 0 0 1 504,318 V368 Z" fill="#FEF3C7"/>
+      <path d="M448,368 V318 A28,28 0 0 1 504,318 V368 Z" fill="none" stroke="#6E403A" stroke-width="6"/>
+    </g>
+
+    <!-- Warm arched doorway framing Mary & Child Jesus -->
+    <g data-part="doorway" data-pivot="276,540">
+      <!-- Stone arch surround -->
+      <path d="M138,682 V468 A138,138 0 0 1 414,468 V682 Z" fill="#E5AE78"/>
+      <!-- Warm glowing interior room -->
+      <path d="M156,682 V470 A120,120 0 0 1 396,470 V682 Z" fill="#4B2B3F"/>
+      <circle cx="276" cy="524" r="196" fill="url(#visit-house-bethlehem__doorGlow)"/>
+      <!-- Hanging brass entryway lantern -->
+      <g data-part="lantern" data-pivot="276,356">
+        <line x1="276" y1="350" x2="276" y2="386" stroke="#92400E" stroke-width="4"/>
+        <rect x="262" y="386" width="28" height="36" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="4"/>
+        <ellipse cx="276" cy="404" rx="7" ry="11" fill="#F59E0B"/>
+      </g>
+    </g>
+
+    <!-- Stone threshold step -->
+    <g data-part="steps">
+      <rect x="116" y="666" width="320" height="20" rx="4" fill="#B57B5D"/>
+      <rect x="96" y="680" width="360" height="16" rx="4" fill="#7D4F49"/>
+    </g>
+  </g>
+</svg>

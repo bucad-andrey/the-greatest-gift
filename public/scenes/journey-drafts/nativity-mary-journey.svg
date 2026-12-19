@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" width="360" height="440" role="img" aria-label="Mary riding gently on the road to Bethlehem">
+  <defs>
+    <linearGradient id="nativity-mary-journey__mantle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82A6"/>
+      <stop offset="58%" stop-color="#22577A"/>
+      <stop offset="100%" stop-color="#173753"/>
+    </linearGradient>
+    <linearGradient id="nativity-mary-journey__veil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="65%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#E5CFA0"/>
+    </linearGradient>
+    <linearGradient id="nativity-mary-journey__skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E7B38B"/>
+      <stop offset="100%" stop-color="#C0845D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at saddle seat (180, 320 -> 0.50, 0.727) facing left -->
+  <g id="root" data-part="root" data-anchor="180,320">
+    <!-- Seated robe & gentle cloak drape -->
+    <g data-part="robe" data-pivot="180,260">
+      <path d="M138,200 L226,204 C244,268 242,336 226,386 C188,396 146,392 122,374 C126,312 128,252 138,200 Z" fill="url(#nativity-mary-journey__mantle)"/>
+      <path d="M134,274 L172,276 L166,388 L124,376 Z" fill="#FEF3C7" opacity="0.9"/>
+      <!-- Resting sandal foot -->
+      <ellipse cx="146" cy="396" rx="18" ry="8" fill="#5A392E"/>
+    </g>
+
+    <!-- Upper torso -->
+    <g data-part="torso" data-pivot="182,216">
+      <path d="M148,156 Q184,144 218,162 L232,258 Q182,274 136,254 Z" fill="url(#nativity-mary-journey__mantle)"/>
+      <!-- Flowing cream veil drape down back -->
+      <path d="M196,144 C232,168 252,222 256,286 C234,284 218,274 208,248 Z" fill="url(#nativity-mary-journey__veil)" opacity="0.95"/>
+    </g>
+
+    <!-- Gentle folded arms resting tenderly -->
+    <g data-part="arm-front" data-pivot="196,192">
+      <path d="M202,184 L152,226 L164,244 L216,206 Z" fill="url(#nativity-mary-journey__mantle)"/>
+      <circle cx="150" cy="236" r="10.5" fill="url(#nativity-mary-journey__skin)"/>
+    </g>
+
+    <!-- Head & luminous cream veil -->
+    <g data-part="head" data-pivot="178,150">
+      <rect x="170" y="136" width="18" height="22" rx="8" fill="url(#nativity-mary-journey__skin)"/>
+      <ellipse cx="174" cy="116" rx="25" ry="29" fill="url(#nativity-mary-journey__skin)"/>
+      <!-- Veil hood -->
+      <path d="M150,104 C150,74 178,66 202,78 C216,88 218,116 208,144 L190,136 C192,114 182,98 150,104 Z" fill="url(#nativity-mary-journey__veil)"/>
+      <path d="M154,104 Q182,92 206,108" fill="none" stroke="#F59E0B" stroke-width="2.5" opacity="0.65"/>
+      <!-- Restrained serene expression -->
+      <g data-part="face">
+        <path d="M157,114 Q162,111 166,114" fill="none" stroke="#4A2D28" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M156,129 Q162,133 167,130" fill="none" stroke="#8C5340" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+</svg>

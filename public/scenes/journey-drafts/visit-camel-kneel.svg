@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 360" width="500" height="360" role="img" aria-label="Resting kneeling camel parked outside the Bethlehem house">
+  <defs>
+    <linearGradient id="visit-camel-kneel__body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DDA067"/>
+      <stop offset="55%" stop-color="#B97343"/>
+      <stop offset="100%" stop-color="#7B432C"/>
+    </linearGradient>
+    <linearGradient id="visit-camel-kneel__shade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8B4B32"/>
+      <stop offset="100%" stop-color="#532B26"/>
+    </linearGradient>
+    <linearGradient id="visit-camel-kneel__saddle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DC2626"/>
+      <stop offset="65%" stop-color="#991B1B"/>
+      <stop offset="100%" stop-color="#5B1420"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at ground base (250, 326 -> 0.50, 0.906) facing left -->
+  <g id="root" data-part="root" data-anchor="250,326">
+    <ellipse cx="264" cy="326" rx="188" ry="18" fill="#0B1120" opacity="0.45"/>
+
+    <!-- Folded tucked kneeling legs resting along the ground -->
+    <g data-part="legs-folded" data-pivot="266,296">
+      <!-- Folded front leg -->
+      <path d="M188,266 L146,304 C138,314 146,324 162,324 L236,324 L236,304 L180,304 L214,274 Z" fill="url(#visit-camel-kneel__shade)"/>
+      <!-- Folded hind leg -->
+      <path d="M360,264 L412,302 C422,312 414,324 396,324 L318,324 L318,304 L378,304 L340,272 Z" fill="url(#visit-camel-kneel__shade)"/>
+    </g>
+
+    <!-- Camel tail -->
+    <g data-part="tail" data-pivot="412,248">
+      <path d="M408,244 Q436,272 426,312" fill="none" stroke="#8B4B32" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="424" cy="316" rx="8" ry="10" fill="#532B26"/>
+    </g>
+
+    <!-- Resting torso & hump settled low to the ground -->
+    <g data-part="body" data-pivot="280,236">
+      <path
+        d="M156,258 C166,214 206,204 240,186 C268,148 314,148 346,186 C384,194 418,216 418,262 C418,302 382,324 334,324 L212,324 C174,322 150,296 156,258 Z"
+        fill="url(#visit-camel-kneel__body)"
+      />
+      <path d="M242,186 C270,152 312,152 344,186 C376,194 402,210 412,236" fill="none" stroke="#FEF3C7" stroke-width="3.5" stroke-linecap="round" opacity="0.44"/>
+    </g>
+
+    <!-- Relaxed neck & head -->
+    <g data-part="neck-head" data-pivot="174,256">
+      <path
+        d="M174,284 C132,292 98,268 88,210 C82,174 80,152 66,142 L92,128 C116,142 120,176 130,210 C142,242 162,248 196,232 Z"
+        fill="url(#visit-camel-kneel__body)"
+      />
+      <path d="M96,130 C84,114 62,114 40,126 C24,134 18,146 28,158 C40,166 60,162 80,156 L100,146 Z" fill="url(#visit-camel-kneel__body)"/>
+      <ellipse cx="88" cy="118" rx="7" ry="11" transform="rotate(20 88 118)" fill="#A9643A"/>
+      <circle cx="62" cy="133" r="3" fill="#2A1822"/>
+      <path d="M38,134 Q56,150 78,138" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Empty crimson & gold saddle blanket (riders dismounted) -->
+    <g data-part="saddle" data-pivot="282,216">
+      <path d="M214,194 Q282,176 354,196 L366,274 Q286,304 206,274 Z" fill="url(#visit-camel-kneel__saddle)"/>
+      <path d="M214,260 Q286,288 360,260" fill="none" stroke="#FDE68A" stroke-width="5.5" stroke-linecap="round"/>
+      <polyline points="230,238 248,224 266,238 284,224 302,238 320,224 338,238" fill="none" stroke="#FEF3C7" stroke-width="3" stroke-linejoin="round" opacity="0.86"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 380" width="380" height="380" role="img" aria-label="Heavy circular movable tomb stone centered for rolling rotation">
+  <defs>
+    <radialGradient id="gospel-tomb-stone__rock" cx="38%" cy="34%" r="64%">
+      <stop offset="0%" stop-color="#9A837C"/>
+      <stop offset="52%" stop-color="#615058"/>
+      <stop offset="100%" stop-color="#33283A"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Anchored at EXACT GEOMETRIC CENTER (190, 190 -> 0.50, 0.50) for smooth GSAP rolling rotation -->
+  <g id="root" data-part="root" data-anchor="190,190">
+    <!-- Circular hewn stone disc -->
+    <circle cx="190" cy="190" r="172" fill="url(#gospel-tomb-stone__rock)"/>
+    <!-- Subtle carved stone rim -->
+    <circle cx="190" cy="190" r="164" fill="none" stroke="#B59B8C" stroke-width="8" opacity="0.55"/>
+    <!-- Asymmetric geometric stone facets so rolling rotation is clearly visible! -->
+    <g data-part="facets">
+      <path d="M74,132 L134,88 L194,76 L236,92 L176,128 L114,154 Z" fill="#B89F92" opacity="0.32"/>
+      <path d="M242,272 L308,216 L328,158 L272,202 L206,246 Z" fill="#281E30" opacity="0.42"/>
+      <path d="M88,246 L146,274 L198,314 L132,302 Z" fill="#281E30" opacity="0.34"/>
+      <!-- Natural stone fissures -->
+      <path d="M98,162 L152,138 L198,154 L256,124" fill="none" stroke="#3A2D3E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+      <path d="M132,248 L188,224 L242,246" fill="none" stroke="#3A2D3E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+    </g>
+  </g>
+</svg>

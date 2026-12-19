@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" width="680" height="440" role="img" aria-label="Three Wise Men kneeling humbly and presenting gold, frankincense, and myrrh">
+  <defs>
+    <linearGradient id="visit-magi-kneel__crimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DC2626"/>
+      <stop offset="60%" stop-color="#991B1B"/>
+      <stop offset="100%" stop-color="#5B1420"/>
+    </linearGradient>
+    <linearGradient id="visit-magi-kneel__teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E7490"/>
+      <stop offset="60%" stop-color="#115E59"/>
+      <stop offset="100%" stop-color="#133A47"/>
+    </linearGradient>
+    <linearGradient id="visit-magi-kneel__plum" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7E22CE"/>
+      <stop offset="60%" stop-color="#581C87"/>
+      <stop offset="100%" stop-color="#31134D"/>
+    </linearGradient>
+    <linearGradient id="visit-magi-kneel__gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at kneeling base (340, 416 -> 0.50, 0.945) facing LEFT toward Child Jesus -->
+  <g id="root" data-part="root" data-anchor="340,416">
+    <!-- Kneeling Wise Man 1 (Left — Crimson, presenting Gold) -->
+    <g data-part="magus-1" data-pivot="132,412">
+      <ellipse cx="148" cy="416" rx="96" ry="12" fill="#0B1120" opacity="0.44"/>
+      <!-- Flowing cape pooling behind -->
+      <path d="M168,208 C212,238 232,308 242,386 C214,398 186,396 164,382 Z" fill="#7F1D1D"/>
+      <!-- Tucked sandal & horizontal shin resting on ground -->
+      <ellipse cx="222" cy="404" rx="17" ry="8" transform="rotate(10 222 404)" fill="#462626"/>
+      <path d="M88,378 L216,382 C226,390 224,412 210,414 L94,412 C76,406 76,384 88,378 Z" fill="#5B1420"/>
+      <!-- Bent kneeling thigh -->
+      <path d="M116,274 L176,274 C186,314 176,368 148,398 C126,410 92,412 80,396 C76,362 96,312 116,274 Z" fill="url(#visit-magi-kneel__crimson)"/>
+      <!-- Upper torso bowing forward-left -->
+      <path d="M116,198 Q152,184 186,204 L182,286 Q142,296 108,280 Z" fill="url(#visit-magi-kneel__crimson)"/>
+      <!-- Both outstretched offering arms -->
+      <path d="M120,218 L60,256 L70,274 L132,240 Z" fill="#7F1D1D"/>
+      <path d="M154,226 L78,266 L88,284 L164,248 Z" fill="url(#visit-magi-kneel__crimson)"/>
+      <circle cx="60" cy="266" r="9.5" fill="#D8986E"/>
+      <circle cx="80" cy="276" r="9.5" fill="#D8986E"/>
+      <!-- Gold chest offered forward -->
+      <rect x="26" y="242" width="44" height="28" rx="4" fill="url(#visit-magi-kneel__gold)"/>
+      <path d="M24,244 Q48,228 72,244 Z" fill="#FDE68A"/>
+      <!-- Bowed head, full beard & royal turban -->
+      <rect x="128" y="170" width="18" height="22" rx="7" fill="#D8986E"/>
+      <ellipse cx="128" cy="152" rx="24" ry="27" transform="rotate(-14 128 152)" fill="#D8986E"/>
+      <path d="M100,154 C100,180 118,194 140,184 C148,178 152,166 148,154 C136,166 118,168 100,154 Z" fill="#2D1B2A"/>
+      <path d="M110,148 Q114,151 118,148" fill="none" stroke="#1E1320" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M104,138 C106,110 134,100 158,114 C170,124 168,144 156,152 C144,140 124,136 104,138 Z" fill="#FEF3C7"/>
+      <path d="M104,134 Q134,128 160,142 L156,150 Q130,136 104,142 Z" fill="url(#visit-magi-kneel__gold)"/>
+    </g>
+
+    <!-- Kneeling Wise Man 2 (Center — Teal, presenting Frankincense) -->
+    <g data-part="magus-2" data-pivot="356,412">
+      <ellipse cx="372" cy="416" rx="96" ry="12" fill="#0B1120" opacity="0.44"/>
+      <path d="M392,208 C436,238 456,308 466,386 C438,398 410,396 388,382 Z" fill="#FDE68A" opacity="0.9"/>
+      <ellipse cx="446" cy="404" rx="17" ry="8" transform="rotate(10 446 404)" fill="#3B2526"/>
+      <path d="M312,378 L440,382 C450,390 448,412 434,414 L318,412 C300,406 300,384 312,378 Z" fill="#133A47"/>
+      <path d="M340,274 L400,274 C410,314 400,368 372,398 C350,410 316,412 304,396 C300,362 320,312 340,274 Z" fill="url(#visit-magi-kneel__teal)"/>
+      <path d="M340,198 Q376,184 410,204 L406,286 Q366,296 332,280 Z" fill="url(#visit-magi-kneel__teal)"/>
+      <path d="M344,218 L284,256 L294,274 L356,240 Z" fill="#0F4C5C"/>
+      <path d="M378,226 L302,266 L312,284 L388,248 Z" fill="url(#visit-magi-kneel__teal)"/>
+      <circle cx="284" cy="266" r="9.5" fill="#C9875E"/>
+      <circle cx="304" cy="276" r="9.5" fill="#C9875E"/>
+      <ellipse cx="278" cy="250" rx="17" ry="12" fill="url(#visit-magi-kneel__gold)"/>
+      <path d="M266,242 Q278,222 290,242 Z" fill="#FDE68A"/>
+      <rect x="352" y="170" width="18" height="22" rx="7" fill="#C9875E"/>
+      <ellipse cx="352" cy="152" rx="24" ry="27" transform="rotate(-14 352 152)" fill="#C9875E"/>
+      <path d="M324,154 C324,180 342,194 364,184 C372,178 376,166 372,154 C360,166 342,168 324,154 Z" fill="#231926"/>
+      <path d="M334,148 Q338,151 342,148" fill="none" stroke="#1E1320" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M328,138 C330,110 358,100 382,114 C394,124 394,150 384,166 L370,152 C358,140 344,136 328,138 Z" fill="#FEF3C7"/>
+      <path d="M328,134 Q358,128 384,142 L380,150 Q354,136 328,142 Z" fill="url(#visit-magi-kneel__gold)"/>
+    </g>
+
+    <!-- Kneeling Wise Man 3 (Right — Elder in Plum, presenting Myrrh) -->
+    <g data-part="magus-3" data-pivot="564,412">
+      <ellipse cx="574" cy="416" rx="92" ry="12" fill="#0B1120" opacity="0.44"/>
+      <path d="M594,208 C634,238 652,308 662,386 C634,398 608,396 588,382 Z" fill="#3B0764"/>
+      <ellipse cx="644" cy="404" rx="17" ry="8" transform="rotate(10 644 404)" fill="#3B2526"/>
+      <path d="M518,378 L638,382 C648,390 646,412 632,414 L524,412 C506,406 506,384 518,378 Z" fill="#31134D"/>
+      <path d="M544,274 L604,274 C614,314 604,368 576,398 C554,410 522,412 510,396 C506,362 526,312 544,274 Z" fill="url(#visit-magi-kneel__plum)"/>
+      <path d="M544,198 Q580,184 614,204 L610,286 Q570,296 536,280 Z" fill="url(#visit-magi-kneel__plum)"/>
+      <path d="M548,218 L488,256 L498,274 L560,240 Z" fill="#4C1D95"/>
+      <path d="M582,226 L506,266 L516,284 L592,248 Z" fill="url(#visit-magi-kneel__plum)"/>
+      <circle cx="488" cy="266" r="9.5" fill="#E3AC84"/>
+      <circle cx="508" cy="276" r="9.5" fill="#E3AC84"/>
+      <ellipse cx="486" cy="252" rx="13" ry="16" fill="#FEF3C7"/>
+      <rect x="480" y="228" width="12" height="10" rx="3" fill="url(#visit-magi-kneel__gold)"/>
+      <rect x="556" y="170" width="18" height="22" rx="7" fill="#E3AC84"/>
+      <ellipse cx="556" cy="152" rx="24" ry="27" transform="rotate(-14 556 152)" fill="#E3AC84"/>
+      <path d="M528,152 C526,184 544,202 568,188 C578,180 582,166 576,152 C564,166 546,168 528,152 Z" fill="#E2E8F0"/>
+      <path d="M538,148 Q542,151 546,148" fill="none" stroke="#1E1320" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M534,136 L544,108 L556,122 L570,104 L580,124 L594,114 L588,144 Z" fill="url(#visit-magi-kneel__gold)"/>
+      <path d="M534,136 Q560,132 588,144 L584,152 Q558,140 532,144 Z" fill="#7E22CE"/>
+    </g>
+  </g>
+</svg>

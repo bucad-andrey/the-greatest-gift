@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 720" width="560" height="720" role="img" aria-label="Symbolic empty wooden Cross standing on a dark hilltop with warm rim light">
+  <defs>
+    <linearGradient id="gospel-cross-symbolic__wood" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A252E"/>
+      <stop offset="55%" stop-color="#2D1522"/>
+      <stop offset="100%" stop-color="#190B16"/>
+    </linearGradient>
+    <linearGradient id="gospel-cross-symbolic__rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#F59E0B" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at hilltop base (280, 686 -> 0.50, 0.953) — reverent, symbolic, zero graphic Passion imagery -->
+  <g id="root" data-part="root" data-anchor="280,686">
+    <!-- Subtle hilltop crest anchoring the Cross -->
+    <g data-part="hill-crest">
+      <path d="M56,690 Q280,606 504,690 L504,720 L56,720 Z" fill="#1A0E1C"/>
+    </g>
+
+    <!-- Symbolic empty wooden Cross -->
+    <g data-part="cross-beams" data-pivot="280,256">
+      <!-- Vertical beam -->
+      <rect x="252" y="64" width="56" height="606" rx="5" fill="url(#gospel-cross-symbolic__wood)"/>
+      <!-- Horizontal crossbeam -->
+      <rect x="116" y="198" width="328" height="52" rx="5" fill="url(#gospel-cross-symbolic__wood)"/>
+      <!-- Restrained warm golden rim highlight catching the edges -->
+      <rect x="252" y="64" width="6" height="580" rx="3" fill="url(#gospel-cross-symbolic__rim)"/>
+      <rect x="116" y="198" width="328" height="6" rx="3" fill="url(#gospel-cross-symbolic__rim)"/>
+    </g>
+  </g>
+</svg>
