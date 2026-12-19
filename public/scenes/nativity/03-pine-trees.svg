@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Layered Bethlehem pine trees">
+  <defs>
+    <linearGradient id="treeFarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A47"/>
+      <stop offset="100%" stop-color="#112430"/>
+    </linearGradient>
+    <linearGradient id="treeNearGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#17313D"/>
+      <stop offset="100%" stop-color="#0D1D28"/>
+    </linearGradient>
+  </defs>
+
+  <g id="trees-left">
+    <path
+      d="M112,286 L124,316 L116,316 L132,346 L122,346 L142,380 L130,380 L152,424 L72,424 L94,380 L82,380 L102,346 L92,346 L108,316 L100,316 Z"
+      fill="url(#treeNearGrad)"
+      opacity="0.92"
+    />
+    <path
+      d="M186,162 L196,204 L186,200 L204,242 L190,238 L214,286 L198,282 L224,332 L206,328 L236,386 L216,382 L242,426 L130,426 L156,382 L136,386 L166,328 L148,332 L174,282 L158,286 L182,238 L168,242 L186,200 L176,204 Z"
+      fill="url(#treeFarGrad)"
+    />
+  </g>
+
+  <g id="trees-right">
+    <path
+      d="M614,174 L624,214 L614,210 L632,250 L618,246 L642,292 L626,288 L652,338 L634,334 L662,388 L644,384 L670,426 L558,426 L584,384 L566,388 L594,334 L576,338 L602,288 L586,292 L610,246 L596,250 L614,210 L604,214 Z"
+      fill="url(#treeFarGrad)"
+    />
+    <path
+      d="M686,294 L698,324 L690,324 L706,354 L696,354 L716,388 L704,388 L724,428 L648,428 L668,388 L656,388 L676,354 L666,354 L682,324 L674,324 Z"
+      fill="url(#treeNearGrad)"
+      opacity="0.92"
+    />
+  </g>
+</svg>

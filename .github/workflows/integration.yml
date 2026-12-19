@@ -1,0 +1,32 @@
+name: Integration
+on:
+  pull_request:
+    branches: [testing, main]
+  merge_group:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check integration diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: |
+          set -eu
+          git diff --check "$BASE" HEAD
+          if git diff --name-only --diff-filter=ACMR "$BASE" HEAD | grep -Ei '(^|/)(\.env($|\.)|id_rsa$|id_ed25519$|credentials\.json$)|\.(p12|key|pem)$' | grep -Ev '(^|/)\.env\.example$'; then exit 1; fi
+          if git diff -U0 "$BASE" HEAD | grep -Eq '^\+.*(BEGIN ([A-Z0-9 ]+ )?PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{30,}|AKIA[A-Z0-9]{16}|github_pat_[A-Za-z0-9_]{40,})'; then exit 1; fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Run project checks
+        run: |
+          test -s .ai/verify.sh || { echo "Add real project checks in .ai/verify.sh before integration"; exit 1; }
+          bash -euo pipefail .ai/verify.sh

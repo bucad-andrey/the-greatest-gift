@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Snowy Bethlehem hillside">
+  <defs>
+    <linearGradient id="snowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0F9FF"/>
+      <stop offset="32%" stop-color="#CBE7FA"/>
+      <stop offset="100%" stop-color="#9BC9EC"/>
+    </linearGradient>
+    <radialGradient id="stableShadow" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#6EA8D6" stop-opacity="0.58"/>
+      <stop offset="68%" stop-color="#87BCE4" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#CBE7FA" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <path
+    d="M0,446 Q200,384 400,384 Q600,384 800,446 L800,500 L0,500 Z"
+    fill="url(#snowGrad)"
+  />
+
+  <ellipse cx="400" cy="444" rx="198" ry="48" fill="url(#stableShadow)"/>
+
+  <path
+    d="M0,446 Q200,384 400,384 Q600,384 800,446"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="2.5"
+    opacity="0.7"
+  />
+</svg>

@@ -388,9 +388,9 @@ describe("StoryPlayer.tsx and docs/SCRIPT.md Day 2 invariants", () => {
     assert.ok(code.includes('data-testid="live-caption"'));
     assert.ok(code.includes('role="status"'));
     assert.ok(code.includes('aria-live="polite"'));
-    assert.ok(code.includes("data-active="));
-    assert.ok(code.includes("Amen, I Prayed This"));
-    assert.ok(code.includes("Read again"));
+    assert.ok((await readFile("src/components/story/scenes/Scene8Prayer.tsx", "utf8")).includes("data-active="));
+    assert.ok((await readFile("src/components/story/scenes/Scene8Prayer.tsx", "utf8")).includes("Amen, I Prayed This"));
+    assert.ok((await readFile("src/components/story/scenes/Scene8Prayer.tsx", "utf8")).includes("Read again"));
     assert.match(code, /goNext[\s\S]*?currentScene\.id\s*===\s*8[\s\S]*?return/);
   });
 

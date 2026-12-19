@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Three Wise Men inside the right side of the stable behind Joseph facing left toward Baby Jesus">
+  <defs>
+    <linearGradient id="wiseGoldCloak" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="55%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#7F1D1D"/>
+    </linearGradient>
+    <linearGradient id="wiseTealRobe" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E6072"/>
+      <stop offset="100%" stop-color="#0F2D3A"/>
+    </linearGradient>
+    <linearGradient id="wisePlumRobe" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7E224C"/>
+      <stop offset="100%" stop-color="#3B0D24"/>
+    </linearGradient>
+  </defs>
+
+  <g id="three-wise-men-behind-joseph" transform="translate(466 259) scale(1.035)">
+    <g id="wise-man-3-back-tall">
+      <path d="M72,22 C84,22 96,32 104,58 L112,152 L60,152 L66,46 Z" fill="url(#wisePlumRobe)"/>
+      <path d="M66,64 L44,58" stroke="#D9A77B" stroke-width="5.5" stroke-linecap="round"/>
+      <circle cx="40" cy="55" r="6" fill="#F59E0B"/>
+      <circle cx="76" cy="26" r="11" fill="#D9A77B"/>
+      <path d="M66,18 L86,18 L82,5 Q76,1 70,5 Z" fill="#9D174D"/>
+      <rect x="65" y="15" width="22" height="4.5" rx="1.5" fill="#F59E0B"/>
+    </g>
+
+    <g id="wise-man-2-middle-standing">
+      <path d="M26,52 L52,52 L62,152 L20,152 Z" fill="url(#wiseTealRobe)"/>
+      <path d="M28,74 L6,68" stroke="#C99265" stroke-width="5" stroke-linecap="round"/>
+      <rect x="-3" y="58" width="12" height="12" rx="3" fill="#F59E0B"/>
+      <ellipse cx="3" cy="58" rx="6" ry="2.5" fill="#FEF3C7"/>
+      <circle cx="38" cy="40" r="10.5" fill="#C99265"/>
+      <path d="M28,32 C32,22 48,22 56,34 L66,62 L48,58 L44,38 Z" fill="#E2E8F0"/>
+      <rect x="27" y="30" width="21" height="4" rx="1.5" fill="#F59E0B"/>
+    </g>
+
+    <g id="wise-man-1-front-kneeling">
+      <path
+        d="M28,88 C44,88 62,100 78,124 L90,152 L20,152 L16,142 L32,136 L20,114 Z"
+        fill="url(#wiseGoldCloak)"
+      />
+      <path d="M22,106 L0,104" stroke="#E2B48A" stroke-width="5.2" stroke-linecap="round"/>
+      <path d="M-11,90 L5,90 L1,102 L-7,102 Z" fill="#F59E0B"/>
+      <rect x="-4.5" y="102" width="3" height="6" fill="#F59E0B"/>
+      <rect x="-8" y="107" width="10" height="2.5" rx="1" fill="#FEF3C7"/>
+      <circle cx="36" cy="76" r="11" fill="#E2B48A"/>
+      <path d="M26,70 L46,70 L44,60 L28,60 Z" fill="#64748B"/>
+      <rect x="25" y="66" width="22" height="4.5" rx="1.5" fill="#F59E0B"/>
+      <path d="M26,80 C28,88 36,90 40,86 Z" fill="#475569"/>
+    </g>
+  </g>
+</svg>

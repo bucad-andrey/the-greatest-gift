@@ -1,0 +1,173 @@
+{
+  "sceneId": 3,
+  "title": "The Birth of Jesus — Separated 2D Nativity SVG Component Kit",
+  "style": "Flat geometric 2D vector + silhouette accents (Starlight Storybook)",
+  "viewBox": "0 0 800 500",
+  "layers": [
+    {
+      "id": "sky-stars",
+      "file": "01-sky-stars.svg",
+      "label": "01 · Starry Midnight Sky",
+      "zIndex": 1,
+      "parallaxDepth": 0.1,
+      "shotEntrance": 1,
+      "animationRole": "Base midnight-teal sky gradient with subtle bokeh drift"
+    },
+    {
+      "id": "bethlehem-star",
+      "file": "02-bethlehem-star.svg",
+      "label": "02 · Star of Bethlehem",
+      "zIndex": 2,
+      "parallaxDepth": 0.2,
+      "shotEntrance": 1,
+      "animationRole": "Scale entrance (0.85 -> 1.0) and gentle breathing halo pulse"
+    },
+    {
+      "id": "angels-glow-left",
+      "file": "11a-angels-glow.svg",
+      "label": "11a · Angels Sky Highlight (Left)",
+      "zIndex": 3,
+      "parallaxDepth": 0.24,
+      "shotEntrance": 1,
+      "mirrorX": false,
+      "animationRole": "Warm golden sky highlight behind the left angels"
+    },
+    {
+      "id": "angels-glow-right",
+      "file": "11a-angels-glow.svg",
+      "label": "11a · Angels Sky Highlight (Right — Mirrored)",
+      "zIndex": 3,
+      "parallaxDepth": 0.24,
+      "shotEntrance": 1,
+      "mirrorX": true,
+      "animationRole": "Duplicated & mirrored golden sky highlight on the right"
+    },
+    {
+      "id": "angels-group-left",
+      "file": "11b-angel-trumpet.svg",
+      "label": "11b/c · 3 Angels (Left — 2 Trumpet + 1 Praise)",
+      "zIndex": 4,
+      "parallaxDepth": 0.28,
+      "shotEntrance": 1,
+      "sprites": [
+        { "file": "11b-angel-trumpet.svg", "leftPct": 1.5, "topPct": 3, "widthPct": 14, "mirrorX": false },
+        { "file": "11c-angel-praise.svg", "leftPct": 12, "topPct": 14, "widthPct": 13.5, "mirrorX": false },
+        { "file": "11b-angel-trumpet.svg", "leftPct": 22.5, "topPct": 7, "widthPct": 12.5, "mirrorX": false }
+      ],
+      "animationRole": "Independent floating motion for each of the 3 angels on the left"
+    },
+    {
+      "id": "angels-group-right",
+      "file": "11c-angel-praise.svg",
+      "label": "11b/c · 3 Angels (Right — Mirrored)",
+      "zIndex": 4,
+      "parallaxDepth": 0.28,
+      "shotEntrance": 1,
+      "sprites": [
+        { "file": "11b-angel-trumpet.svg", "leftPct": 84.5, "topPct": 3, "widthPct": 14, "mirrorX": true },
+        { "file": "11c-angel-praise.svg", "leftPct": 74.5, "topPct": 14, "widthPct": 13.5, "mirrorX": true },
+        { "file": "11b-angel-trumpet.svg", "leftPct": 65, "topPct": 7, "widthPct": 12.5, "mirrorX": true }
+      ],
+      "animationRole": "Mirrored 3-angel choir framing the right side of the Bethlehem Star"
+    },
+    {
+      "id": "pine-trees",
+      "file": "03-pine-trees.svg",
+      "label": "03 · Pine Trees",
+      "zIndex": 5,
+      "parallaxDepth": 0.35,
+      "shotEntrance": 2,
+      "animationRole": "Mid-ground outward parallax drift framing the stable"
+    },
+    {
+      "id": "three-camels",
+      "file": "15-three-camels.svg",
+      "label": "15 · 3 Camels With Gifts (Silhouette)",
+      "zIndex": 6,
+      "parallaxDepth": 0.42,
+      "shotEntrance": 2,
+      "animationRole": "Spaced silhouetted caravan walking left across right background"
+    },
+    {
+      "id": "snow-hill",
+      "file": "04-snow-hill.svg",
+      "label": "04 · Snowy Bethlehem Hill",
+      "zIndex": 7,
+      "parallaxDepth": 0.45,
+      "shotEntrance": 2,
+      "animationRole": "Ground anchor rising gently into frame with moonlight shadow"
+    },
+    {
+      "id": "manger-glow",
+      "file": "06-manger-glow.svg",
+      "label": "06 · Golden Manger Glow",
+      "zIndex": 8,
+      "parallaxDepth": 0.55,
+      "shotEntrance": 3,
+      "animationRole": "Backlit golden radial bloom & rays behind the stable rafters"
+    },
+    {
+      "id": "stable-arch",
+      "file": "05-stable-arch.svg",
+      "label": "05 · Arched Wooden Stable",
+      "zIndex": 9,
+      "parallaxDepth": 0.55,
+      "shotEntrance": 2,
+      "animationRole": "Foreground wooden dome & crossbeams framing the illuminated interior"
+    },
+    {
+      "id": "baby-jesus-manger",
+      "file": "07-baby-jesus-manger.svg",
+      "label": "07 · Baby Jesus in Manger",
+      "zIndex": 10,
+      "parallaxDepth": 0.55,
+      "shotEntrance": 3,
+      "animationRole": "Hero focal point (draped cloth, wooden crib, halo arc) for Shot 4 push-in"
+    },
+    {
+      "id": "mary",
+      "file": "08-mary.svg",
+      "label": "08 · Mary (Kneeling)",
+      "zIndex": 11,
+      "parallaxDepth": 0.55,
+      "shotEntrance": 3,
+      "animationRole": "Kneeling left beside the manger"
+    },
+    {
+      "id": "joseph",
+      "file": "09-joseph.svg",
+      "label": "09 · Joseph (With Staff)",
+      "zIndex": 11,
+      "parallaxDepth": 0.55,
+      "shotEntrance": 3,
+      "animationRole": "Standing right beside the manger"
+    },
+    {
+      "id": "three-wise-men",
+      "file": "14-three-wise-men.svg",
+      "label": "14 · 3 Wise Men (Behind Joseph, Facing Left)",
+      "zIndex": 10,
+      "parallaxDepth": 0.55,
+      "shotEntrance": 3,
+      "animationRole": "Three Wise Men inside the right stable arch behind Joseph offering gifts"
+    },
+    {
+      "id": "shepherds",
+      "file": "12-shepherds.svg",
+      "label": "12 · 4 Shepherds (Left — Kneeling & Praising)",
+      "zIndex": 12,
+      "parallaxDepth": 0.82,
+      "shotEntrance": 3,
+      "animationRole": "Left-side shepherds kneeling and raising hands in praise"
+    },
+    {
+      "id": "shepherds-sheep",
+      "file": "13-shepherds-sheep.svg",
+      "label": "13 · Sheep of Shepherds (Left)",
+      "zIndex": 13,
+      "parallaxDepth": 0.88,
+      "shotEntrance": 3,
+      "animationRole": "Flock of 4 woolly white sheep with legs gathered beside the shepherds"
+    }
+  ]
+}

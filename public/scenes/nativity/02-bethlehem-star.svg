@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Star of Bethlehem">
+  <defs>
+    <radialGradient id="starOuterHalo" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.45"/>
+      <stop offset="32%" stop-color="#FDE68A" stop-opacity="0.22"/>
+      <stop offset="68%" stop-color="#67A4B8" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0B1120" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="starCoreHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#E0F2FE" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="starBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="400" cy="230" r="245" fill="url(#starOuterHalo)"/>
+  <circle cx="398" cy="108" r="72" fill="url(#starCoreHalo)"/>
+
+  <g id="bethlehem-star" transform="translate(398 108) rotate(-4)">
+    <polygon
+      points="0,-46 13,-14 46,-11 20,10 28,42 0,24 -28,42 -20,10 -46,-11 -13,-14"
+      fill="url(#starBodyGrad)"
+    />
+    <polygon
+      points="0,-24 6,-6 24,0 6,6 0,24 -6,6 -24,0 -6,-6"
+      fill="#FFFFFF"
+      opacity="0.7"
+    />
+  </g>
+</svg>

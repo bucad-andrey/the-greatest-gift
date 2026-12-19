@@ -2,7 +2,7 @@ import { StoryPlayer } from "@/components/story/StoryPlayer";
 import type { StoryGift } from "@/lib/storyConfig";
 
 interface HomePageProps {
-  searchParams: Promise<{ demoSender?: string | string[] }>;
+  searchParams: Promise<{ demoSender?: string | string[]; preview?: string }>;
 }
 
 export default async function HomePage({ searchParams }: HomePageProps) {
@@ -13,5 +13,10 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   const trimmed = typeof raw === "string" ? raw.trim().slice(0, 40) : "";
   const gift: StoryGift | null = trimmed.length > 0 ? { senderName: trimmed } : null;
 
+  if (process.env.NODE_ENV === "development" &&
+      (params.preview === "cinema" || params.preview === "journey")) {
+    const { Journey } = await import("@/components/story/journey/Journey");
+    return <Journey demo={params.preview === "cinema"} gift={gift} />;
+  }
   return <StoryPlayer gift={gift} />;
 }
