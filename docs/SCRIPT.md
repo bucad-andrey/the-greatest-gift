@@ -1,6 +1,6 @@
 # Spoken Voice-Over Script — *The Greatest Gift*
 
-For the development storyboard, each [sequence caption](../src/lib/journey.ts) is one recording cue. The matching MP3 in public/rehearsal uses Microsoft Zira for local timing review. Replace or remove these clips before publication. The studio script below belongs to the original player.
+For the cinematic storyboard, use the [recording sheet](features/recording-sheet.md) for exact lines, filenames, and rehearsal lengths. The matching files in `public/rehearsal` use Microsoft Zira for timing review. The script below covers the original player and the shared prayer.
 
 > **Project**: *The Greatest Gift* (`c:\Andrey\The Gospel`)  
 > **Total Target Runtime**: **~2:00 – 2:30 minutes** (`10–18 seconds` per scene)  
