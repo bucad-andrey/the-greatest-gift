@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-label="Calm reflective water plane with golden light ripples">
+  <defs>
+    <linearGradient id="gospel-water-reflections__surface" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#285272" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#173350" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#0B1120"/>
+    </linearGradient>
+    <linearGradient id="gospel-water-reflections__pathGlow" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.65"/>
+      <stop offset="48%" stop-color="#F59E0B" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g id="root" data-part="root" data-anchor="540,280">
+    <!-- Water horizon plane -->
+    <g data-part="water-plane">
+      <path d="M0,78 Q270,48 540,72 Q810,96 1080,68 L1080,560 L0,560 Z" fill="url(#gospel-water-reflections__surface)"/>
+      <!-- Vertical golden light reflection column -->
+      <polygon points="430,70 650,70 790,540 290,540" fill="url(#gospel-water-reflections__pathGlow)"/>
+    </g>
+
+    <!-- Shimmering horizontal reflection ripples (independently animatable) -->
+    <g data-part="reflections" data-pivot="540,260" stroke="#FEF3C7" stroke-linecap="round">
+      <line x1="450" y1="112" x2="630" y2="112" stroke-width="5" opacity="0.72"/>
+      <line x1="418" y1="148" x2="662" y2="148" stroke-width="5.5" opacity="0.66"/>
+      <line x1="386" y1="190" x2="554" y2="190" stroke-width="5" opacity="0.58"/>
+      <line x1="584" y1="190" x2="696" y2="190" stroke-width="5" opacity="0.55"/>
+      <line x1="354" y1="238" x2="622" y2="238" stroke-width="6" opacity="0.52"/>
+      <line x1="422" y1="292" x2="726" y2="292" stroke-width="5.5" opacity="0.46"/>
+      <line x1="336" y1="352" x2="564" y2="352" stroke-width="5" opacity="0.38"/>
+      <line x1="604" y1="352" x2="748" y2="352" stroke-width="5" opacity="0.36"/>
+      <line x1="392" y1="418" x2="690" y2="418" stroke-width="4.5" opacity="0.28"/>
+    </g>
+  </g>
+</svg>

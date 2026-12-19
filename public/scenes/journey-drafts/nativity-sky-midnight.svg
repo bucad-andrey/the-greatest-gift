@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-label="Bethlehem midnight sky with constellations">
+  <defs>
+    <linearGradient id="nativity-sky-midnight__bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#070C18"/>
+      <stop offset="22%" stop-color="#0B1120"/>
+      <stop offset="48%" stop-color="#131E3A"/>
+      <stop offset="68%" stop-color="#222749"/>
+      <stop offset="82%" stop-color="#4A3248"/>
+      <stop offset="93%" stop-color="#7B463F"/>
+      <stop offset="100%" stop-color="#1A1830"/>
+    </linearGradient>
+    <radialGradient id="nativity-sky-midnight__zenithGlow" cx="50%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#263B6A" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#131E3A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0B1120" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nativity-sky-midnight__horizonWarmth" cx="50%" cy="66%" r="54%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#B45309" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#131E3A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="root" data-part="root" data-anchor="540,960">
+    <rect x="0" y="0" width="1080" height="1920" fill="url(#nativity-sky-midnight__bg)"/>
+    <rect x="0" y="0" width="1080" height="1920" fill="url(#nativity-sky-midnight__zenithGlow)"/>
+    <rect x="0" y="0" width="1080" height="1920" fill="url(#nativity-sky-midnight__horizonWarmth)"/>
+
+    <!-- Subtle constellation threads -->
+    <g data-part="constellations" stroke="#FEF3C7" stroke-width="1.2" stroke-linecap="round" opacity="0.2">
+      <polyline points="118,224 196,178 274,218 326,154" fill="none"/>
+      <polyline points="748,162 822,196 894,148 962,212" fill="none"/>
+      <polyline points="148,542 232,494 294,536" fill="none"/>
+      <polyline points="792,472 868,434 946,488 912,566" fill="none"/>
+    </g>
+
+    <!-- Distant starfield -->
+    <g data-part="stars-far" fill="#FEF3C7">
+      <circle cx="88" cy="112" r="2.2" opacity="0.55"/>
+      <circle cx="162" cy="84" r="1.6" opacity="0.4"/>
+      <circle cx="242" cy="128" r="2.4" opacity="0.65"/>
+      <circle cx="318" cy="76" r="1.5" opacity="0.45"/>
+      <circle cx="412" cy="118" r="2" opacity="0.5"/>
+      <circle cx="672" cy="96" r="2.2" opacity="0.6"/>
+      <circle cx="764" cy="74" r="1.6" opacity="0.45"/>
+      <circle cx="848" cy="114" r="2.5" opacity="0.7"/>
+      <circle cx="942" cy="86" r="1.8" opacity="0.5"/>
+      <circle cx="1008" cy="152" r="2.1" opacity="0.55"/>
+
+      <circle cx="118" cy="224" r="3" opacity="0.8"/>
+      <circle cx="196" cy="178" r="2.6" opacity="0.75"/>
+      <circle cx="274" cy="218" r="3.2" opacity="0.85"/>
+      <circle cx="326" cy="154" r="2.5" opacity="0.7"/>
+      <circle cx="748" cy="162" r="2.8" opacity="0.78"/>
+      <circle cx="822" cy="196" r="3.2" opacity="0.85"/>
+      <circle cx="894" cy="148" r="2.6" opacity="0.75"/>
+      <circle cx="962" cy="212" r="3" opacity="0.8"/>
+
+      <circle cx="64" cy="342" r="1.8" opacity="0.45"/>
+      <circle cx="176" cy="318" r="2.4" opacity="0.65"/>
+      <circle cx="288" cy="364" r="1.8" opacity="0.5"/>
+      <circle cx="384" cy="296" r="2.1" opacity="0.55"/>
+      <circle cx="716" cy="292" r="2.2" opacity="0.6"/>
+      <circle cx="828" cy="336" r="1.8" opacity="0.5"/>
+      <circle cx="924" cy="312" r="2.4" opacity="0.65"/>
+      <circle cx="1016" cy="378" r="1.7" opacity="0.45"/>
+
+      <circle cx="148" cy="542" r="2.6" opacity="0.7"/>
+      <circle cx="232" cy="494" r="2.8" opacity="0.75"/>
+      <circle cx="294" cy="536" r="2.2" opacity="0.6"/>
+      <circle cx="792" cy="472" r="2.6" opacity="0.7"/>
+      <circle cx="868" cy="434" r="3" opacity="0.8"/>
+      <circle cx="946" cy="488" r="2.4" opacity="0.65"/>
+      <circle cx="912" cy="566" r="2.2" opacity="0.55"/>
+
+      <circle cx="94" cy="686" r="1.8" opacity="0.4"/>
+      <circle cx="212" cy="724" r="2" opacity="0.45"/>
+      <circle cx="344" cy="652" r="1.6" opacity="0.38"/>
+      <circle cx="758" cy="648" r="1.9" opacity="0.42"/>
+      <circle cx="884" cy="708" r="2.1" opacity="0.48"/>
+      <circle cx="998" cy="664" r="1.7" opacity="0.38"/>
+    </g>
+
+    <!-- Soft four-point starlight glints -->
+    <g data-part="stars-bright" fill="#FEF3C7">
+      <path d="M274,205 L276.5,215.5 L287,218 L276.5,220.5 L274,231 L271.5,220.5 L261,218 L271.5,215.5 Z" opacity="0.85"/>
+      <path d="M822,184 L824.5,193.5 L834,196 L824.5,198.5 L822,208 L819.5,198.5 L810,196 L819.5,193.5 Z" opacity="0.85"/>
+      <path d="M868,423 L870,432 L879,434 L870,436 L868,445 L866,436 L857,434 L866,432 Z" opacity="0.75"/>
+      <path d="M232,484 L234,492 L242,494 L234,496 L232,504 L230,496 L222,494 L230,492 Z" opacity="0.72"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 260" width="540" height="260" role="img" aria-label="Flock of three woolly Bethlehem sheep">
+  <defs>
+    <linearGradient id="nativity-sheep-flock__wool" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="65%" stop-color="#F5EBD6"/>
+      <stop offset="100%" stop-color="#D4C4A8"/>
+    </linearGradient>
+    <linearGradient id="nativity-sheep-flock__head" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A3C4C"/>
+      <stop offset="100%" stop-color="#282032"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at ground line (270, 240 -> 0.50, 0.923) -->
+  <g id="root" data-part="root" data-anchor="270,240">
+    <!-- Sheep 1 (left, resting) -->
+    <g data-part="sheep-1" data-pivot="110,206">
+      <ellipse cx="110" cy="236" rx="68" ry="10" fill="#0B1120" opacity="0.38"/>
+      <g fill="url(#nativity-sheep-flock__wool)">
+        <circle cx="74" cy="194" r="32"/>
+        <circle cx="110" cy="182" r="38"/>
+        <circle cx="144" cy="194" r="32"/>
+        <ellipse cx="110" cy="212" rx="64" ry="24"/>
+      </g>
+      <ellipse cx="168" cy="188" rx="22" ry="16" transform="rotate(-12 168 188)" fill="url(#nativity-sheep-flock__head)"/>
+      <ellipse cx="152" cy="180" rx="11" ry="5.5" transform="rotate(-32 152 180)" fill="#3B2F40"/>
+      <circle cx="176" cy="184" r="2.4" fill="#FEF3C7" opacity="0.85"/>
+    </g>
+
+    <!-- Sheep 2 (center, standing facing right) -->
+    <g data-part="sheep-2" data-pivot="282,200">
+      <ellipse cx="282" cy="238" rx="70" ry="10" fill="#0B1120" opacity="0.4"/>
+      <g stroke="#34283A" stroke-width="11" stroke-linecap="round">
+        <line x1="244" y1="196" x2="242" y2="234"/>
+        <line x1="264" y1="198" x2="264" y2="236"/>
+        <line x1="300" y1="198" x2="300" y2="236"/>
+        <line x1="320" y1="196" x2="322" y2="234"/>
+      </g>
+      <g fill="url(#nativity-sheep-flock__wool)">
+        <circle cx="244" cy="162" r="34"/>
+        <circle cx="282" cy="148" r="40"/>
+        <circle cx="320" cy="162" r="34"/>
+        <ellipse cx="282" cy="180" rx="68" ry="26"/>
+      </g>
+      <ellipse cx="348" cy="154" rx="23" ry="17" transform="rotate(-8 348 154)" fill="url(#nativity-sheep-flock__head)"/>
+      <ellipse cx="332" cy="146" rx="12" ry="6" transform="rotate(-28 332 146)" fill="#3B2F40"/>
+      <circle cx="356" cy="150" r="2.4" fill="#FEF3C7" opacity="0.85"/>
+    </g>
+
+    <!-- Sheep 3 (right, grazing/facing left) -->
+    <g data-part="sheep-3" data-pivot="446,204">
+      <ellipse cx="446" cy="238" rx="62" ry="9" fill="#0B1120" opacity="0.38"/>
+      <g stroke="#34283A" stroke-width="10" stroke-linecap="round">
+        <line x1="416" y1="198" x2="414" y2="234"/>
+        <line x1="436" y1="200" x2="436" y2="236"/>
+        <line x1="468" y1="200" x2="468" y2="236"/>
+        <line x1="484" y1="198" x2="486" y2="234"/>
+      </g>
+      <g fill="url(#nativity-sheep-flock__wool)">
+        <circle cx="422" cy="168" r="30"/>
+        <circle cx="452" cy="158" r="36"/>
+        <circle cx="482" cy="170" r="30"/>
+        <ellipse cx="452" cy="186" rx="58" ry="24"/>
+      </g>
+      <ellipse cx="394" cy="174" rx="20" ry="15" transform="rotate(18 394 174)" fill="url(#nativity-sheep-flock__head)"/>
+      <ellipse cx="408" cy="164" rx="10" ry="5" transform="rotate(32 408 164)" fill="#3B2F40"/>
+      <circle cx="386" cy="172" r="2.2" fill="#FEF3C7" opacity="0.85"/>
+    </g>
+  </g>
+</svg>

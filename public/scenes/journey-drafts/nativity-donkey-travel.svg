@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 400" width="440" height="400" role="img" aria-label="Gentle donkey carrying Mary toward Bethlehem">
+  <defs>
+    <linearGradient id="nativity-donkey-travel__coat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A89A90"/>
+      <stop offset="58%" stop-color="#7D6F6A"/>
+      <stop offset="100%" stop-color="#4D4249"/>
+    </linearGradient>
+    <linearGradient id="nativity-donkey-travel__shade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#615557"/>
+      <stop offset="100%" stop-color="#372F3B"/>
+    </linearGradient>
+    <linearGradient id="nativity-donkey-travel__blanket" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B9483E"/>
+      <stop offset="100%" stop-color="#6D2532"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at saddle (235, 196 -> 0.534, 0.49) facing left -->
+  <g id="root" data-part="root" data-anchor="235,196">
+    <ellipse cx="230" cy="364" rx="132" ry="13" fill="#0B1120" opacity="0.44"/>
+
+    <!-- Back legs -->
+    <g data-part="legs-back" data-pivot="230,256">
+      <path d="M168,254 L152,312 L144,358 L162,358 L174,312 L192,256 Z" fill="url(#nativity-donkey-travel__shade)"/>
+      <path d="M294,250 L314,310 L328,356 L346,354 L330,304 L314,248 Z" fill="url(#nativity-donkey-travel__shade)"/>
+    </g>
+
+    <!-- Tail -->
+    <g data-part="tail" data-pivot="342,202">
+      <path d="M342,202 Q368,230 364,274" fill="none" stroke="#5A4E52" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="364" cy="280" rx="7" ry="11" fill="#372F3B"/>
+    </g>
+
+    <!-- Donkey torso -->
+    <g data-part="body" data-pivot="240,218">
+      <path
+        d="M142,216 C150,180 186,174 236,174 C290,174 338,180 346,216 C352,252 326,274 282,272 C240,276 186,276 158,266 C140,260 136,240 142,216 Z"
+        fill="url(#nativity-donkey-travel__coat)"
+      />
+      <!-- Soft cream belly -->
+      <path d="M174,264 Q240,278 302,264 Q240,254 174,264 Z" fill="#D8CEC5" opacity="0.55"/>
+    </g>
+
+    <!-- Neck, head & expressive long ears -->
+    <g data-part="neck-head" data-pivot="154,212">
+      <path d="M158,242 L116,192 L134,158 L184,186 Z" fill="url(#nativity-donkey-travel__coat)"/>
+      <!-- Mane -->
+      <path d="M138,162 Q158,164 176,184" fill="none" stroke="#3D343E" stroke-width="7" stroke-linecap="round"/>
+      <!-- Long gentle ears -->
+      <ellipse cx="122" cy="126" rx="9" ry="30" transform="rotate(-18 122 126)" fill="#7D6F6A"/>
+      <ellipse cx="136" cy="126" rx="8.5" ry="29" transform="rotate(6 136 126)" fill="#A89A90"/>
+      <ellipse cx="136" cy="128" rx="4" ry="19" transform="rotate(6 136 128)" fill="#D6C4B8" opacity="0.65"/>
+      <!-- Head & cream muzzle -->
+      <path d="M138,156 C120,146 94,156 76,178 C64,192 66,208 82,212 C102,216 122,204 142,192 Z" fill="url(#nativity-donkey-travel__coat)"/>
+      <ellipse cx="78" cy="196" rx="14" ry="13" fill="#DDD2C8"/>
+      <circle cx="104" cy="174" r="3.2" fill="#221926"/>
+      <!-- Simple leather bridle -->
+      <path d="M84,182 Q98,196 116,186 M106,198 Q144,228 192,188" fill="none" stroke="#5A392E" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Front legs -->
+    <g data-part="legs-front" data-pivot="230,256">
+      <path d="M168,256 L176,314 L172,364 L192,364 L198,312 L198,256 Z" fill="url(#nativity-donkey-travel__coat)"/>
+      <ellipse cx="182" cy="365" rx="12" ry="5.5" fill="#372F3B"/>
+      <path d="M278,254 L294,312 L286,364 L306,364 L316,308 L306,250 Z" fill="url(#nativity-donkey-travel__coat)"/>
+      <ellipse cx="296" cy="365" rx="12" ry="5.5" fill="#372F3B"/>
+    </g>
+
+    <!-- Woven travel saddle blanket -->
+    <g data-part="saddle" data-pivot="235,196">
+      <path d="M186,174 Q236,168 292,176 L300,234 Q240,252 182,232 Z" fill="url(#nativity-donkey-travel__blanket)"/>
+      <path d="M186,222 Q240,240 296,224" fill="none" stroke="#FDE68A" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

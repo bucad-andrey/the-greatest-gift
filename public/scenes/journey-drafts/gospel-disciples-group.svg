@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" width="640" height="460" role="img" aria-label="Three attentive disciples listening to Jesus">
+  <defs>
+    <linearGradient id="gospel-disciples-group__robe1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3F6E7A"/>
+      <stop offset="100%" stop-color="#1E3444"/>
+    </linearGradient>
+    <linearGradient id="gospel-disciples-group__robe2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7B5644"/>
+      <stop offset="100%" stop-color="#3B272B"/>
+    </linearGradient>
+    <linearGradient id="gospel-disciples-group__robe3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#585478"/>
+      <stop offset="100%" stop-color="#272540"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at feet line (320, 438 -> 0.50, 0.952) -->
+  <g id="root" data-part="root" data-anchor="320,438">
+    <!-- Disciple 1 (left, facing right toward center) -->
+    <g data-part="disciple-1" data-pivot="116,434">
+      <ellipse cx="116" cy="436" rx="58" ry="10" fill="#0B1120" opacity="0.42"/>
+      <ellipse cx="96" cy="432" rx="17" ry="7" fill="#462A24"/>
+      <ellipse cx="136" cy="432" rx="17" ry="7" fill="#5A392E"/>
+      <path d="M84,194 L148,194 L162,428 Q116,438 72,428 Z" fill="url(#gospel-disciples-group__robe1)"/>
+      <path d="M82,196 C58,224 52,294 50,368 C72,370 88,362 96,336 Z" fill="#C9B38C"/>
+      <!-- Both arms visible -->
+      <path d="M144,210 L186,246 L176,262 L134,230 Z" fill="#274952"/>
+      <path d="M96,214 L152,254 L142,270 L84,234 Z" fill="url(#gospel-disciples-group__robe1)"/>
+      <circle cx="184" cy="256" r="8.5" fill="#D49A72"/>
+      <circle cx="150" cy="262" r="8.5" fill="#D49A72"/>
+      <rect x="108" y="166" width="16" height="24" rx="7" fill="#D49A72"/>
+      <ellipse cx="118" cy="146" rx="22" ry="26" fill="#D49A72"/>
+      <path d="M98,146 C98,172 116,184 136,174 C142,168 144,158 140,146 C130,158 112,160 98,146 Z" fill="#3B2426"/>
+      <circle cx="128" cy="142" r="2.4" fill="#1E1320"/>
+      <path d="M96,136 C96,112 120,104 138,118 C130,122 114,124 96,136 Z" fill="#3B2426"/>
+    </g>
+
+    <!-- Disciple 2 (center-right, listening closely facing left) -->
+    <g data-part="disciple-2" data-pivot="382,434">
+      <ellipse cx="382" cy="436" rx="58" ry="10" fill="#0B1120" opacity="0.42"/>
+      <ellipse cx="362" cy="432" rx="17" ry="7" fill="#462A24"/>
+      <ellipse cx="402" cy="432" rx="17" ry="7" fill="#5A392E"/>
+      <path d="M350,190 L414,190 L428,428 Q382,438 338,428 Z" fill="url(#gospel-disciples-group__robe2)"/>
+      <path d="M406,192 C432,222 440,294 442,368 C420,370 404,362 396,336 Z" fill="#D9C39C"/>
+      <path d="M356,208 L312,244 L322,260 L366,228 Z" fill="#5E3A2B"/>
+      <path d="M400,212 L344,252 L354,268 L412,232 Z" fill="url(#gospel-disciples-group__robe2)"/>
+      <circle cx="314" cy="254" r="8.5" fill="#C98A62"/>
+      <circle cx="346" cy="260" r="8.5" fill="#C98A62"/>
+      <rect x="374" y="162" width="16" height="24" rx="7" fill="#C98A62"/>
+      <ellipse cx="380" cy="142" rx="22" ry="26" fill="#C98A62"/>
+      <path d="M356,142 C356,168 374,180 394,170 C400,164 404,154 400,142 C388,154 372,156 356,142 Z" fill="#2E1D24"/>
+      <circle cx="368" cy="138" r="2.4" fill="#1E1320"/>
+      <path d="M358,132 C360,108 386,102 404,116 C394,120 376,120 358,132 Z" fill="#2E1D24"/>
+    </g>
+
+    <!-- Disciple 3 (far right, younger disciple facing left) -->
+    <g data-part="disciple-3" data-pivot="536,434">
+      <ellipse cx="536" cy="436" rx="56" ry="10" fill="#0B1120" opacity="0.42"/>
+      <ellipse cx="516" cy="432" rx="16" ry="7" fill="#462A24"/>
+      <ellipse cx="556" cy="432" rx="16" ry="7" fill="#5A392E"/>
+      <path d="M506,200 L566,200 L580,428 Q536,438 494,428 Z" fill="url(#gospel-disciples-group__robe3)"/>
+      <path d="M510,218 L468,252 L478,268 L520,238 Z" fill="#3E3B5C"/>
+      <path d="M554,220 L504,258 L514,274 L566,240 Z" fill="url(#gospel-disciples-group__robe3)"/>
+      <circle cx="470" cy="260" r="8.5" fill="#E0A57C"/>
+      <circle cx="506" cy="266" r="8.5" fill="#E0A57C"/>
+      <rect x="528" y="172" width="16" height="24" rx="7" fill="#E0A57C"/>
+      <ellipse cx="534" cy="152" rx="21" ry="25" fill="#E0A57C"/>
+      <circle cx="524" cy="148" r="2.4" fill="#1E1320"/>
+      <path d="M512,144 C512,118 538,110 556,124 C562,134 560,152 552,162 C548,144 534,132 512,144 Z" fill="#4A2E2B"/>
+    </g>
+  </g>
+</svg>

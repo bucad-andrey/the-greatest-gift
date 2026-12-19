@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 760" width="880" height="760" role="img" aria-label="Humble wooden and stone Bethlehem stable shelter">
+  <defs>
+    <linearGradient id="nativity-stable-arch__woodMain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5A3C"/>
+      <stop offset="55%" stop-color="#5B3629"/>
+      <stop offset="100%" stop-color="#321E24"/>
+    </linearGradient>
+    <linearGradient id="nativity-stable-arch__woodLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C68854"/>
+      <stop offset="100%" stop-color="#784730"/>
+    </linearGradient>
+    <linearGradient id="nativity-stable-arch__interior" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#2D203B" stop-opacity="0.88"/>
+      <stop offset="55%" stop-color="#4A2E3D" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#1E172E" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="nativity-stable-arch__roofRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#FEF3C7" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at ground base (440, 720 -> 0.50, 0.947) -->
+  <g id="root" data-part="root" data-anchor="440,720">
+    <!-- Sheltered interior shadow backdrop -->
+    <g data-part="interior">
+      <path d="M138,720 V296 L440,126 L742,296 V720 Z" fill="url(#nativity-stable-arch__interior)"/>
+      <!-- Low stone courtyard wall inside back -->
+      <path d="M150,624 Q440,602 730,624 V720 H150 Z" fill="#3C293B" opacity="0.78"/>
+    </g>
+
+    <!-- Wooden pillars & crossbeams -->
+    <g data-part="structure">
+      <!-- Left & right main timber posts -->
+      <rect x="118" y="286" width="44" height="436" rx="6" fill="url(#nativity-stable-arch__woodMain)"/>
+      <rect x="718" y="286" width="44" height="436" rx="6" fill="url(#nativity-stable-arch__woodMain)"/>
+      <!-- Inner warm rim on posts -->
+      <rect x="154" y="294" width="7" height="422" fill="#E6A969" opacity="0.42"/>
+      <rect x="719" y="294" width="7" height="422" fill="#E6A969" opacity="0.42"/>
+
+      <!-- Diagonal corner braces -->
+      <polygon points="154,394 252,254 274,270 162,424" fill="url(#nativity-stable-arch__woodMain)"/>
+      <polygon points="726,394 628,254 606,270 718,424" fill="url(#nativity-stable-arch__woodMain)"/>
+
+      <!-- Horizontal tie beam -->
+      <rect x="134" y="274" width="612" height="28" rx="4" fill="url(#nativity-stable-arch__woodMain)"/>
+      <!-- Subtle golden warm bounce on underside of beam -->
+      <rect x="172" y="298" width="536" height="5" fill="#FDE68A" opacity="0.35"/>
+
+      <!-- Gabled wooden roof beams -->
+      <polygon points="44,322 440,86 836,322 812,356 440,136 68,356" fill="url(#nativity-stable-arch__woodLight)"/>
+      <!-- Starlight rim along roof ridge -->
+      <polyline points="56,314 440,88 824,314" fill="none" stroke="url(#nativity-stable-arch__roofRim)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Straw floor scatter -->
+    <g data-part="straw-floor" fill="#D99B4E" opacity="0.55">
+      <ellipse cx="440" cy="716" rx="285" ry="18"/>
+      <ellipse cx="440" cy="712" rx="195" ry="12" fill="#FDE68A" opacity="0.42"/>
+    </g>
+  </g>
+</svg>

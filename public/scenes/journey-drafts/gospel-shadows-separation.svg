@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-label="Deep navy shadows and chasm representing brokenness and separation from God">
+  <defs>
+    <linearGradient id="gospel-shadows-separation__veil" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120" stop-opacity="0.82"/>
+      <stop offset="52%" stop-color="#131E3A" stop-opacity="0.74"/>
+      <stop offset="100%" stop-color="#070B16" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="gospel-shadows-separation__rift" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#1E1432" stop-opacity="0.65"/>
+      <stop offset="65%" stop-color="#2D152E" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#070B16"/>
+    </linearGradient>
+  </defs>
+
+  <g id="root" data-part="root" data-anchor="540,960">
+    <!-- Muted atmospheric shadow overlay -->
+    <rect x="0" y="0" width="1080" height="1920" fill="url(#gospel-shadows-separation__veil)"/>
+
+    <!-- Symbolic fractured chasm ridges (separating left/right cliffs) -->
+    <g data-part="chasm-left">
+      <path d="M0,1240 L260,1270 L396,1340 L348,1510 L422,1920 L0,1920 Z" fill="#0B1120" opacity="0.95"/>
+    </g>
+    <g data-part="chasm-right">
+      <path d="M1080,1220 L820,1262 L696,1346 L744,1520 L664,1920 L1080,1920 Z" fill="#0B1120" opacity="0.95"/>
+    </g>
+
+    <!-- Restrained shadow mist inside the divide -->
+    <g data-part="rift-mist">
+      <polygon points="396,1340 696,1346 664,1920 422,1920" fill="url(#gospel-shadows-separation__rift)"/>
+    </g>
+  </g>
+</svg>

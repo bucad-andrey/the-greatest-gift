@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3240 900" width="3240" height="900" role="img" aria-label="Three-frame panoramic warm-lit night clouds">
+  <defs>
+    <linearGradient id="nativity-clouds-drift__cloudWarm" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#D6A982" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#2A2546" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="nativity-clouds-drift__cloudCool" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#3B4268" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#131E3A" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g id="root" data-part="root" data-anchor="1620,450">
+    <!-- Upper translucent mist bands -->
+    <g data-part="clouds-upper" data-pivot="1620,240" fill="url(#nativity-clouds-drift__cloudCool)">
+      <path d="M90,260 Q180,210 290,224 Q370,162 490,204 Q590,192 670,260 Z"/>
+      <path d="M1040,210 Q1145,156 1275,180 Q1370,118 1495,168 Q1615,152 1715,210 Z"/>
+      <path d="M2140,245 Q2240,196 2350,212 Q2455,148 2585,196 Q2695,184 2780,245 Z"/>
+    </g>
+
+    <!-- Mid-level golden starlit clouds -->
+    <g data-part="clouds-mid" data-pivot="1620,480" fill="url(#nativity-clouds-drift__cloudWarm)">
+      <path d="M360,490 Q460,432 590,452 Q695,382 835,436 Q955,418 1065,490 Z"/>
+      <path d="M1260,440 Q1380,378 1520,404 Q1640,324 1795,388 Q1925,368 2050,440 Z"/>
+      <path d="M2420,485 Q2540,425 2670,446 Q2790,378 2930,432 Q3050,414 3165,485 Z"/>
+    </g>
+
+    <!-- Lower horizon wisps -->
+    <g data-part="clouds-low" data-pivot="1620,720" fill="url(#nativity-clouds-drift__cloudWarm)" opacity="0.72">
+      <path d="M160,740 Q320,688 510,708 Q680,664 890,740 Z"/>
+      <path d="M1110,700 Q1290,645 1480,672 Q1655,622 1865,700 Z"/>
+      <path d="M2080,735 Q2275,678 2490,702 Q2685,654 2910,735 Z"/>
+    </g>
+  </g>
+</svg>

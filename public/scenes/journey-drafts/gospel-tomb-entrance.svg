@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 660" width="760" height="660" role="img" aria-label="Hewn stone garden tomb with radiant empty interior">
+  <defs>
+    <linearGradient id="gospel-tomb-entrance__rock" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B726D"/>
+      <stop offset="52%" stop-color="#5B4952"/>
+      <stop offset="100%" stop-color="#2F2638"/>
+    </linearGradient>
+    <linearGradient id="gospel-tomb-entrance__rockShade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A3B48"/>
+      <stop offset="100%" stop-color="#221B2E"/>
+    </linearGradient>
+    <radialGradient id="gospel-tomb-entrance__emptyGlow" cx="50%" cy="55%" r="56%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="35%" stop-color="#FEF3C7" stop-opacity="0.95"/>
+      <stop offset="72%" stop-color="#F59E0B" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Anchored at ground base (380, 626 -> 0.50, 0.948) -->
+  <g id="root" data-part="root" data-anchor="380,626">
+    <ellipse cx="380" cy="628" rx="344" ry="22" fill="#0B1120" opacity="0.46"/>
+
+    <!-- Garden tomb rock hillside -->
+    <g data-part="rock-shell">
+      <path
+        d="M52,626 L94,324 L196,174 L388,128 L576,184 L676,336 L714,626 Z"
+        fill="url(#gospel-tomb-entrance__rock)"
+      />
+      <!-- Geometric rock facets catching dawn light -->
+      <path d="M196,174 L388,128 L434,242 L264,264 Z" fill="#A6887B" opacity="0.45"/>
+      <path d="M576,184 L676,336 L714,626 L562,626 L544,368 Z" fill="url(#gospel-tomb-entrance__rockShade)"/>
+      <!-- Warm dawn rim highlight on top ridge -->
+      <polyline points="98,322 196,174 388,128 576,184" fill="none" stroke="#FEF3C7" stroke-width="5" opacity="0.55" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Carved arched tomb doorway & radiant empty interior -->
+    <g data-part="chamber" data-pivot="380,478">
+      <!-- Deep carved rock arch frame -->
+      <path d="M222,626 V422 A158,158 0 0 1 538,422 V626 Z" fill="#2A2033"/>
+      <!-- Radiant empty tomb light -->
+      <path d="M242,626 V426 A138,138 0 0 1 518,426 V626 Z" fill="#FFFBEB"/>
+      <circle cx="380" cy="486" r="218" fill="url(#gospel-tomb-entrance__emptyGlow)"/>
+      <!-- Stone slab & neatly folded linen cloth hint inside -->
+      <rect x="292" y="556" width="176" height="34" rx="6" fill="#D4C2AE" opacity="0.82"/>
+      <path d="M322,542 Q358,530 398,542 L392,556 L328,556 Z" fill="#FFFFFF" opacity="0.92"/>
+    </g>
+
+    <!-- Stone rolling channel groove at base -->
+    <g data-part="track">
+      <rect x="132" y="610" width="520" height="20" rx="8" fill="#3B2E3E"/>
+    </g>
+  </g>
+</svg>

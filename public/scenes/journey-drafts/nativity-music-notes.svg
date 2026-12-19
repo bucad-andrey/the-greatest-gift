@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Floating golden musical notes and starlight sparkles">
+  <defs>
+    <linearGradient id="nativity-music-notes__gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="48%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <radialGradient id="nativity-music-notes__glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="root" data-part="root" data-anchor="360,160">
+    <!-- Note 1: Single eighth note (left) -->
+    <g data-part="note-1" data-pivot="96,170">
+      <circle cx="96" cy="176" r="34" fill="url(#nativity-music-notes__glow)"/>
+      <ellipse cx="86" cy="196" rx="14" ry="10" transform="rotate(-22 86 196)" fill="url(#nativity-music-notes__gold)"/>
+      <path d="M98,192 V128 C114,132 126,144 122,162 C116,150 108,144 98,144" fill="none" stroke="url(#nativity-music-notes__gold)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Note 2: Beamed eighth pair (upper left-center) -->
+    <g data-part="note-2" data-pivot="228,118">
+      <circle cx="228" cy="122" r="42" fill="url(#nativity-music-notes__glow)"/>
+      <ellipse cx="198" cy="156" rx="13" ry="9.5" transform="rotate(-20 198 156)" fill="url(#nativity-music-notes__gold)"/>
+      <ellipse cx="250" cy="144" rx="13" ry="9.5" transform="rotate(-20 250 144)" fill="url(#nativity-music-notes__gold)"/>
+      <path d="M209,152 V96 L261,84 V140" fill="none" stroke="url(#nativity-music-notes__gold)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M209,96 L261,84 L261,96 L209,108 Z" fill="url(#nativity-music-notes__gold)"/>
+    </g>
+
+    <!-- Note 3: Floating delicate sparkle + note (center) -->
+    <g data-part="note-3" data-pivot="366,184">
+      <path d="M366,158 L370,174 L386,178 L370,182 L366,198 L362,182 L346,178 L362,174 Z" fill="#FFFBEB" opacity="0.9"/>
+      <circle cx="332" cy="134" r="4" fill="#FDE68A" opacity="0.8"/>
+      <circle cx="398" cy="138" r="3.5" fill="#FEF3C7" opacity="0.75"/>
+    </g>
+
+    <!-- Note 4: Beamed eighth pair (upper right-center) -->
+    <g data-part="note-4" data-pivot="498,120">
+      <circle cx="498" cy="124" r="42" fill="url(#nativity-music-notes__glow)"/>
+      <ellipse cx="470" cy="146" rx="13" ry="9.5" transform="rotate(-20 470 146)" fill="url(#nativity-music-notes__gold)"/>
+      <ellipse cx="522" cy="158" rx="13" ry="9.5" transform="rotate(-20 522 158)" fill="url(#nativity-music-notes__gold)"/>
+      <path d="M481,142 V86 L533,98 V154" fill="none" stroke="url(#nativity-music-notes__gold)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M481,86 L533,98 L533,110 L481,98 Z" fill="url(#nativity-music-notes__gold)"/>
+    </g>
+
+    <!-- Note 5: Single eighth note (right) -->
+    <g data-part="note-5" data-pivot="626,174">
+      <circle cx="626" cy="176" r="34" fill="url(#nativity-music-notes__glow)"/>
+      <ellipse cx="614" cy="198" rx="14" ry="10" transform="rotate(-22 614 198)" fill="url(#nativity-music-notes__gold)"/>
+      <path d="M626,194 V130 C642,134 654,146 650,164 C644,152 636,146 626,146" fill="none" stroke="url(#nativity-music-notes__gold)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

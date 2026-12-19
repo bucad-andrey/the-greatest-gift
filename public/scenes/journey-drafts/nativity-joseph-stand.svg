@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 540" width="380" height="540" role="img" aria-label="Joseph standing protectively facing left beside the manger with staff">
+  <defs>
+    <linearGradient id="nativity-joseph-stand__tunic" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8C5A3C"/>
+      <stop offset="60%" stop-color="#5E3A2B"/>
+      <stop offset="100%" stop-color="#362226"/>
+    </linearGradient>
+    <linearGradient id="nativity-joseph-stand__cloak" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B07A54"/>
+      <stop offset="65%" stop-color="#754935"/>
+      <stop offset="100%" stop-color="#472C2A"/>
+    </linearGradient>
+    <linearGradient id="nativity-joseph-stand__skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DDA27A"/>
+      <stop offset="100%" stop-color="#AC714D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at feet (190, 516 -> 0.50, 0.956) — clear 3/4 profile facing LEFT toward manger -->
+  <g id="root" data-part="root" data-anchor="190,516">
+    <ellipse cx="192" cy="518" rx="76" ry="12" fill="#0B1120" opacity="0.45"/>
+
+    <!-- Feet clearly angled to the left -->
+    <g data-part="feet" data-pivot="190,506">
+      <ellipse cx="154" cy="513" rx="22" ry="8.5" fill="#3D2422"/>
+      <ellipse cx="204" cy="515" rx="21" ry="8.5" fill="#52302A"/>
+    </g>
+
+    <!-- Wooden staff held on the LEFT front side -->
+    <g data-part="arm-back" data-pivot="154,224">
+      <path d="M158,214 L112,264 L126,278 L170,234 Z" fill="#5E3A2B"/>
+      <circle cx="114" cy="272" r="10.5" fill="url(#nativity-joseph-stand__skin)"/>
+      <g data-part="staff" data-pivot="114,272">
+        <path d="M112,114 L118,514" stroke="#6E4632" stroke-width="9.5" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- Tunic + cloak clearly draped over his BACK (right side) so torso faces LEFT -->
+    <g data-part="robe" data-pivot="194,340">
+      <!-- Main tunic angled slightly forward-left -->
+      <path d="M150,222 L232,226 L248,506 Q190,518 134,506 Z" fill="url(#nativity-joseph-stand__tunic)"/>
+      <!-- Flowing cloak trailing down his back (right side) -->
+      <path d="M214,186 C250,214 268,312 276,478 C248,488 224,484 206,470 L204,228 Z" fill="url(#nativity-joseph-stand__cloak)"/>
+      <!-- Waist belt angled toward left front -->
+      <path d="M148,298 Q186,312 224,300 L226,313 Q186,326 146,312 Z" fill="#D99B52"/>
+    </g>
+
+    <!-- Upper torso in 3/4 left profile -->
+    <g data-part="torso" data-pivot="194,226">
+      <path d="M152,178 Q192,164 234,182 L236,302 Q188,314 146,298 Z" fill="url(#nativity-joseph-stand__tunic)"/>
+      <!-- Cloak shoulder wrap sweeping from front neck back over right shoulder -->
+      <path d="M164,174 C194,198 222,196 242,184 L256,246 C224,262 192,250 166,214 Z" fill="url(#nativity-joseph-stand__cloak)"/>
+    </g>
+
+    <!-- Near (right) arm reaching gently forward-left across chest toward manger -->
+    <g data-part="arm-front" data-pivot="206,222">
+      <path d="M210,214 L152,254 L164,272 L222,236 Z" fill="url(#nativity-joseph-stand__cloak)"/>
+      <circle cx="152" cy="264" r="10.5" fill="url(#nativity-joseph-stand__skin)"/>
+    </g>
+
+    <!-- Head looking down warmly to the LEFT toward Baby Jesus -->
+    <g data-part="head" data-pivot="186,166">
+      <rect x="176" y="152" width="20" height="24" rx="8" fill="url(#nativity-joseph-stand__skin)"/>
+      <ellipse cx="180" cy="134" rx="26" ry="30" transform="rotate(-10 180 134)" fill="url(#nativity-joseph-stand__skin)"/>
+      <!-- Full sculpted beard facing left -->
+      <path d="M152,136 C152,162 170,176 192,166 C202,160 206,148 204,136 C192,148 172,150 152,136 Z" fill="#3D262B"/>
+      <path d="M162,130 Q167,133 172,130" fill="none" stroke="#1E1320" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- Headcloth trailing down his back (right side) -->
+      <path d="M154,116 C156,84 186,78 212,92 C226,102 228,136 222,176 L202,162 C202,138 192,118 154,116 Z" fill="#E9D8B8"/>
+      <path d="M156,112 Q188,102 216,114" fill="none" stroke="#5A392E" stroke-width="5.5" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

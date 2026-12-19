@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="Three Bethlehem villagers praising and looking up in wonder toward the star">
+  <defs>
+    <linearGradient id="nativity-villagers-group__robe1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A6B82"/>
+      <stop offset="100%" stop-color="#222E48"/>
+    </linearGradient>
+    <linearGradient id="nativity-villagers-group__robe2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8C4E4E"/>
+      <stop offset="100%" stop-color="#3E2336"/>
+    </linearGradient>
+    <linearGradient id="nativity-villagers-group__robe3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6B5373"/>
+      <stop offset="100%" stop-color="#2D2340"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at feet line (320, 360 -> 0.50, 0.947) -->
+  <g id="root" data-part="root" data-anchor="320,360">
+    <!-- Villager 1 (left — raising arms in joyful praise, holding basket at hip) -->
+    <g data-part="villager-1" data-pivot="116,354">
+      <ellipse cx="116" cy="358" rx="46" ry="8.5" fill="#0B1120" opacity="0.4"/>
+      <!-- Raised praising arms -->
+      <path d="M90,180 L48,132 L60,120 L102,166 Z" fill="#37536A"/>
+      <circle cx="52" cy="124" r="8.5" fill="#C98D67"/>
+      <path d="M138,180 L176,136 L188,148 L150,192 Z" fill="url(#nativity-villagers-group__robe1)"/>
+      <circle cx="184" cy="140" r="8.5" fill="#C98D67"/>
+      <!-- Body & neck -->
+      <path d="M88,170 L144,170 L158,354 Q116,362 74,354 Z" fill="url(#nativity-villagers-group__robe1)"/>
+      <rect x="108" y="152" width="16" height="22" rx="7" fill="#C98D67"/>
+      <!-- Head & luminous veil -->
+      <circle cx="116" cy="134" r="21" fill="#C98D67"/>
+      <path d="M94,128 C94,104 118,96 138,108 C148,116 150,148 142,174 L128,164 C130,142 122,126 94,128 Z" fill="#FEF3C7" opacity="0.94"/>
+      <path d="M104,132 Q108,129 112,132" fill="none" stroke="#3B252B" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Villager 2 (center — bearded man lifting both hands in awe and praise) -->
+    <g data-part="villager-2" data-pivot="316,354">
+      <ellipse cx="316" cy="360" rx="48" ry="8.5" fill="#0B1120" opacity="0.4"/>
+      <!-- Both arms raised upward in praise -->
+      <path d="M286,174 L242,118 L254,106 L298,160 Z" fill="#68383E"/>
+      <circle cx="246" cy="110" r="9" fill="#BC7E59"/>
+      <path d="M342,174 L388,118 L400,130 L354,186 Z" fill="url(#nativity-villagers-group__robe2)"/>
+      <circle cx="396" cy="122" r="9" fill="#BC7E59"/>
+      <!-- Body, belt & neck -->
+      <path d="M286,162 L346,162 L360,356 Q316,364 272,356 Z" fill="url(#nativity-villagers-group__robe2)"/>
+      <path d="M282,238 Q316,248 350,238 L352,248 Q316,258 280,248 Z" fill="#D99B52"/>
+      <rect x="308" y="142" width="16" height="24" rx="7" fill="#BC7E59"/>
+      <!-- Head with FULL obvious sculpted beard -->
+      <circle cx="316" cy="124" r="22" fill="#BC7E59"/>
+      <path
+        d="M294,124 C294,150 310,164 332,154 C340,148 342,138 338,124 C328,136 308,138 294,124 Z"
+        fill="#331E24"
+      />
+      <circle cx="306" cy="118" r="2.4" fill="#1E1320"/>
+      <!-- Headwrap + headband -->
+      <path d="M294,114 C294,88 320,82 340,94 C350,104 352,136 344,164 L330,154 C332,132 324,114 294,114 Z" fill="#E8D3B0"/>
+      <path d="M296,110 Q320,102 342,112" fill="none" stroke="#5A392E" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Villager 3 (right — lifting hands toward the Bethlehem star) -->
+    <g data-part="villager-3" data-pivot="524,354">
+      <ellipse cx="524" cy="358" rx="46" ry="8.5" fill="#0B1120" opacity="0.4"/>
+      <!-- Raised arms pointing & praising upward -->
+      <path d="M498,176 L454,124 L466,112 L510,164 Z" fill="url(#nativity-villagers-group__robe3)"/>
+      <circle cx="458" cy="116" r="8.5" fill="#D49A72"/>
+      <path d="M550,176 L588,132 L600,144 L562,188 Z" fill="#523E5E"/>
+      <circle cx="596" cy="136" r="8.5" fill="#D49A72"/>
+      <!-- Body & neck -->
+      <path d="M494,162 L554,162 L568,354 Q524,362 480,354 Z" fill="url(#nativity-villagers-group__robe3)"/>
+      <rect x="516" y="144" width="16" height="22" rx="7" fill="#D49A72"/>
+      <!-- Head & golden shawl -->
+      <circle cx="524" cy="126" r="21" fill="#D49A72"/>
+      <path d="M502,120 C502,96 528,88 548,100 C558,110 558,144 550,170 L536,160 C538,140 528,122 502,120 Z" fill="#FDE68A" opacity="0.9"/>
+      <path d="M512,124 Q516,121 520,124" fill="none" stroke="#3B252B" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

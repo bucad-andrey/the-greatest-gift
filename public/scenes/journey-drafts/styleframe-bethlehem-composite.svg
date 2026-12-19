@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-label="Gate 0 Bethlehem portrait style frame composite">
+  <!-- Full-screen 1080x1920 portrait style frame referencing separated Gate 0 SVG layers -->
+  <image href="./nativity-sky-midnight.svg" x="0" y="0" width="1080" height="1920"/>
+  <image href="./nativity-star-bethlehem.svg" x="302" y="45" width="476" height="555"/>
+  <image href="./nativity-hills-panoramic.svg" x="-1080" y="0" width="3240" height="1920"/>
+  <image href="./nativity-village-bethlehem.svg" x="0" y="760" width="1080" height="520"/>
+  <image href="./nativity-glow-starlight.svg" x="0" y="0" width="1080" height="1920"/>
+  <image href="./nativity-angel-announce.svg" x="281" y="383" width="518" height="558"/>
+  <image href="./nativity-wiseman1-camel-travel.svg" x="291" y="1020" width="560" height="560"/>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260" role="img" aria-label="Alabaster and gold royal myrrh amphora jar">
+  <defs>
+    <radialGradient id="visit-gift-myrrh__glow" cx="50%" cy="52%" r="48%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#A855F7" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7E22CE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="visit-gift-myrrh__alabaster" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#D6C2A5"/>
+    </linearGradient>
+    <linearGradient id="visit-gift-myrrh__gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+  </defs>
+
+  <g id="root" data-part="root" data-anchor="130,220">
+    <circle cx="130" cy="134" r="114" fill="url(#visit-gift-myrrh__glow)"/>
+    <ellipse cx="130" cy="220" rx="54" ry="11" fill="#0B1120" opacity="0.42"/>
+    <g data-part="vessel">
+      <!-- Graceful twin handles -->
+      <path d="M98,100 C66,104 66,154 92,162" fill="none" stroke="url(#visit-gift-myrrh__gold)" stroke-width="8" stroke-linecap="round"/>
+      <path d="M162,100 C194,104 194,154 168,162" fill="none" stroke="url(#visit-gift-myrrh__gold)" stroke-width="8" stroke-linecap="round"/>
+      <!-- Stopper & neck -->
+      <circle cx="130" cy="58" r="13" fill="url(#visit-gift-myrrh__gold)"/>
+      <rect x="108" y="68" width="44" height="36" rx="6" fill="url(#visit-gift-myrrh__alabaster)"/>
+      <rect x="102" y="68" width="56" height="10" rx="5" fill="url(#visit-gift-myrrh__gold)"/>
+      <!-- Amphora body -->
+      <ellipse cx="130" cy="152" rx="46" ry="56" fill="url(#visit-gift-myrrh__alabaster)"/>
+      <!-- Royal plum & gold decorative band -->
+      <path d="M86,144 Q130,160 174,144 L172,162 Q130,178 88,162 Z" fill="#6B21A8"/>
+      <path d="M86,144 Q130,160 174,144 M88,162 Q130,178 172,162" fill="none" stroke="url(#visit-gift-myrrh__gold)" stroke-width="4"/>
+      <!-- Footed base -->
+      <path d="M106,200 L154,200 L164,218 L96,218 Z" fill="url(#visit-gift-myrrh__gold)"/>
+    </g>
+  </g>
+</svg>

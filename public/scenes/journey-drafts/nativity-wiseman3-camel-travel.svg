@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" width="560" height="560" role="img" aria-label="Third elder Wise Man in royal plum riding chestnut camel with myrrh">
+  <defs>
+    <linearGradient id="nativity-wiseman3-camel-travel__camelBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C68153"/>
+      <stop offset="55%" stop-color="#9B5836"/>
+      <stop offset="100%" stop-color="#623325"/>
+    </linearGradient>
+    <linearGradient id="nativity-wiseman3-camel-travel__camelShade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#763F2A"/>
+      <stop offset="100%" stop-color="#452220"/>
+    </linearGradient>
+    <linearGradient id="nativity-wiseman3-camel-travel__plumRobe" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7E22CE"/>
+      <stop offset="55%" stop-color="#581C87"/>
+      <stop offset="100%" stop-color="#31134D"/>
+    </linearGradient>
+    <linearGradient id="nativity-wiseman3-camel-travel__goldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="nativity-wiseman3-camel-travel__skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E3AC84"/>
+      <stop offset="100%" stop-color="#B37956"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at rider saddle (292, 276 -> 0.521, 0.493) -->
+  <g id="root" data-part="root" data-anchor="292,276">
+    <ellipse cx="290" cy="516" rx="166" ry="15" fill="#0B1120" opacity="0.45"/>
+
+    <!-- Back camel legs -->
+    <g data-part="camel-legs-back" data-pivot="295,355">
+      <path d="M216,352 L196,434 L182,506 L202,508 L220,436 L240,356 Z" fill="url(#nativity-wiseman3-camel-travel__camelShade)"/>
+      <ellipse cx="190" cy="508" rx="14" ry="6" fill="#321A1D"/>
+      <path d="M364,348 L392,428 L408,504 L428,500 L412,422 L388,344 Z" fill="url(#nativity-wiseman3-camel-travel__camelShade)"/>
+      <ellipse cx="418" cy="504" rx="14" ry="6" fill="#321A1D"/>
+    </g>
+
+    <!-- Camel tail -->
+    <g data-part="camel-tail" data-pivot="424,296">
+      <path d="M422,294 Q446,326 444,368" fill="none" stroke="#763F2A" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="444" cy="374" rx="8" ry="12" fill="#452220"/>
+    </g>
+
+    <!-- Camel torso & hump -->
+    <g data-part="camel-body" data-pivot="300,305">
+      <path
+        d="M174,316 C188,274 226,264 256,246 C284,210 326,210 356,248 C392,254 426,274 428,318 C430,354 402,380 364,378 C316,386 254,386 212,374 C182,366 166,344 174,316 Z"
+        fill="url(#nativity-wiseman3-camel-travel__camelBody)"
+      />
+      <path d="M258,246 C286,214 324,214 354,248 C384,254 412,268 422,294" fill="none" stroke="#FEF3C7" stroke-width="3.5" stroke-linecap="round" opacity="0.4"/>
+    </g>
+
+    <!-- Camel neck & head -->
+    <g data-part="camel-neck-head" data-pivot="196,320">
+      <path
+        d="M196,348 C154,358 118,336 106,282 C98,246 96,224 82,212 L108,198 C132,212 136,246 146,278 C158,310 178,314 214,296 Z"
+        fill="url(#nativity-wiseman3-camel-travel__camelBody)"
+      />
+      <path
+        d="M112,200 C100,184 78,184 56,196 C40,204 34,216 44,228 C56,236 76,232 96,226 L116,216 Z"
+        fill="url(#nativity-wiseman3-camel-travel__camelBody)"
+      />
+      <ellipse cx="104" cy="188" rx="7" ry="11" transform="rotate(20 104 188)" fill="#8B4D30"/>
+      <circle cx="78" cy="203" r="3.2" fill="#2A1822"/>
+      <path d="M54,204 Q72,220 94,208 M84,222 Q138,274 222,206" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="84" cy="226" r="4.5" fill="#7E22CE"/>
+    </g>
+
+    <!-- Front camel legs -->
+    <g data-part="camel-legs-front" data-pivot="295,355">
+      <path d="M222,354 L232,434 L228,512 L250,512 L256,432 L254,354 Z" fill="url(#nativity-wiseman3-camel-travel__camelBody)"/>
+      <ellipse cx="238" cy="513" rx="15" ry="6.5" fill="#452220"/>
+      <path d="M342,354 L360,432 L348,512 L370,512 L384,428 L374,348 Z" fill="url(#nativity-wiseman3-camel-travel__camelBody)"/>
+      <ellipse cx="358" cy="513" rx="15" ry="6.5" fill="#452220"/>
+    </g>
+
+    <!-- Royal plum & gold saddle blanket -->
+    <g data-part="saddle" data-pivot="292,276">
+      <path d="M224,254 Q292,238 366,256 L378,334 Q296,364 218,334 Z" fill="url(#nativity-wiseman3-camel-travel__plumRobe)"/>
+      <path d="M226,320 Q296,348 372,320" fill="none" stroke="url(#nativity-wiseman3-camel-travel__goldTrim)" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="296" cy="296" r="14" fill="none" stroke="#FDE68A" stroke-width="3" opacity="0.86"/>
+      <g fill="#F59E0B">
+        <circle cx="236" cy="340" r="5"/>
+        <circle cx="296" cy="354" r="5.5"/>
+        <circle cx="358" cy="340" r="5"/>
+      </g>
+    </g>
+
+    <!-- Elder Wise Man (anchored at saddle 292, 276) -->
+    <g data-part="rider" data-pivot="292,276">
+      <g data-part="robe" data-pivot="292,260">
+        <path d="M262,196 L326,196 L342,292 Q294,316 248,292 Z" fill="url(#nativity-wiseman3-camel-travel__plumRobe)"/>
+        <path d="M254,244 L290,244 L286,304 L248,296 Z" fill="#FDE68A" opacity="0.9"/>
+        <ellipse cx="266" cy="306" rx="16" ry="7.5" fill="#3D1F2B"/>
+      </g>
+
+      <g data-part="arm-back" data-pivot="272,196">
+        <path d="M276,188 L224,202 L228,220 L282,212 Z" fill="#4C1D95"/>
+        <circle cx="222" cy="210" r="9" fill="url(#nativity-wiseman3-camel-travel__skin)"/>
+      </g>
+
+      <g data-part="torso" data-pivot="296,214">
+        <path d="M266,162 Q296,152 324,166 L336,248 Q296,262 258,246 Z" fill="url(#nativity-wiseman3-camel-travel__plumRobe)"/>
+        <path d="M316,166 C348,190 364,234 372,284 C348,278 332,268 322,248 Z" fill="#3B0764"/>
+        <path d="M272,164 L318,244 L302,248 L260,174 Z" fill="url(#nativity-wiseman3-camel-travel__goldTrim)" opacity="0.9"/>
+      </g>
+
+      <g data-part="head" data-pivot="292,158">
+        <rect x="282" y="144" width="20" height="22" rx="8" fill="url(#nativity-wiseman3-camel-travel__skin)"/>
+        <ellipse cx="288" cy="126" rx="25" ry="28" fill="url(#nativity-wiseman3-camel-travel__skin)"/>
+        <!-- Flowing silver-white elder beard -->
+        <path d="M262,130 C262,158 278,174 298,162 C308,154 312,142 308,130 C296,142 278,144 262,130 Z" fill="#E2E8F0"/>
+        <circle cx="274" cy="122" r="2.8" fill="#1E1320"/>
+        <!-- Regal crown headpiece -->
+        <path d="M262,114 L268,84 L282,98 L294,78 L306,98 L318,86 L318,116 Z" fill="url(#nativity-wiseman3-camel-travel__goldTrim)"/>
+        <path d="M264,114 Q290,108 318,116 L316,124 Q288,116 264,122 Z" fill="#7E22CE"/>
+      </g>
+
+      <!-- Front arm holding alabaster & gold myrrh amphora -->
+      <g data-part="arm-front" data-pivot="302,188">
+        <path d="M304,178 L252,216 L264,234 L318,202 Z" fill="url(#nativity-wiseman3-camel-travel__plumRobe)"/>
+        <path d="M256,214 L268,232" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="250" cy="224" r="9.5" fill="url(#nativity-wiseman3-camel-travel__skin)"/>
+        <g data-part="prop" data-pivot="244,210">
+          <ellipse cx="242" cy="214" rx="13" ry="16" fill="#FEF3C7"/>
+          <rect x="236" y="190" width="12" height="10" rx="3" fill="url(#nativity-wiseman3-camel-travel__goldTrim)"/>
+          <path d="M230,214 H254" stroke="#F59E0B" stroke-width="3.5"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
