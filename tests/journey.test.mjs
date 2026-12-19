@@ -383,3 +383,80 @@ test("narration cannot allocate a Howl before the opening gesture", () => {
     delete globalThis.document;
   }
 });
+
+test("a failed rehearsal preload gets a fresh attempt when its shot begins", () => {
+  const voices = [];
+  globalThis.window = {};
+  globalThis.document = {};
+  const engine = new AudioManager({
+    createHowl(options) {
+      const listeners = new Map();
+      const clip = {
+        src: options.src[0],
+        played: false,
+        unloaded: false,
+        state() {
+          return "unloaded";
+        },
+        off(event) {
+          if (event) listeners.delete(event);
+          else listeners.clear();
+          return this;
+        },
+        once(event, fn) {
+          listeners.set(event, fn);
+          return this;
+        },
+        on(event, fn) {
+          listeners.set(event, fn);
+          return this;
+        },
+        play() {
+          this.played = true;
+          return 1;
+        },
+        playing() {
+          return this.played;
+        },
+        load() {
+          listeners.get("loaderror")?.();
+          return this;
+        },
+        stop() {
+          return this;
+        },
+        unload() {
+          this.unloaded = true;
+          return this;
+        },
+        volume() {
+          return 0.35;
+        },
+        fade() {
+          return this;
+        },
+      };
+      voices.push(clip);
+      return clip;
+    },
+  });
+
+  try {
+    engine.unlockAndStartBgm();
+    engine.playMoment("star", "caravan", {});
+    const firstCaravan = voices.find(
+      (voice) => voice.src === "/rehearsal/caravan.mp3",
+    );
+    assert.ok(firstCaravan?.unloaded);
+    engine.playMoment("caravan", undefined, {});
+    const retry = voices.findLast(
+      (voice) => voice.src === "/rehearsal/caravan.mp3",
+    );
+    assert.notEqual(firstCaravan, retry);
+    assert.ok(retry.played);
+  } finally {
+    engine.dispose();
+    delete globalThis.window;
+    delete globalThis.document;
+  }
+});

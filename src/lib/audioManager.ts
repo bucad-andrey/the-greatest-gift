@@ -279,7 +279,7 @@ export class AudioManager {
   private moment(id: string): Howl {
     let clip = this.moments.get(id);
     if (!clip) {
-      clip = this.createHowl({ src: [`/rehearsal/${id}.mp3`], preload: true });
+      clip = this.createHowl({ src: [`/rehearsal/${id}.mp3`], preload: false });
       this.moments.set(id, clip);
     }
     return clip;
@@ -296,7 +296,18 @@ export class AudioManager {
       }
     }
     const clip = this.moment(id);
-    if (next) this.moment(next);
+    if (next && next !== id) {
+      const upcoming = this.moment(next);
+      if (upcoming.state() === "unloaded") {
+        upcoming.off("loaderror").once("loaderror", () => {
+          if (this.moments.get(next) === upcoming) {
+            this.moments.delete(next);
+            upcoming.off().unload();
+          }
+        });
+        upcoming.load();
+      }
+    }
     if (id === "choir" || next === "choir") this.preloadJoyChime();
     this.currentVoHowl = clip;
     this.voEnded = false;
