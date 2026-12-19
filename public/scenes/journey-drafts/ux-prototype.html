@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Greatest Gift — Interactive UI/UX Prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --midnight: #0b1120;
+        --navy: #131e3a;
+        --starlight: #f59e0b;
+        --cream: #fef3c7;
+        --crimson: #dc2626;
+        --salvation: #10b981;
+        --border: rgba(245, 158, 11, 0.28);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #050914;
+        color: var(--cream);
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Sticky Workbench Bar */
+      .workbench-bar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(11, 17, 32, 0.94);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        padding: 10px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .wb-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .wb-label {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--starlight);
+        margin-right: 4px;
+      }
+      .wb-btn {
+        background: rgba(245, 158, 11, 0.1);
+        color: var(--cream);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 5px 10px;
+        font-size: 11px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .wb-btn:hover { background: rgba(245, 158, 11, 0.22); }
+      .wb-btn.active {
+        background: var(--starlight);
+        color: var(--midnight);
+        font-weight: 700;
+      }
+      .overflow-badge {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.16);
+        color: #6ee7b7;
+        border: 1px solid rgba(16, 185, 129, 0.35);
+      }
+      .overflow-badge.warn {
+        background: rgba(220, 38, 38, 0.2);
+        color: #fca5a5;
+        border-color: rgba(220, 38, 38, 0.45);
+      }
+
+      /* Main Canvas Area */
+      .workspace {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 16px 36px;
+        gap: 16px;
+      }
+
+      /* Device Frame */
+      .device-shell {
+        position: relative;
+        width: 390px;
+        height: 844px;
+        max-width: 100%;
+        border-radius: 34px;
+        border: 3px solid rgba(254, 243, 199, 0.22);
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(245, 158, 11, 0.12);
+        background: radial-gradient(circle at 50% 25%, #131e3a, #070c18);
+        overflow: hidden;
+        transition: width 0.25s ease, height 0.25s ease;
+        display: flex;
+        justify-content: center;
+      }
+      .story-viewport {
+        position: relative;
+        width: 100%;
+        max-width: 480px;
+        height: 100%;
+        overflow: hidden;
+        user-select: none;
+        touch-action: none;
+        cursor: grab;
+        background: var(--midnight);
+      }
+      .story-viewport:active { cursor: grabbing; }
+
+      /* Artwork Stage */
+      .art-stage {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      .art-layer {
+        position: absolute;
+        pointer-events: none;
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+        will-change: transform, opacity;
+      }
+      .art-layer img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .art-layer.cover img { object-fit: cover; }
+      .mirrored { transform: scaleX(-1); }
+
+      /* Ambient Delight Wiggle */
+      @keyframes ambientPop {
+        0% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+        35% { transform: scale(1.09) rotate(-3deg); filter: brightness(1.35) drop-shadow(0 0 16px rgba(245, 158, 11, 0.75)); }
+        70% { transform: scale(0.98) rotate(2deg); filter: brightness(1.15); }
+        100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+      }
+      .ambient-pop { animation: ambientPop 0.58s cubic-bezier(0.22, 1, 0.36, 1); }
+
+      /* Stardust Trail Canvas */
+      #stardustCanvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 25;
+        pointer-events: none;
+      }
+
+      /* Top HUD — ZERO TOP BUTTONS, Pure Starlight Constellation Thread */
+      .top-constellation {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 35;
+        padding: 16px 24px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        pointer-events: none;
+        background: linear-gradient(to bottom, rgba(7, 12, 24, 0.62), transparent);
+      }
+      .constellation-svg {
+        width: min(86%, 300px);
+        height: 28px;
+        overflow: visible;
+      }
+      .constellation-labels {
+        width: min(88%, 312px);
+        display: flex;
+        justify-content: space-between;
+        font-size: 9px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(254, 243, 199, 0.42);
+      }
+      .constellation-labels span.active {
+        color: var(--cream);
+        font-weight: 700;
+        text-shadow: 0 0 10px rgba(245, 158, 11, 0.7);
+      }
+      .constellation-labels span.done {
+        color: rgba(245, 158, 11, 0.85);
+      }
+
+      /* Hero Interactive Overlays (Cross Hold Ring & Ghost Hand) */
+      .hero-cue-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 28;
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .cross-hold-ring {
+        position: absolute;
+        top: 39%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 152px;
+        height: 152px;
+        opacity: 0;
+        transition: opacity 0.35s ease;
+      }
+      .cross-hold-ring.visible { opacity: 1; }
+
+      /* Ghost Hand Escalation Hint (appears at 3.5s idle) */
+      .ghost-hint {
+        position: absolute;
+        left: 50%;
+        top: 56%;
+        transform: translate(-50%, -50%);
+        z-index: 32;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+      .ghost-hint.visible { opacity: 1; }
+      .ghost-dot {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(254, 243, 199, 0.92), rgba(245, 158, 11, 0.38) 55%, transparent 72%);
+        border: 2px solid rgba(254, 243, 199, 0.85);
+        box-shadow: 0 0 24px rgba(245, 158, 11, 0.75);
+      }
+      @keyframes ghostDown {
+        0% { transform: translateY(-24px) scale(0.9); opacity: 0; }
+        20% { opacity: 1; }
+        80% { transform: translateY(34px) scale(1); opacity: 0.95; }
+        100% { transform: translateY(42px) scale(0.8); opacity: 0; }
+      }
+      @keyframes ghostLeft {
+        0% { transform: translateX(38px) scale(0.9); opacity: 0; }
+        20% { opacity: 1; }
+        80% { transform: translateX(-38px) scale(1); opacity: 0.95; }
+        100% { transform: translateX(-48px) scale(0.8); opacity: 0; }
+      }
+      @keyframes ghostRight {
+        0% { transform: translateX(-38px) scale(0.9); opacity: 0; }
+        20% { opacity: 1; }
+        80% { transform: translateX(42px) scale(1); opacity: 0.95; }
+        100% { transform: translateX(52px) scale(0.8); opacity: 0; }
+      }
+      @keyframes ghostPulse {
+        0%, 100% { transform: scale(0.88); opacity: 0.65; }
+        50% { transform: scale(1.16); opacity: 1; }
+      }
+      .ghost-down .ghost-dot { animation: ghostDown 1.6s ease-in-out infinite; }
+      .ghost-left .ghost-dot { animation: ghostLeft 1.6s ease-in-out infinite; }
+      .ghost-right .ghost-dot { animation: ghostRight 1.6s ease-in-out infinite; }
+      .ghost-pulse .ghost-dot { animation: ghostPulse 1.4s ease-in-out infinite; }
+
+      /* Bottom Storytelling Console */
+      .bottom-console {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 35;
+        padding: 40px 22px 24px;
+        background: linear-gradient(to top, rgba(6, 12, 26, 0.94) 36%, rgba(8, 16, 34, 0.72) 72%, transparent);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+        pointer-events: none;
+      }
+      .shot-eyebrow {
+        margin: 0;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #fbbf24;
+      }
+      .karaoke-caption {
+        margin: 0;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(18px, 2.7vh, 23px);
+        line-height: 1.38;
+        max-width: 31ch;
+        min-height: 2.8em;
+      }
+      .karaoke-word {
+        display: inline-block;
+        margin-right: 0.26em;
+        color: rgba(254, 243, 199, 0.42);
+        transition: color 0.22s ease, text-shadow 0.22s ease, transform 0.22s ease;
+      }
+      .karaoke-word.spoken {
+        color: #fef3c7;
+        text-shadow: 0 0 14px rgba(245, 158, 11, 0.48);
+      }
+      .karaoke-word.current {
+        color: #ffffff;
+        text-shadow: 0 0 18px rgba(245, 158, 11, 0.85);
+      }
+
+      /* Morphing 3-Bar Voice Wave -> Glowing Gesture Pill */
+      .action-pill {
+        pointer-events: auto;
+        min-height: 48px;
+        padding: 10px 20px;
+        border-radius: 999px;
+        border: 1px solid rgba(254, 243, 199, 0.22);
+        background: rgba(19, 30, 58, 0.78);
+        color: var(--cream);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+        transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .action-pill.listening {
+        border-color: rgba(245, 158, 11, 0.3);
+        color: rgba(254, 243, 199, 0.85);
+        cursor: default;
+      }
+      .action-pill.ready {
+        border-color: rgba(245, 158, 11, 0.82);
+        background: rgba(245, 158, 11, 0.18);
+        color: #fffbeb;
+        box-shadow: 0 0 24px rgba(245, 158, 11, 0.34);
+      }
+      .action-pill.escalated {
+        border-color: #fde68a;
+        background: rgba(245, 158, 11, 0.3);
+        box-shadow: 0 0 32px rgba(245, 158, 11, 0.58);
+        transform: scale(1.04);
+      }
+      .action-pill.salvation {
+        border-color: #34d399;
+        background: #10b981;
+        color: #06221a;
+        font-weight: 700;
+        box-shadow: 0 0 28px rgba(16, 185, 129, 0.55);
+      }
+
+      /* 3-bar golden audio wave */
+      .voice-wave {
+        display: inline-flex;
+        align-items: flex-end;
+        gap: 3px;
+        height: 15px;
+      }
+      .voice-wave span {
+        width: 3px;
+        border-radius: 99px;
+        background: var(--starlight);
+        animation: waveBounce 0.9s ease-in-out infinite;
+      }
+      .voice-wave span:nth-child(1) { height: 7px; animation-delay: 0s; }
+      .voice-wave span:nth-child(2) { height: 14px; animation-delay: 0.18s; }
+      .voice-wave span:nth-child(3) { height: 9px; animation-delay: 0.34s; }
+      @keyframes waveBounce {
+        0%, 100% { transform: scaleY(0.45); opacity: 0.65; }
+        50% { transform: scaleY(1.1); opacity: 1; }
+      }
+
+      .auto-hint-note {
+        font-size: 11px;
+        color: rgba(254, 243, 199, 0.62);
+        min-height: 16px;
+      }
+
+      /* Compact Notes Card outside phone frame */
+      .notes-card {
+        width: 100%;
+        max-width: 780px;
+        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px 16px;
+        font-size: 12px;
+        color: rgba(254, 243, 199, 0.8);
+        line-height: 1.55;
+      }
+      .notes-card strong { color: var(--starlight); }
+    </style>
+  </head>
+  <body>
+    <!-- Sticky Workbench Controls -->
+    <div class="workbench-bar">
+      <div class="wb-group" id="vpGroup">
+        <span class="wb-label">Viewport</span>
+        <button class="wb-btn" data-w="360" data-h="640">360×640</button>
+        <button class="wb-btn active" data-w="390" data-h="844">390×844</button>
+        <button class="wb-btn" data-w="430" data-h="932">430×932</button>
+        <button class="wb-btn" data-w="425" data-h="621">425×621 (Short)</button>
+        <button class="wb-btn" data-w="768" data-h="820">768×820 (Tablet)</button>
+      </div>
+
+      <div class="wb-group" id="shotGroup">
+        <span class="wb-label">Moment</span>
+        <button class="wb-btn active" data-idx="0">1. Star ↓</button>
+        <button class="wb-btn" data-idx="1">2. Caravan ←</button>
+        <button class="wb-btn" data-idx="2">3. Choir ↓</button>
+        <button class="wb-btn" data-idx="3">4. Cross (Hold)</button>
+        <button class="wb-btn" data-idx="4">5. Tomb (Roll →)</button>
+        <button class="wb-btn" data-idx="5">6. Receive (Tap)</button>
+        <button class="wb-btn" data-idx="6">7. Prayer Gate</button>
+      </div>
+
+      <div class="wb-group">
+        <span class="wb-label">Test State</span>
+        <button class="wb-btn" id="btnReplayVoice">Replay Voice</button>
+        <button class="wb-btn" id="btnForceReady">Skip to Ready</button>
+        <button class="wb-btn" id="btnForceIdle">Test 3.5s Hint</button>
+        <span class="overflow-badge" id="overflowBadge">Strict Fit: 0px overflow</span>
+      </div>
+    </div>
+
+    <main class="workspace">
+      <div class="device-shell" id="deviceShell">
+        <div class="story-viewport" id="storyViewport" aria-label="Interactive story prototype stage">
+          <!-- Real SVG Layers -->
+          <div class="art-stage" id="artStage"></div>
+
+          <!-- Golden Stardust Trail & Ambient Sparkles -->
+          <canvas id="stardustCanvas"></canvas>
+
+          <!-- Top HUD: Pure Starlight Constellation Thread (Zero Buttons) -->
+          <header class="top-constellation" aria-label="Story progress">
+            <svg class="constellation-svg" viewBox="0 0 300 28" aria-hidden="true">
+              <line x1="16" y1="14" x2="284" y2="14" stroke="rgba(254,243,199,0.2)" stroke-width="1.6" stroke-linecap="round"/>
+              <line id="constellationFill" x1="16" y1="14" x2="284" y2="14" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="268" stroke-dashoffset="268" style="transition: stroke-dashoffset 0.55s ease"/>
+              <g id="constellationStars"></g>
+            </svg>
+            <div class="constellation-labels" id="constellationLabels">
+              <span>Opening</span>
+              <span>Nativity</span>
+              <span>Magi</span>
+              <span>Gospel</span>
+              <span>Prayer</span>
+            </div>
+          </header>
+
+          <!-- Hero Gesture Overlay (Cross Hold Halo Ring) -->
+          <div class="hero-cue-layer">
+            <svg class="cross-hold-ring" id="crossHoldRing" viewBox="0 0 140 140" aria-hidden="true">
+              <circle cx="70" cy="70" r="58" fill="none" stroke="rgba(254,243,199,0.22)" stroke-width="5"/>
+              <circle
+                id="crossHoldArc"
+                cx="70"
+                cy="70"
+                r="58"
+                fill="none"
+                stroke="#F59E0B"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-dasharray="364.4"
+                stroke-dashoffset="364.4"
+                transform="rotate(-90 70 70)"
+              />
+            </svg>
+          </div>
+
+          <!-- 3.5s Escalated Ghost-Hand Hint -->
+          <div class="ghost-hint" id="ghostHint" aria-hidden="true">
+            <div class="ghost-dot"></div>
+          </div>
+
+          <!-- Bottom Storytelling Console -->
+          <section class="bottom-console">
+            <p class="shot-eyebrow" id="shotTitle">Follow the Star</p>
+            <h1 class="karaoke-caption" id="karaokeCaption" aria-live="polite"></h1>
+            <button class="action-pill listening" id="actionPill" type="button"></button>
+            <div class="auto-hint-note" id="autoHintNote"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="notes-card">
+        <strong>How to test this prototype:</strong>
+        (1) While the <strong>3-bar golden wave</strong> is dancing, <strong>tap anywhere on the sky, star, camels, angels, or Cross</strong> to feel ambient stardust sparkles &amp; gentle character wiggles without interrupting the voice-over.
+        (2) Once the karaoke words finish illuminating, the pill morphs into a glowing gesture cue—try <strong>swiping</strong> (with a golden stardust trail!), <strong>holding the Cross</strong> to fill the golden halo ring, <strong>dragging right on the Tomb Stone</strong> to roll it open, or <strong>waiting 3.5s / 12s</strong> to test Smart Hybrid idle escalation (travel shots auto-proceed at 12s; Hero Gospel moments always wait).
+      </div>
+    </main>
+
+    <script>
+      const MOMENTS = [
+        {
+          id: "star",
+          chapterIdx: 1,
+          title: "Follow the Star",
+          caption: "Above Bethlehem, a bright star shone in the quiet night sky.",
+          action: "travel",
+          direction: "down",
+          cta: "Follow the Star ↓",
+          durationMs: 3600,
+          autoProceed: true,
+          layers: [
+            { id: "sky", file: "./nativity-sky-midnight.svg", l: 0, t: 0, w: 100, h: 100, z: 1, cover: true },
+            { id: "const", file: "./nativity-constellations-overlay.svg", l: 0, t: 0, w: 100, h: 62, z: 2 },
+            { id: "star", file: "./nativity-star-bethlehem.svg", l: 26, t: 6, w: 48, h: 32, z: 4, ambient: true },
+            { id: "hills", file: "./nativity-hills-panoramic.svg", l: -100, t: 4, w: 300, h: 96, z: 10 },
+            { id: "village", file: "./nativity-village-bethlehem.svg", l: 0, t: 43, w: 100, h: 26, z: 12, ambient: true },
+            { id: "glow", file: "./nativity-glow-starlight.svg", l: 0, t: 0, w: 100, h: 100, z: 15 },
+          ],
+        },
+        {
+          id: "caravan",
+          chapterIdx: 2,
+          title: "The Wise Men",
+          caption: "Wise men from the East followed the star in search of the newborn King.",
+          action: "travel",
+          direction: "left",
+          cta: "Guide the Caravan ←",
+          durationMs: 4000,
+          autoProceed: true,
+          layers: [
+            { id: "sky", file: "./nativity-sky-midnight.svg", l: 0, t: 0, w: 100, h: 100, z: 1, cover: true },
+            { id: "star", file: "./nativity-star-bethlehem.svg", l: 28, t: 3, w: 44, h: 28, z: 4, ambient: true },
+            { id: "hills", file: "./nativity-hills-panoramic.svg", l: -100, t: 0, w: 300, h: 100, z: 10 },
+            { id: "village", file: "./nativity-village-bethlehem.svg", l: 0, t: 39, w: 100, h: 26, z: 12 },
+            { id: "wm3", file: "./nativity-wiseman3-camel-travel.svg", l: 60, t: 47, w: 39, h: 23, z: 16, ambient: true },
+            { id: "wm2", file: "./nativity-wiseman2-camel-travel.svg", l: 34, t: 49, w: 42, h: 25, z: 17, ambient: true },
+            { id: "wm1", file: "./nativity-wiseman1-camel-travel.svg", l: 6, t: 51, w: 46, h: 27, z: 18, ambient: true },
+            { id: "ridge", file: "./nativity-foreground-ridge.svg", l: -100, t: 69, w: 300, h: 31, z: 20 },
+          ],
+        },
+        {
+          id: "choir",
+          chapterIdx: 1,
+          title: "Glory to God",
+          caption: "A multitude of heavenly angels praised God, singing glory in the highest!",
+          action: "travel",
+          direction: "down",
+          cta: "Continue ↓",
+          durationMs: 4000,
+          autoProceed: true,
+          layers: [
+            { id: "sky", file: "./nativity-sky-midnight.svg", l: 0, t: 0, w: 100, h: 100, z: 1, cover: true },
+            { id: "bloom", file: "./nativity-glow-heavenly.svg", l: 0, t: 6, w: 100, h: 62, z: 3 },
+            { id: "notes", file: "./nativity-music-notes.svg", l: 10, t: 16, w: 80, h: 19, z: 14, ambient: true },
+            { id: "t1", file: "./nativity-angel-trumpet.svg", l: 2, t: 25, w: 32, h: 20, z: 15, ambient: true },
+            { id: "t2", file: "./nativity-angel-trumpet.svg", l: 66, t: 25, w: 32, h: 20, z: 15, mirror: true, ambient: true },
+            { id: "angel", file: "./nativity-angel-announce.svg", l: 25, t: 23, w: 50, h: 31, z: 17, ambient: true },
+            { id: "hills", file: "./nativity-hills-panoramic.svg", l: -100, t: 4, w: 300, h: 96, z: 10 },
+          ],
+        },
+        {
+          id: "cross",
+          chapterIdx: 3,
+          title: "At the Cross",
+          caption: "Jesus died on the Cross, taking the penalty for our sins.",
+          action: "hold",
+          direction: "up",
+          cta: "Hold at the Cross (1.2s)",
+          durationMs: 3800,
+          autoProceed: false, // Hero Gospel moment — ALWAYS waits
+          layers: [
+            { id: "sky", file: "./nativity-sky-midnight.svg", l: 0, t: 0, w: 100, h: 100, z: 1, cover: true },
+            { id: "shadows", file: "./gospel-shadows-separation.svg", l: 0, t: 0, w: 100, h: 100, z: 8, cover: true },
+            { id: "cglow", file: "./gospel-glow-cross.svg", l: 0, t: 8, w: 100, h: 64, z: 12, opacity: 0.45 },
+            { id: "cross", file: "./gospel-cross-symbolic.svg", l: 22, t: 24, w: 56, h: 44, z: 16, ambient: true },
+            { id: "recip", file: "./gospel-recipient-modern.svg", l: 10, t: 50, w: 34, h: 27, z: 18 },
+            { id: "ridge", file: "./nativity-foreground-ridge.svg", l: -100, t: 69, w: 300, h: 31, z: 20 },
+          ],
+        },
+        {
+          id: "risen",
+          chapterIdx: 3,
+          title: "Roll the Stone Away",
+          caption: "On the third day, Jesus rose again. The tomb was empty!",
+          action: "roll",
+          direction: "right",
+          cta: "Roll the Stone →",
+          durationMs: 3800,
+          autoProceed: false, // Hero Gospel moment — ALWAYS waits
+          layers: [
+            { id: "sunrise", file: "./gospel-sunrise-glow.svg", l: 0, t: 0, w: 100, h: 100, z: 1, cover: true, opacity: 0.35 },
+            { id: "hills", file: "./nativity-hills-panoramic.svg", l: -100, t: 0, w: 300, h: 100, z: 6 },
+            { id: "tomb", file: "./gospel-tomb-entrance.svg", l: 12, t: 33, w: 76, h: 39, z: 12 },
+            { id: "stone", file: "./gospel-tomb-stone.svg", l: 33, t: 48, w: 34, h: 20, z: 16, ambient: true },
+            { id: "women", file: "./gospel-women-tomb.svg", l: 2, t: 47, w: 42, h: 26, z: 18 },
+            { id: "ridge", file: "./nativity-foreground-ridge.svg", l: -100, t: 69, w: 300, h: 31, z: 20 },
+          ],
+        },
+        {
+          id: "receive",
+          chapterIdx: 3,
+          title: "Receive the Gift",
+          caption: "God offers eternal life to everyone who puts their trust in Jesus.",
+          action: "tap",
+          direction: "up",
+          cta: "Tap to Open Your Hands ✦",
+          durationMs: 3800,
+          autoProceed: false, // Hero Gospel moment — ALWAYS waits
+          layers: [
+            { id: "sunrise", file: "./gospel-sunrise-glow.svg", l: 0, t: 0, w: 100, h: 100, z: 1, cover: true },
+            { id: "water", file: "./gospel-water-reflections.svg", l: 0, t: 58, w: 100, h: 32, z: 8 },
+            { id: "hands", file: "./gospel-hands-receive.svg", l: 12, t: 28, w: 76, h: 36, z: 16, ambient: true },
+          ],
+        },
+        {
+          id: "prayer",
+          chapterIdx: 4,
+          title: "Prayer of Salvation",
+          caption: "Lord Jesus, thank You for coming for me. I receive Your gift of eternal life. Amen.",
+          action: "amen",
+          direction: "up",
+          cta: "Amen, I Prayed This ✓",
+          durationMs: 4200,
+          autoProceed: false, // Explicit Amen gate ONLY
+          layers: [
+            { id: "emerald", file: "./closing-emerald-glow.svg", l: 0, t: 0, w: 100, h: 100, z: 1, cover: true },
+            { id: "gift", file: "./closing-gift-ribbon.svg", l: 20, t: 26, w: 60, h: 34, z: 14, ambient: true },
+          ],
+        },
+      ];
+
+      const deviceShell = document.getElementById("deviceShell");
+      const viewport = document.getElementById("storyViewport");
+      const artStage = document.getElementById("artStage");
+      const canvas = document.getElementById("stardustCanvas");
+      const ctx = canvas.getContext("2d");
+      const shotTitle = document.getElementById("shotTitle");
+      const karaokeCaption = document.getElementById("karaokeCaption");
+      const actionPill = document.getElementById("actionPill");
+      const autoHintNote = document.getElementById("autoHintNote");
+      const ghostHint = document.getElementById("ghostHint");
+      const crossHoldRing = document.getElementById("crossHoldRing");
+      const crossHoldArc = document.getElementById("crossHoldArc");
+      const constellationFill = document.getElementById("constellationFill");
+      const constellationStars = document.getElementById("constellationStars");
+      const constellationLabels = document.getElementById("constellationLabels");
+      const overflowBadge = document.getElementById("overflowBadge");
+
+      let currentIdx = 0;
+      let spoken = false;
+      let escalated = false;
+      let voiceTimer = null;
+      let voiceStart = 0;
+      let idleStart = 0;
+      let holdProgress = 0;
+      let holding = false;
+      let dragState = null;
+      let rollProgress = 0;
+      let layerEls = new Map();
+
+      function haptic(pattern) {
+        if (navigator.vibrate) {
+          try { navigator.vibrate(pattern); } catch {}
+        }
+      }
+
+      /* Stardust Particle Engine */
+      const particles = [];
+      function resizeCanvas() {
+        const r = viewport.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.round(r.width));
+        canvas.height = Math.max(1, Math.round(r.height));
+        const overflow = Math.max(0, viewport.scrollHeight - viewport.clientHeight);
+        overflowBadge.textContent = `Strict Fit: ${overflow}px overflow`;
+        overflowBadge.classList.toggle("warn", overflow > 0);
+      }
+
+      function spawnParticles(x, y, count = 4, burst = false) {
+        for (let i = 0; i < count; i++) {
+          if (particles.length > 52) particles.shift();
+          const angle = burst ? (Math.PI * 2 * i) / count + Math.random() * 0.4 : Math.random() * Math.PI * 2;
+          const speed = burst ? 1.1 + Math.random() * 1.9 : 0.35 + Math.random() * 0.9;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (burst ? 0.3 : 0.5),
+            r: burst ? 2.2 + Math.random() * 2.2 : 1.5 + Math.random() * 2,
+            life: 1,
+            decay: burst ? 0.024 : 0.032,
+            gold: Math.random() > 0.35,
+          });
+        }
+      }
+
+      function renderParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life -= p.decay;
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.gold ? "#F59E0B" : "#FFFBEB";
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = "#F59E0B";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        requestAnimationFrame(renderParticles);
+      }
+
+      /* Top Constellation Thread */
+      function updateConstellation(chIdx) {
+        const pct = chIdx / 4;
+        constellationFill.style.strokeDashoffset = String(268 * (1 - pct));
+        const xs = [16, 83, 150, 217, 284];
+        constellationStars.innerHTML = xs
+          .map((x, i) => {
+            const active = i === chIdx;
+            const done = i < chIdx;
+            const fill = active ? "#FFFBEB" : done ? "#F59E0B" : "rgba(254,243,199,0.28)";
+            const r = active ? 5.5 : 3.6;
+            const halo = active ? `<circle cx="${x}" cy="14" r="10" fill="rgba(245,158,11,0.34)"/>` : "";
+            return `${halo}<circle cx="${x}" cy="14" r="${r}" fill="${fill}"/>`;
+          })
+          .join("");
+        Array.from(constellationLabels.children).forEach((el, i) => {
+          el.className = i === chIdx ? "active" : i < chIdx ? "done" : "";
+        });
+      }
+
+      /* Render Moment */
+      function loadMoment(idx) {
+        currentIdx = Math.max(0, Math.min(MOMENTS.length - 1, idx));
+        const m = MOMENTS[currentIdx];
+        spoken = false;
+        escalated = false;
+        holdProgress = 0;
+        holding = false;
+        rollProgress = 0;
+        idleStart = 0;
+
+        document.querySelectorAll("#shotGroup .wb-btn").forEach((b) => {
+          b.classList.toggle("active", Number(b.dataset.idx) === currentIdx);
+        });
+
+        updateConstellation(m.chapterIdx);
+        artStage.innerHTML = "";
+        layerEls.clear();
+
+        for (const l of m.layers) {
+          const el = document.createElement("div");
+          el.className = "art-layer" + (l.cover ? " cover" : "");
+          el.style.left = l.l + "%";
+          el.style.top = l.t + "%";
+          el.style.width = l.w + "%";
+          el.style.height = l.h + "%";
+          el.style.zIndex = String(l.z);
+          if (l.opacity !== undefined) el.style.opacity = String(l.opacity);
+          if (l.ambient) el.dataset.ambient = "true";
+          const img = document.createElement("img");
+          img.src = l.file;
+          img.alt = l.id;
+          if (l.mirror) img.className = "mirrored";
+          el.appendChild(img);
+          artStage.appendChild(el);
+          layerEls.set(l.id, el);
+        }
+
+        shotTitle.textContent = m.title;
+        const words = m.caption.split(" ");
+        karaokeCaption.innerHTML = words
+          .map((w, i) => `<span class="karaoke-word" data-w="${i}">${w}</span>`)
+          .join(" ");
+
+        crossHoldRing.classList.toggle("visible", m.action === "hold");
+        crossHoldArc.style.strokeDashoffset = "364.4";
+        ghostHint.className = "ghost-hint";
+        autoHintNote.textContent = "Tap the artwork while listening for ambient starlight sparkles";
+
+        setPillListening();
+        startVoiceSimulation(m.durationMs);
+        resizeCanvas();
+      }
+
+      function setPillListening() {
+        actionPill.className = "action-pill listening";
+        actionPill.innerHTML = `<span class="voice-wave"><span></span><span></span><span></span></span><span>Listening…</span>`;
+      }
+
+      function setPillReady(isEscalated = false) {
+        const m = MOMENTS[currentIdx];
+        if (m.action === "amen") {
+          actionPill.className = "action-pill salvation";
+          actionPill.textContent = m.cta;
+          autoHintNote.textContent = "Prayer gate · Only explicit Amen completes the journey";
+          return;
+        }
+        actionPill.className = "action-pill ready" + (isEscalated ? " escalated" : "");
+        actionPill.textContent = isEscalated ? `${m.cta} (or Tap Here)` : m.cta;
+        if (isEscalated) {
+          const dirClass =
+            m.action === "hold" || m.action === "tap"
+              ? "ghost-pulse"
+              : m.direction === "left"
+                ? "ghost-left"
+                : m.direction === "right"
+                  ? "ghost-right"
+                  : "ghost-down";
+          ghostHint.className = `ghost-hint visible ${dirClass}`;
+          autoHintNote.textContent = m.autoProceed
+            ? "Scenic travel shot · gently auto-continuing in ~8s if idle"
+            : "Hero Gospel moment · waits patiently for your interaction";
+        } else {
+          ghostHint.className = "ghost-hint";
+          autoHintNote.textContent = "Your turn to move the story";
+        }
+      }
+
+      function startVoiceSimulation(durationMs) {
+        clearInterval(voiceTimer);
+        voiceStart = performance.now();
+        const wordEls = Array.from(karaokeCaption.querySelectorAll(".karaoke-word"));
+
+        voiceTimer = setInterval(() => {
+          const m = MOMENTS[currentIdx];
+          if (!spoken) {
+            const p = Math.min(1, (performance.now() - voiceStart) / durationMs);
+            const activeIdx = Math.floor(p * wordEls.length);
+            wordEls.forEach((el, i) => {
+              el.classList.toggle("spoken", i < activeIdx);
+              el.classList.toggle("current", i === activeIdx && p < 1);
+            });
+            if (p >= 1) {
+              wordEls.forEach((el) => {
+                el.classList.add("spoken");
+                el.classList.remove("current");
+              });
+              spoken = true;
+              idleStart = performance.now();
+              setPillReady(false);
+            }
+          } else {
+            const idleSec = (performance.now() - idleStart) / 1000;
+            if (!escalated && idleSec >= 3.5) {
+              escalated = true;
+              setPillReady(true);
+            }
+            if (m.autoProceed && idleSec >= 12 && !dragState && !holding) {
+              advanceMoment();
+            }
+          }
+        }, 60);
+      }
+
+      function advanceMoment() {
+        const m = MOMENTS[currentIdx];
+        haptic([12, 30, 18]);
+        if (m.action === "amen") {
+          actionPill.textContent = "Celebration Unlocked! ✨ (Tap to Replay)";
+          autoHintNote.textContent = "Explicit Amen confirmed — Celebration & Personalize/Share screen";
+          spawnParticles(canvas.width * 0.5, canvas.height * 0.45, 22, true);
+          return;
+        }
+        loadMoment((currentIdx + 1) % MOMENTS.length);
+      }
+
+      /* Pointer / Touch Handling */
+      function getLocalXY(e) {
+        const r = viewport.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
+      }
+
+      function triggerAmbientDelight(x, y) {
+        spawnParticles(x, y, 8, true);
+        const ambientEls = Array.from(artStage.querySelectorAll("[data-ambient='true']"));
+        if (ambientEls.length) {
+          const target = ambientEls[Math.floor(Math.random() * ambientEls.length)];
+          target.classList.remove("ambient-pop");
+          void target.offsetWidth;
+          target.classList.add("ambient-pop");
+        }
+      }
+
+      viewport.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button")) return;
+        const { x, y } = getLocalXY(e);
+        const m = MOMENTS[currentIdx];
+
+        if (!spoken) {
+          triggerAmbientDelight(x, y);
+          return;
+        }
+
+        idleStart = performance.now();
+        viewport.setPointerCapture(e.pointerId);
+
+        if (m.action === "hold") {
+          holding = true;
+          const startHold = performance.now();
+          const tickHold = () => {
+            if (!holding) return;
+            holdProgress = Math.min(1, (performance.now() - startHold) / 1200);
+            crossHoldArc.style.strokeDashoffset = String(364.4 * (1 - holdProgress));
+            const shadows = layerEls.get("shadows");
+            const cglow = layerEls.get("cglow");
+            if (shadows) shadows.style.opacity = String(1 - holdProgress * 0.85);
+            if (cglow) cglow.style.opacity = String(0.45 + holdProgress * 0.55);
+            spawnParticles(canvas.width * 0.5, canvas.height * 0.39, 2, false);
+            if (holdProgress >= 1) {
+              holding = false;
+              advanceMoment();
+            } else {
+              requestAnimationFrame(tickHold);
+            }
+          };
+          requestAnimationFrame(tickHold);
+          return;
+        }
+
+        if (m.action === "tap") {
+          spawnParticles(x, y, 16, true);
+          advanceMoment();
+          return;
+        }
+
+        dragState = { id: e.pointerId, startX: x, startY: y, dx: 0, dy: 0 };
+      });
+
+      viewport.addEventListener("pointermove", (e) => {
+        const { x, y } = getLocalXY(e);
+        if (!dragState || dragState.id !== e.pointerId) return;
+        dragState.dx = x - dragState.startX;
+        dragState.dy = y - dragState.startY;
+        spawnParticles(x, y, 2, false);
+
+        const m = MOMENTS[currentIdx];
+        if (m.action === "roll") {
+          rollProgress = Math.max(0, Math.min(1, dragState.dx / 150));
+          const stone = layerEls.get("stone");
+          const sunrise = layerEls.get("sunrise");
+          if (stone) {
+            stone.style.transition = "none";
+            stone.style.transform = `translateX(${rollProgress * 125}px) rotate(${rollProgress * 220}deg)`;
+          }
+          if (sunrise) sunrise.style.opacity = String(0.35 + rollProgress * 0.65);
+        }
+      });
+
+      viewport.addEventListener("pointerup", (e) => {
+        const m = MOMENTS[currentIdx];
+        if (holding) {
+          holding = false;
+          if (holdProgress < 1) {
+            holdProgress = 0;
+            crossHoldArc.style.strokeDashoffset = "364.4";
+            const shadows = layerEls.get("shadows");
+            if (shadows) shadows.style.opacity = "1";
+          }
+          return;
+        }
+        if (!dragState || dragState.id !== e.pointerId) return;
+        const { dx, dy } = dragState;
+        dragState = null;
+
+        if (m.action === "roll") {
+          if (rollProgress >= 0.65) {
+            haptic(20);
+            advanceMoment();
+          } else {
+            const stone = layerEls.get("stone");
+            if (stone) {
+              stone.style.transition = "transform 0.35s ease";
+              stone.style.transform = "translateX(0) rotate(0deg)";
+            }
+          }
+          return;
+        }
+
+        const passed =
+          (m.direction === "down" && dy > 36) ||
+          (m.direction === "up" && dy < -36) ||
+          (m.direction === "left" && dx < -36) ||
+          (m.direction === "right" && dx > 36);
+        if (passed) advanceMoment();
+      });
+
+      actionPill.addEventListener("click", () => {
+        if (!spoken) return;
+        const m = MOMENTS[currentIdx];
+        if (m.action === "amen" && actionPill.textContent.includes("Replay")) {
+          loadMoment(0);
+          return;
+        }
+        advanceMoment();
+      });
+
+      /* Workbench Bar Controls */
+      document.getElementById("vpGroup").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-w]");
+        if (!btn) return;
+        document.querySelectorAll("#vpGroup .wb-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        deviceShell.style.width = btn.dataset.w + "px";
+        deviceShell.style.height = btn.dataset.h + "px";
+        setTimeout(resizeCanvas, 260);
+      });
+
+      document.getElementById("shotGroup").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-idx]");
+        if (!btn) return;
+        loadMoment(Number(btn.dataset.idx));
+      });
+
+      document.getElementById("btnReplayVoice").addEventListener("click", () => loadMoment(currentIdx));
+      document.getElementById("btnForceReady").addEventListener("click", () => {
+        const wordEls = karaokeCaption.querySelectorAll(".karaoke-word");
+        wordEls.forEach((el) => { el.classList.add("spoken"); el.classList.remove("current"); });
+        spoken = true;
+        escalated = false;
+        idleStart = performance.now();
+        setPillReady(false);
+      });
+      document.getElementById("btnForceIdle").addEventListener("click", () => {
+        const wordEls = karaokeCaption.querySelectorAll(".karaoke-word");
+        wordEls.forEach((el) => { el.classList.add("spoken"); el.classList.remove("current"); });
+        spoken = true;
+        escalated = true;
+        idleStart = performance.now() - 3600;
+        setPillReady(true);
+      });
+
+      window.addEventListener("resize", resizeCanvas);
+      loadMoment(0);
+      renderParticles();
+    </script>
+  </body>
+</html>
