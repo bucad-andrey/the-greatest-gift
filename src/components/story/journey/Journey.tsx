@@ -1,37 +1,60 @@
 "use client";
+
 import {
-  useState,
-  useRef,
-  useMemo,
+  Fragment,
+  useCallback,
   useEffect,
   useLayoutEffect,
-  useCallback,
+  useMemo,
+  useRef,
+  useState,
 } from "react";
 import { useReducedMotion } from "framer-motion";
 import {
-  ArrowUp,
   ArrowDown,
   ArrowLeft,
   ArrowRight,
-  Menu,
-  Pause,
-  Play,
-  Volume2,
-  VolumeX,
-  RotateCcw,
-  X,
+  ArrowUp,
   Hand,
-  Sun,
+  Sparkles,
   Star,
-  Heart,
 } from "lucide-react";
 import { audioManager } from "@/lib/audioManager";
+import {
+  canAutoProceed,
+  getConstellationStep,
+  getShotCta,
+  journey,
+} from "@/lib/journey";
 import type { StoryGift } from "@/lib/storyConfig";
-import { journey } from "@/lib/journey";
 import { GiftLanding } from "../GiftLanding";
 import { StoryPlayer } from "../StoryPlayer";
+import { ConstellationProgress } from "./ConstellationProgress";
 import { control } from "./control";
 import { Stage } from "./Stage";
+import {
+  StardustCanvas,
+  type StardustCanvasHandle,
+} from "./StardustCanvas";
+
+function isAmbientElementVisible(
+  el: Element,
+  boundary: HTMLElement | null,
+): boolean {
+  let cur: Element | null = el;
+  while (cur && cur !== boundary) {
+    if (cur instanceof HTMLElement || cur instanceof SVGElement) {
+      if (
+        cur.style.visibility === "hidden" ||
+        cur.style.opacity === "0"
+      ) {
+        return false;
+      }
+    }
+    cur = cur.parentElement;
+  }
+  return true;
+}
 
 export function Journey({
   gift,
@@ -43,75 +66,167 @@ export function Journey({
   const [opened, open] = useState(false);
   const [light, simplify] = useState(false);
   const [index, setIndex] = useState(0);
-  const [high, reach] = useState(0);
   const [ended, end] = useState(false);
   const [spoken, speak] = useState(false);
-  const [assist, auto] = useState(false);
-  const [help, hint] = useState(false);
-  const [paused, pause] = useState(false);
-  const [menu, show] = useState(false);
+  const [escalated, setEscalated] = useState(false);
+  const [voiceProgress, setVoiceProgress] = useState(0);
+  const [shotProgress, setShotProgress] = useState(0);
   const [muted, mute] = useState(false);
-  const [hidden, hide] = useState(false);
+  const [hidden, hide] = useState(
+    () =>
+      typeof document !== "undefined" && document.visibilityState === "hidden",
+  );
   const [replay, repeat] = useState(0);
+
   const reduced = !!useReducedMotion();
   const stage = useRef<HTMLDivElement>(null);
+  const stardustRef = useRef<StardustCanvasHandle>(null);
   const controller = useRef<ReturnType<typeof control> | null>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
+  const ambientTimersRef = useRef<Set<number>>(new Set());
+
   const shots = useMemo(
     () => journey(demo, !!gift?.senderName.trim()),
     [demo, gift],
   );
   const shot = shots[index];
-  const stopped = paused || menu || hidden;
-  const jump = useCallback(
-    (i: number) => {
-      setIndex(i);
-      reach((prev) => Math.max(prev, i));
-      end(false);
-      speak(false);
-      hint(false);
-      show(false);
-      repeat((t) => t + 1);
-      if (i >= shots.length) auto(false);
+  const stopped = hidden;
+  const prevStoppedRef = useRef(stopped);
+
+  const jump = useCallback((i: number) => {
+    setIndex(i);
+    end(false);
+    speak(false);
+    setEscalated(false);
+    setVoiceProgress(0);
+    setShotProgress(0);
+    repeat((t) => t + 1);
+  }, []);
+
+  const toStageCoords = useCallback((clientX: number, clientY: number) => {
+    const el = stage.current;
+    if (!el) return { x: clientX, y: clientY };
+    const rect = el.getBoundingClientRect();
+    return { x: clientX - rect.left, y: clientY - rect.top };
+  }, []);
+
+  const handleDragTrail = useCallback(
+    (clientX: number, clientY: number) => {
+      const { x, y } = toStageCoords(clientX, clientY);
+      stardustRef.current?.spawnTrail(x, y);
     },
-    [shots.length],
+    [toStageCoords],
   );
+
+  const triggerAmbientPop = useCallback(
+    (target: Element | null) => {
+      if (!target || reduced) return;
+      target.classList.remove("ambient-pop");
+      void target.getBoundingClientRect();
+      target.classList.add("ambient-pop");
+      const timerId = window.setTimeout(() => {
+        target.classList.remove("ambient-pop");
+        ambientTimersRef.current.delete(timerId);
+      }, 620);
+      ambientTimersRef.current.add(timerId);
+    },
+    [reduced],
+  );
+
+  const handleAmbientTap = useCallback(
+    (clientX: number, clientY: number) => {
+      const { x, y } = toStageCoords(clientX, clientY);
+      stardustRef.current?.spawnBurst(x, y, 10);
+
+      let target: Element | null = null;
+      if (typeof document !== "undefined") {
+        const hit = document.elementFromPoint(clientX, clientY);
+        const direct = hit?.closest("[data-ambient='true']") ?? null;
+        if (direct && isAmbientElementVisible(direct, stage.current)) {
+          target = direct;
+        } else if (stage.current) {
+          const candidates = stage.current.querySelectorAll(
+            "[data-ambient='true']",
+          );
+          let bestDist = Infinity;
+          candidates.forEach((candidate) => {
+            if (!isAmbientElementVisible(candidate, stage.current)) return;
+            const rect = candidate.getBoundingClientRect();
+            if (rect.width <= 0 || rect.height <= 0) return;
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const dist = Math.hypot(clientX - cx, clientY - cy);
+            if (dist < bestDist) {
+              bestDist = dist;
+              target = candidate;
+            }
+          });
+        }
+      }
+
+      triggerAmbientPop(target);
+    },
+    [toStageCoords, triggerAmbientPop],
+  );
+
   useEffect(() => {
-    const onChange = () => hide(document.hidden);
+    const timers = ambientTimersRef.current;
+    const onChange = () => hide(document.visibilityState === "hidden");
     document.addEventListener("visibilitychange", onChange);
     return () => {
       document.removeEventListener("visibilitychange", onChange);
+      for (const id of timers) window.clearTimeout(id);
+      timers.clear();
       audioManager.dispose();
       audioManager.setMuted(false);
     };
   }, []);
+
   useLayoutEffect(() => {
     if (!opened || !stage.current || !shot) return;
     end(false);
     speak(false);
+    setEscalated(false);
+    setVoiceProgress(0);
+    setShotProgress(0);
+
     const c = control(stage.current, shots, index, reduced, {
       progress: end,
       finished: () => jump(index + 1),
       ready: () => speak(true),
-      help: () => hint(true),
-      activity: () => hint(false),
+      help: () => setEscalated(true),
+      activity: () => setEscalated(false),
+      voiceProgress: setVoiceProgress,
+      shotProgress: setShotProgress,
+      escalateHint: setEscalated,
+      ambientTap: handleAmbientTap,
+      dragTrail: handleDragTrail,
     });
     controller.current = c;
+
     return () => {
       c.dispose();
       controller.current = null;
     };
-  }, [opened, index, reduced, replay, shot, shots, jump]);
-  useLayoutEffect(() => {
-    controller.current?.pause(stopped);
-    controller.current?.assist(assist);
-    if (menu) dialog.current?.showModal();
-    else dialog.current?.close();
-  }, [opened, index, replay, stopped, assist, menu, reduced]);
+  }, [
+    opened,
+    index,
+    reduced,
+    replay,
+    shot,
+    shots,
+    jump,
+    handleAmbientTap,
+    handleDragTrail,
+  ]);
 
-  const btn =
-    "grid size-12 place-items-center rounded-full bg-midnight/30 text-cream hover:bg-midnight/60 focus-visible:outline-2";
-  if (!shot && !demo)
+  useLayoutEffect(() => {
+    if (stopped !== prevStoppedRef.current || stopped) {
+      controller.current?.pause(stopped);
+      prevStoppedRef.current = stopped;
+    }
+  }, [opened, index, replay, stopped]);
+
+  if (!shot && !demo) {
     return (
       <StoryPlayer
         gift={gift}
@@ -119,29 +234,44 @@ export function Journey({
           muted,
           onRestart: (back, currentMute) => {
             mute(currentMute);
+            audioManager.setMuted(currentMute);
             jump(back ? shots.length - 1 : 0);
           },
         }}
       />
     );
+  }
+
   const Arrow = shot
     ? { up: ArrowUp, down: ArrowDown, left: ArrowLeft, right: ArrowRight }[
         shot.direction
       ]
-    : RotateCcw;
-  const label = !shot
-    ? "Replay"
-    : ended
-      ? spoken
-        ? "✦"
-        : "Listen…"
-      : shot.action === "hold"
-        ? "Hold the Cross or tap here"
-        : shot.action === "tap"
-          ? "Tap to receive"
-          : "Swipe " + shot.direction;
+    : ArrowUp;
+
+  const words = shot ? shot.caption.split(" ") : [];
+  const activeWordIndex =
+    spoken || voiceProgress >= 1
+      ? words.length
+      : voiceProgress > 0
+        ? Math.min(words.length - 1, Math.floor(voiceProgress * words.length))
+        : -1;
+
+  const guidanceNote = !shot
+    ? ""
+    : !spoken
+      ? "Tap anywhere for starlight sparkles while listening"
+      : escalated
+        ? canAutoProceed(shot)
+          ? "Swipe or tap the glowing pill — or wait gently to continue"
+          : "Take your time — this moment waits for you"
+        : shot.action === "hold"
+          ? "Press & hold the Cross (1.2s) or tap the glowing pill"
+          : shot.action === "tap"
+            ? "Tap the open hands or the glowing pill to receive"
+            : "";
+
   return (
-    <main className="relative mx-auto h-[100dvh] max-w-[480px] select-none overflow-hidden bg-navy text-cream">
+    <main className="relative mx-auto h-[100dvh] max-w-[480px] select-none overflow-hidden bg-midnight text-cream">
       {!opened ? (
         <GiftLanding
           gift={gift}
@@ -163,7 +293,11 @@ export function Journey({
         <div className="grid h-full place-content-center justify-items-center gap-6 bg-gradient-to-b from-navy to-midnight">
           <Star className="size-14 text-starlight" />
           <h1 className="font-serif text-3xl">The star still shines</h1>
-          <button className="min-h-12 underline" onClick={() => jump(0)}>
+          <button
+            type="button"
+            className="min-h-12 underline"
+            onClick={() => jump(0)}
+          >
             Replay the preview
           </button>
           <a className="min-h-12" href="?preview=journey">
@@ -180,124 +314,191 @@ export function Journey({
             className="absolute inset-0 cursor-grab touch-none active:cursor-grabbing"
           >
             <Stage gift={gift} light={light || reduced} />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050e20] via-transparent to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050e20] via-transparent to-transparent" />
           </div>
-          <header className="safe-top absolute inset-x-0 top-0 z-30 flex justify-between px-4">
-            <button
-              aria-label="Chapters"
-              className={btn}
-              onClick={() => show(true)}
-            >
-              <Menu size={21} />
-            </button>
-            <div className="flex gap-2">
-              <button
-                aria-label={muted ? "Unmute" : "Mute"}
-                className={btn}
-                onClick={() => {
-                  mute(!muted);
-                  audioManager.setMuted(!muted);
-                }}
-              >
-                {muted ? <VolumeX /> : <Volume2 size={20} />}
-              </button>
-              <button
-                aria-label={paused ? "Resume" : "Pause"}
-                className={btn}
-                onClick={() => pause(!paused)}
-              >
-                {paused ? <Play /> : <Pause size={19} />}
-              </button>
-            </div>
-          </header>
+
+          <StardustCanvas
+            ref={stardustRef}
+            reducedMotion={reduced}
+            isHidden={hidden}
+          />
+
+          <ConstellationProgress
+            activeStep={getConstellationStep(shot)}
+            reducedMotion={reduced}
+          />
+
           {shot.id === "sender" && (
-            <div className="pointer-events-none absolute inset-x-6 top-1/4 rounded-2xl bg-midnight/95 p-6 text-center">
+            <div className="pointer-events-none absolute inset-x-6 top-1/4 z-25 rounded-2xl bg-midnight/95 p-6 text-center shadow-xl">
               {gift?.photoUrl && (
                 <div
-                  className="mx-auto size-20 rounded-full bg-cover"
+                  className="mx-auto mb-3 size-20 rounded-full bg-cover bg-center ring-2 ring-starlight/60"
                   style={{ backgroundImage: `url("${gift.photoUrl}")` }}
                 />
               )}
               <h2 className="font-serif text-3xl">From {gift?.senderName}</h2>
-              <p>{gift?.shortNote}</p>
+              {gift?.shortNote && (
+                <p className="mt-2 text-sm text-cream/90">{gift.shortNote}</p>
+              )}
             </div>
           )}
-          <section className="safe-bottom pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 bg-gradient-to-t from-[#061022] via-[#08152b]/90 to-transparent px-6 pt-7 text-center">
-            <p className="text-[10px] font-semibold uppercase tracking-[.24em] text-[#ffd78d]">
+
+          {shot.action === "hold" && (
+            <div
+              data-testid="cross-hold-ring"
+              aria-hidden="true"
+              className={`pointer-events-none absolute top-[39%] left-1/2 z-28 size-[152px] -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300 ${
+                spoken || shotProgress > 0 ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              <svg viewBox="0 0 140 140" className="size-full">
+                <circle
+                  cx="70"
+                  cy="70"
+                  r="58"
+                  fill="none"
+                  stroke="rgba(254,243,199,0.22)"
+                  strokeWidth="5"
+                />
+                <circle
+                  cx="70"
+                  cy="70"
+                  r="58"
+                  fill="none"
+                  stroke="#F59E0B"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                  strokeDasharray={364.4}
+                  strokeDashoffset={
+                    364.4 * (1 - Math.max(0, Math.min(1, shotProgress)))
+                  }
+                  transform="rotate(-90 70 70)"
+                />
+              </svg>
+            </div>
+          )}
+
+          {shot.id === "receive" && (
+            <div
+              data-testid="receive-ripple"
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-0 z-28 flex items-center justify-center transition-opacity duration-500 ${
+                shotProgress > 0 ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              <div
+                className="size-56 rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.36)_0%,rgba(245,158,11,0.28)_48%,transparent_72%)]"
+                style={
+                  reduced
+                    ? undefined
+                    : {
+                        transform: `scale(${0.7 + Math.max(0, Math.min(1, shotProgress)) * 0.75})`,
+                        transition: "transform 0.35s ease-out",
+                      }
+                }
+              />
+            </div>
+          )}
+
+          {escalated && spoken && !ended && (
+            <div
+              data-testid="ghost-hint"
+              aria-hidden="true"
+              className={`ghost-hint pointer-events-none absolute top-[56%] left-1/2 z-30 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5 ${
+                reduced
+                  ? ""
+                  : shot.action === "hold" || shot.action === "tap"
+                    ? "ghost-pulse"
+                    : `ghost-${shot.direction}`
+              }`}
+            >
+              <div className="ghost-dot" />
+            </div>
+          )}
+
+          <section className="safe-bottom pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col items-center gap-2.5 bg-gradient-to-t from-[#060c1a]/95 via-[#081022]/75 to-transparent px-6 pt-8 text-center">
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-400">
               {shot.title}
             </p>
             <h1
+              data-testid="live-caption"
               aria-live="polite"
-              className="max-w-[36ch] text-balance font-serif text-[clamp(17px,2.6dvh,23px)] leading-snug"
+              className="max-w-[33ch] font-serif text-[clamp(17px,2.6dvh,23px)] leading-snug"
             >
-              {shot.caption}
+              {words.map((word, i) => {
+                const stateClass =
+                  spoken || voiceProgress >= 1 || i < activeWordIndex
+                    ? "karaoke-word spoken"
+                    : i === activeWordIndex
+                      ? "karaoke-word current"
+                      : "karaoke-word";
+                return (
+                  <Fragment key={`${shot.id}-w-${i}`}>
+                    <span className={stateClass}>{word}</span>
+                    {i < words.length - 1 ? " " : ""}
+                  </Fragment>
+                );
+              })}
             </h1>
+
             <button
-              className="pointer-events-auto flex min-h-12 items-center gap-2 rounded-full px-5 text-sm text-[#ffdf9b] hover:bg-white/10"
+              type="button"
+              data-testid="action-pill"
+              aria-disabled={!spoken || undefined}
               disabled={stopped || ended}
-              aria-label={ended ? label : "Advance " + shot.title}
-              onClick={() => controller.current?.move()}
+              aria-label={
+                !spoken
+                  ? "Listening to narration"
+                  : ended
+                    ? getShotCta(shot)
+                    : `Advance ${shot.title}`
+              }
+              onClick={(e) => {
+                e.stopPropagation();
+                if (!spoken) return;
+                controller.current?.move();
+              }}
+              className={`pointer-events-auto inline-flex min-h-12 items-center gap-2.5 rounded-full border px-5 py-2.5 text-[13px] font-semibold backdrop-blur-md transition-all duration-300 ${
+                !spoken
+                  ? "cursor-default border-starlight/30 bg-navy/80 text-cream/85"
+                  : escalated
+                    ? "cursor-pointer scale-[1.04] border-amber-200 bg-starlight/30 text-[#FFFBEB] shadow-[0_0_32px_rgba(245,158,11,0.58)]"
+                    : "cursor-pointer border-starlight/80 bg-starlight/20 text-[#FFFBEB] shadow-[0_0_24px_rgba(245,158,11,0.34)] hover:bg-starlight/30"
+              }`}
             >
-              {shot.action === "travel" || ended ? (
-                <Arrow size={19} />
+              {!spoken ? (
+                <>
+                  <span className="voice-wave" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                  <span>Listening…</span>
+                </>
               ) : (
-                <Hand size={19} />
+                <>
+                  {shot.action === "travel" ? (
+                    <Arrow size={18} aria-hidden="true" />
+                  ) : shot.action === "hold" ? (
+                    <Hand size={18} aria-hidden="true" />
+                  ) : (
+                    <Sparkles size={18} aria-hidden="true" />
+                  )}
+                  <span>
+                    {getShotCta(shot)}
+                    {escalated ? " (or Tap Here)" : ""}
+                  </span>
+                </>
               )}
-              {label}
             </button>
-            {(assist || help) && (
-              <button
-                className="pointer-events-auto min-h-12 underline"
-                onClick={() => {
-                  auto(!assist);
-                  hint(false);
-                }}
-              >
-                {assist ? "Stop assisted playback" : "Watch the story for me"}
-              </button>
-            )}
-          </section>
-          <dialog
-            ref={dialog}
-            onCancel={() => show(false)}
-            className="m-auto max-h-[80dvh] w-[min(90%,390px)] rounded-3xl border border-cream/20 bg-navy p-5 text-cream backdrop:bg-midnight/75"
-          >
-            <div className="flex items-center justify-between">
-              <h2 className="font-serif text-2xl">Your journey</h2>
-              <button
-                className={btn}
-                aria-label="Close"
-                onClick={() => show(false)}
-              >
-                <X />
-              </button>
-            </div>
-            <button
-              className="flex min-h-12 items-center gap-3"
-              onClick={() => jump(index)}
+
+            <p
+              data-testid="idle-note"
+              className="min-h-4 text-[11px] text-cream/65"
             >
-              <RotateCcw size={18} />
-              Replay this moment
-            </button>
-            {shots.slice(0, high + 1).map((s, i) => {
-              const Icon =
-                s.chapterId < 4 ? Star : s.chapterId === 6 ? Sun : Heart;
-              return (
-                <button
-                  className="flex min-h-12 w-full items-center gap-3 border-t border-cream/10 text-left"
-                  aria-current={i === index ? "step" : undefined}
-                  key={s.id}
-                  onClick={() => {
-                    auto(false);
-                    jump(i);
-                  }}
-                >
-                  <Icon className="text-starlight" size={17} />
-                  {s.title}
-                </button>
-              );
-            })}
-          </dialog>
+              {guidanceNote}
+            </p>
+          </section>
         </>
       )}
     </main>

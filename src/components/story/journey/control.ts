@@ -1,6 +1,7 @@
 import { gsap } from "gsap";
 import { audioManager, JOY_TO_THE_WORLD_PATH } from "@/lib/audioManager";
 import {
+  canAutoProceed,
   canLeave,
   lockAxis,
   travel,
@@ -9,12 +10,32 @@ import {
 } from "@/lib/journey";
 import { buildTimeline } from "./timeline";
 
-interface Events {
+export interface ControlEvents {
   progress: (ended: boolean) => void;
   finished: () => void;
   ready: () => void;
   help: () => void;
   activity: () => void;
+  voiceProgress?: (progress: number) => void;
+  shotProgress?: (progress: number) => void;
+  escalateHint?: (visible: boolean) => void;
+  ambientTap?: (clientX: number, clientY: number) => void;
+  dragTrail?: (clientX: number, clientY: number) => void;
+}
+
+function triggerHaptic(pattern: number | number[], reduced: boolean) {
+  if (
+    reduced ||
+    typeof navigator === "undefined" ||
+    typeof navigator.vibrate !== "function"
+  ) {
+    return;
+  }
+  try {
+    navigator.vibrate(pattern);
+  } catch {
+    // Ignore restricted vibration environments
+  }
 }
 
 export function control(
@@ -22,7 +43,7 @@ export function control(
   shots: StorySequence[],
   index: number,
   reduced: boolean,
-  events: Events,
+  events: ControlEvents,
 ) {
   const shot = shots[index];
   const timeline = buildTimeline(surface, shots, index);
@@ -32,7 +53,9 @@ export function control(
     leaving = false,
     narrated = false,
     chimed = false,
-    assisted = false;
+    assisted = false,
+    escalated = false,
+    hapticked = false;
   let tween: gsap.core.Tween | undefined;
   let pointer:
     | {
@@ -52,15 +75,41 @@ export function control(
     failed = false;
   let last = performance.now();
   const fallback = Math.max(3000, shot.caption.split(" ").length * 400);
+  function fireHeroHaptic() {
+    if (hapticked) return;
+    hapticked = true;
+    if (shot.id === "cross") triggerHaptic([12, 40, 20], reduced);
+    else if (shot.id === "risen") triggerHaptic(18, reduced);
+    else if (shot.id === "receive") triggerHaptic([10, 30, 15], reduced);
+  }
+  function startHoldTween() {
+    if (tween?.isActive()) return;
+    tween = gsap.to(clock, {
+      p: 1,
+      duration: 1.2,
+      ease: "none",
+      onUpdate: reduced ? undefined : render,
+      onComplete: () => {
+        clock.p = 1;
+        render();
+        land();
+      },
+    });
+  }
   function render() {
     timeline.progress(reduced ? Number(clock.p === 1) : clock.p);
+    events.shotProgress?.(clock.p);
   }
   function land() {
     idle = 0;
     events.progress(clock.p === 1);
+    events.shotProgress?.(clock.p);
     if (clock.p === 1 && shot.id === "choir" && !chimed) {
       chimed = true;
       audioManager.playChime(JOY_TO_THE_WORLD_PATH);
+    }
+    if (clock.p === 1 && narrated) {
+      fireHeroHaptic();
     }
   }
   function go(p: number, duration = 0.34) {
@@ -85,6 +134,8 @@ export function control(
   }
   function activity() {
     idle = 0;
+    escalated = false;
+    events.escalateHint?.(false);
     events.activity();
   }
   function miss() {
@@ -116,21 +167,15 @@ export function control(
       start: clock.p,
       time: e.timeStamp,
     };
-    if (shot.action === "hold" && clock.p < 1) {
-      tween = gsap.to(clock, {
-        p: 1,
-        duration: 1.2,
-        ease: "none",
-        onUpdate: reduced ? undefined : render,
-        onComplete: () => {
-          render();
-          land();
-        },
-      });
+    if (narrated && shot.action === "hold" && clock.p < 1) {
+      startHoldTween();
     }
   }
-  function drag(e: PointerEvent) {
+  function drag(e: PointerEvent, emitTrail = false) {
     if (!pointer || pointer.id !== e.pointerId || stopped) return;
+    if (emitTrail) {
+      events.dragTrail?.(e.clientX, e.clientY);
+    }
     const dx = e.clientX - pointer.x;
     const dy = e.clientY - pointer.y;
     if (shot.action === "hold" && clock.p < 1 && Math.hypot(dx, dy) >= 16) {
@@ -151,24 +196,31 @@ export function control(
     );
     if (!reduced) render();
   }
+  function onPointerMove(e: PointerEvent) {
+    drag(e, true);
+  }
   function up(e: PointerEvent) {
     if (!pointer || pointer.id !== e.pointerId) return;
-    drag(e);
+    drag(e, false);
     if (!pointer) return;
     const downPoint = pointer;
     const start = pointer.start;
     const axis = pointer.axis;
     pointer = undefined;
+    const moved = Math.hypot(e.clientX - downPoint.x, e.clientY - downPoint.y);
+    if (!narrated) {
+      if (moved < 8 || shot.action === "tap" || shot.action === "hold") {
+        events.ambientTap?.(e.clientX, e.clientY);
+        return;
+      }
+    }
     if (shot.action === "tap" || (start === 1 && shot.action === "hold")) {
-      if (Math.hypot(e.clientX - downPoint.x, e.clientY - downPoint.y) < 8)
-        move();
+      if (moved < 8) move();
       return;
     }
     if (shot.action === "hold") {
       if (clock.p < 1) {
-        const tap =
-          e.timeStamp - downPoint.time < 230 &&
-          Math.hypot(e.clientX - downPoint.x, e.clientY - downPoint.y) < 8;
+        const tap = e.timeStamp - downPoint.time < 230 && moved < 8;
         go(tap ? 1 : start);
       }
       return;
@@ -182,8 +234,11 @@ export function control(
       lockAxis(e.clientX - downPoint.x, e.clientY - downPoint.y) === axis;
     const end =
       aligned && Math.abs(forward) >= 36 ? Number(forward > 0) : start;
-    if (end === start) miss();
-    else failures = 0;
+    if (end === start) {
+      if (narrated) miss();
+    } else {
+      failures = 0;
+    }
     go(
       end,
       end === start ? 0.24 : Math.max(0.35, 1.35 * Math.abs(end - clock.p)),
@@ -201,7 +256,14 @@ export function control(
     events.progress(start === 1);
   }
   function wheel(e: WheelEvent) {
-    if (e.ctrlKey || stopped || pointer || shot.action !== "travel") return;
+    if (
+      e.ctrlKey ||
+      stopped ||
+      !narrated ||
+      pointer ||
+      shot.action !== "travel"
+    )
+      return;
     e.preventDefault();
     const now = performance.now();
     if (now - lastWheel > 190) wheelSum = 0;
@@ -221,7 +283,15 @@ export function control(
     if (Math.abs(wheelSum) >= 36) move(Math.sign(wheelSum));
   }
   function key(e: KeyboardEvent) {
-    if (e.repeat || e.ctrlKey || e.altKey || e.metaKey || stopped) return;
+    if (
+      e.repeat ||
+      e.ctrlKey ||
+      e.altKey ||
+      e.metaKey ||
+      stopped ||
+      !narrated
+    )
+      return;
     if (
       e.target instanceof Element &&
       e.target.closest("button,a,input,textarea,select")
@@ -241,7 +311,15 @@ export function control(
   function ready() {
     if (narrated) return;
     narrated = true;
+    idle = 0;
+    escalated = false;
+    events.voiceProgress?.(1);
     events.ready();
+    if (clock.p === 1) {
+      fireHeroHaptic();
+    } else if (pointer && shot.action === "hold" && clock.p < 1 && !stopped) {
+      startHoldTween();
+    }
   }
   audioManager.playMoment(shot.narrationId, shots[index + 1]?.narrationId, {
     onEnd: ready,
@@ -255,12 +333,18 @@ export function control(
     last = now;
     if (stopped || document.hidden || leaving) return;
     elapsed += dt;
-    if (
-      !narrated &&
-      elapsed >= (failed ? fallback : Math.max(12000, fallback * 2))
-    ) {
-      audioManager.swellBgm();
-      ready();
+    if (!narrated) {
+      const durMs = audioManager.getVoiceDurationMs();
+      const posMs = audioManager.getVoicePositionMs();
+      const p =
+        durMs > 0 && posMs > 0 && !failed
+          ? Math.max(0, Math.min(1, posMs / durMs))
+          : Math.min(0.99, elapsed / (durMs > 0 ? durMs : fallback));
+      events.voiceProgress?.(p);
+      if (elapsed >= (failed ? fallback : Math.max(12000, fallback * 2))) {
+        audioManager.swellBgm();
+        ready();
+      }
     }
     if (pointer || tween?.isActive()) return;
     idle += dt;
@@ -268,14 +352,21 @@ export function control(
     if (canLeave(clock.p, narrated, 1) && idle >= (chimed ? 1500 : 450)) {
       leaving = true;
       events.finished();
-    } else if (assisted && idle > 1050 && clock.p < 1) move();
-    else if (!assisted && idle > 8000) {
-      events.help();
-      idle = 0;
+    } else if (assisted && idle > 1050 && clock.p < 1) {
+      move();
+    } else if (!assisted && narrated && clock.p < 1) {
+      if (idle >= 3500 && !escalated) {
+        escalated = true;
+        events.escalateHint?.(true);
+        events.help();
+      }
+      if (idle >= 12000 && canAutoProceed(shot)) {
+        move(1);
+      }
     }
-  }, 100);
+  }, 60);
   surface.addEventListener("pointerdown", down);
-  surface.addEventListener("pointermove", drag);
+  surface.addEventListener("pointermove", onPointerMove);
   surface.addEventListener("pointerup", up);
   surface.addEventListener("pointercancel", cancel);
   surface.addEventListener("lostpointercapture", cancel);
@@ -306,7 +397,7 @@ export function control(
       tween?.kill();
       timeline.kill();
       surface.removeEventListener("pointerdown", down);
-      surface.removeEventListener("pointermove", drag);
+      surface.removeEventListener("pointermove", onPointerMove);
       surface.removeEventListener("pointerup", up);
       surface.removeEventListener("pointercancel", cancel);
       surface.removeEventListener("lostpointercapture", cancel);

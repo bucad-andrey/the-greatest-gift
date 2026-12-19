@@ -22,6 +22,7 @@ const SCENE_AUDIO_PATHS: Readonly<Record<StorySceneId, string>> = {
 export interface PlaySceneCallbacks {
   onEnd?: () => void;
   onLoadError?: (error?: unknown) => void;
+  onProgress?: (progress: number) => void;
 }
 
 export interface AudioManagerOptions {
@@ -48,6 +49,7 @@ export class AudioManager {
   private muted = false;
   private paused = false;
   private voEnded = false;
+  private voFailed = false;
   private playToken = 0;
 
   private readonly createHowl: (options: HowlOptions) => Howl;
@@ -311,13 +313,19 @@ export class AudioManager {
     if (id === "choir" || next === "choir") this.preloadJoyChime();
     this.currentVoHowl = clip;
     this.voEnded = false;
+    this.voFailed = false;
     this.setBgmVolume(BGM_DUCK_VOLUME);
     const finish = (failed: boolean) => {
       if (this.playToken !== token || this.voEnded) return;
       this.voEnded = true;
+      this.voFailed = failed;
       this.setBgmVolume(BGM_BASE_VOLUME);
-      if (failed) callbacks.onLoadError?.();
-      else callbacks.onEnd?.();
+      if (failed) {
+        callbacks.onLoadError?.();
+      } else {
+        callbacks.onProgress?.(1);
+        callbacks.onEnd?.();
+      }
     };
     clip.off().once("end", () => finish(false))
       .once("loaderror", () => finish(true))
@@ -338,6 +346,7 @@ export class AudioManager {
     this.currentSceneId = sceneId;
     this.currentCallbacks = callbacks ?? {};
     this.voEnded = false;
+    this.voFailed = false;
     this.hasUnlocked = true;
 
     if (sceneId === 3 && this.hasUnlocked) {
@@ -348,6 +357,7 @@ export class AudioManager {
 
     const audioPath = this.getAudioPath(sceneId);
     if (!audioPath) {
+      this.voFailed = true;
       this.voEnded = true;
       callbacks?.onLoadError?.(
         new Error(`Missing audio path for scene ${sceneId}`),
@@ -384,6 +394,7 @@ export class AudioManager {
       if (this.currentVoHowl === howl) {
         this.currentVoHowl = null;
       }
+      this.voFailed = true;
       this.voEnded = true;
       callbacks?.onLoadError?.(error);
     };
@@ -409,6 +420,7 @@ export class AudioManager {
       .on("end", () => {
         if (token !== this.playToken) return;
         this.voEnded = true;
+        callbacks?.onProgress?.(1);
         callbacks?.onEnd?.();
       })
       .on("loaderror", handleError)
@@ -546,12 +558,25 @@ export class AudioManager {
     return 0;
   }
 
+  getVoiceProgress(): number {
+    if (!this.isBrowser() || !this.currentVoHowl) return 0;
+    if (this.voFailed) return 0;
+    if (this.voEnded) return 1;
+    const pos = this.getVoicePositionMs();
+    const dur = this.getVoiceDurationMs();
+    if (dur > 0) {
+      return Math.max(0, Math.min(1, pos / dur));
+    }
+    return 0;
+  }
+
   stopVoice(): void {
     if (!this.isBrowser()) return;
     this.playToken += 1;
     this.stopCurrentVoInternal();
     this.stopChimes();
     this.voEnded = true;
+    this.voFailed = false;
   }
 
   swellBgm(): void {
@@ -607,6 +632,7 @@ export class AudioManager {
     this.paused = false;
     this.currentSceneId = null;
     this.voEnded = false;
+    this.voFailed = false;
   }
 }
 

@@ -242,3 +242,43 @@ export function canLeave(
 ) {
   return progress === 1 && narrated && direction > 0;
 }
+
+const MAGI_SHOT_IDS = new Set(["time", "caravan", "gifts", "light"]);
+
+const DIRECTION_ARROWS: Readonly<Record<Direction, string>> = {
+  up: "↑",
+  down: "↓",
+  left: "←",
+  right: "→",
+};
+
+const SHOT_CTA_OVERRIDES: Readonly<Record<string, string>> = {
+  letter: "Follow the Star ↑",
+  sender: "Follow the Star ↑",
+  star: "Follow the Star ↓",
+  caravan: "Guide the Caravan ←",
+  cross: "Hold at the Cross (1.2s)",
+  risen: "Roll the Stone →",
+  receive: "Tap to Open Your Hands ✦",
+};
+
+export function canAutoProceed(shot: StorySequence): boolean {
+  return shot.action === "travel" && shot.id !== "risen";
+}
+
+export function getConstellationStep(shot: StorySequence): number {
+  if (shot.chapterId <= 2) return 0;
+  if (shot.chapterId === 3) {
+    return MAGI_SHOT_IDS.has(shot.id) ? 2 : 1;
+  }
+  if (shot.chapterId <= 7) return 3;
+  return 4;
+}
+
+export function getShotCta(shot: StorySequence): string {
+  const override = SHOT_CTA_OVERRIDES[shot.id];
+  if (override) return override;
+  if (shot.action === "hold") return "Hold to Continue";
+  if (shot.action === "tap") return "Tap to Continue";
+  return `${shot.title} ${DIRECTION_ARROWS[shot.direction]}`;
+}

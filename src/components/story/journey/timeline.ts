@@ -7,9 +7,12 @@ const tracks: Record<string, Record<string, [number, number]>> = {
   caravan: { town: [0.24, 0.76], caravan: [0, 0.93] },
   choir: { angel: [0, 0.62], choir: [0.28, 0.72], dawn: [0.4, 0.6] },
   birth: { family: [0, 0.6], newborn: [0.22, 0.78] },
-  risen: { dawn: [0.18, 0.82] },
+  risen: { dawn: [0.18, 0.82], sunrise: [0.18, 0.82] },
   gifts: { caravan: [0, 0.5], house: [0.23, 0.5], gifts: [0.5, 0.5] },
+  cross: { "cross-glow": [0, 1], shadow: [0, 1] },
+  receive: { "emerald-glow": [0.2, 0.8] },
 };
+
 function pose(layer: string, id: string, pan: number): Pose {
   const heaven = id === "star" || id === "time";
   const dawn = ["light", "risen", "life", "receive"].includes(id);
@@ -17,6 +20,24 @@ function pose(layer: string, id: string, pan: number): Pose {
   switch (layer) {
     case "sky":
       return [pan * 0.07, heaven ? 105 : 0, 1];
+    case "constellations":
+      return [
+        pan * 0.12,
+        heaven ? 60 : 0,
+        ["star", "time", "angel", "choir"].includes(id) ? 1 : 0,
+      ];
+    case "twilight":
+      return [pan * 0.08, 0, ["time", "gifts", "light"].includes(id) ? 1 : 0];
+    case "heavenly":
+      return [0, 0, ["angel", "choir"].includes(id) ? 1 : 0];
+    case "starlight":
+      return [
+        0,
+        0,
+        ["star", "angel", "choir", "caravan", "light"].includes(id) ? 1 : 0,
+      ];
+    case "sunrise":
+      return [0, 0, ["risen", "life", "receive"].includes(id) ? 1 : 0];
     case "star":
       return [
         0,
@@ -73,6 +94,8 @@ function pose(layer: string, id: string, pan: number): Pose {
         id === "stable" ? 25 : 0,
         ["stable", "birth", "shepherds"].includes(id) ? 1 : 0,
       ];
+    case "travel-arrival":
+      return [0, 0, id === "stable" ? 1 : 0];
     case "road":
       return [
         id === "village" ? 342 : id === "journey" ? 0 : -340,
@@ -85,6 +108,8 @@ function pose(layer: string, id: string, pan: number): Pose {
         0,
         ["fields", "angel", "choir", "shepherds"].includes(id) ? 1 : 0,
       ];
+    case "magi-walk":
+      return [id === "time" ? 0 : -240, 0, id === "time" ? 1 : 0];
     case "caravan":
       return [
         id === "caravan" ? 0 : id === "gifts" ? -420 : 391,
@@ -111,12 +136,16 @@ function pose(layer: string, id: string, pan: number): Pose {
       return [0, id === "gifts" ? 0 : -70, id === "gifts" ? 1 : 0];
     case "people":
       return [id === "light" ? 390 : 0, 0, id === "ministry" ? 1 : 0];
-    case "shadow":
+    case "recipient":
       return [
         0,
         0,
-        id === "sin" || id === "reason" ? 1 : id === "cross" ? 0.35 : 0,
+        ["sin", "reason", "cross", "life", "receive"].includes(id) ? 1 : 0,
       ];
+    case "shadow":
+      return [0, 0, id === "sin" || id === "reason" ? 1 : 0];
+    case "cross-glow":
+      return [0, 0, id === "cross" ? 1 : id === "reason" ? 0.35 : 0];
     case "cross":
       return [
         0,
@@ -141,10 +170,13 @@ function pose(layer: string, id: string, pan: number): Pose {
         id === "life" ? 103 : 0,
         ["life", "receive"].includes(id) ? 1 : 0,
       ];
+    case "emerald-glow":
+      return [0, 0, id === "receive" ? 1 : 0];
     default:
       return hidden;
   }
 }
+
 export function buildTimeline(
   stage: HTMLElement,
   shots: StorySequence[],
