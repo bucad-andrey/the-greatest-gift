@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { BookOpen, RotateCcw, Share2, Sparkles } from "lucide-react";
 
@@ -16,8 +16,16 @@ export function CelebrationScreen({
   const [sharedLink, setSharedLink] = useState("");
   const [feedback, setFeedback] = useState("");
 
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+  }, []);
+
+  const publicGiftLink = () => new URL("/", window.location.origin).href;
+
   async function shareGift() {
-    const url = new URL("/", window.location.origin).href;
+    const url = publicGiftLink();
     const gift = {
       title: "The Greatest Gift",
       text: "A Christmas story about the greatest gift.",
@@ -33,6 +41,12 @@ export function CelebrationScreen({
           return;
       }
     }
+    await copyGiftLink();
+  }
+
+  async function copyGiftLink() {
+    const url = publicGiftLink();
+    setSharedLink("");
     try {
       await navigator.clipboard.writeText(url);
       setFeedback("Gift link copied.");
@@ -73,7 +87,12 @@ export function CelebrationScreen({
             <Sparkles className="size-7 text-starlight" />
           </div>
         </div>
-        <h2 id="celebration-title" className="font-serif text-3xl text-cream">
+        <h2
+          id="celebration-title"
+          ref={heading}
+          tabIndex={-1}
+          className="font-serif text-3xl text-cream"
+        >
           Heaven rejoices with you
         </h2>
         <p className="text-sm leading-relaxed text-cream/85">
@@ -118,6 +137,16 @@ export function CelebrationScreen({
         >
           <Share2 size={16} aria-hidden="true" className="shrink-0" />
           Send This Gift to Someone You Love
+        </button>
+        <button
+          type="button"
+          onClick={(event) => {
+            event.stopPropagation();
+            void copyGiftLink();
+          }}
+          className="min-h-12 rounded-full px-4 text-sm text-cream underline hover:bg-cream/10"
+        >
+          Copy Link
         </button>
         {sharedLink && (
           <input
