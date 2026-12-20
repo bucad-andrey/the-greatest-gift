@@ -224,7 +224,36 @@ export function GiftLanding({ gift, onOpen }: GiftLandingProps) {
                     strokeOpacity="0.2"
                     strokeWidth="0.85"
                   />
+                  {/* Top Flap Greeting */}
+                  <text
+                    x="130"
+                    y="45"
+                    textAnchor="middle"
+                    fill="#FEF3C7"
+                    fontFamily="Georgia, serif"
+                    fontSize="13"
+                    fontWeight="600"
+                    letterSpacing="0.06em"
+                  >
+                    Merry Christmas
+                  </text>
                 </motion.g>
+
+                {/* Bottom Flap Sender Name */}
+                {hasSender && (
+                  <text
+                    x="130"
+                    y="148"
+                    textAnchor="middle"
+                    fill="#FDE68A"
+                    fontFamily="Georgia, serif"
+                    fontSize="12.5"
+                    fontWeight="500"
+                    letterSpacing="0.04em"
+                  >
+                    From {senderName}
+                  </text>
+                )}
 
                 {/* Animated Golden Shimmer Sweep */}
                 {!shouldReduceMotion && (

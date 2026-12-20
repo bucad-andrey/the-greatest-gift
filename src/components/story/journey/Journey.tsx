@@ -311,9 +311,18 @@ export function Journey({
             data-shot={shot.id}
             aria-label={shot.title}
             role="group"
-            className="absolute inset-0 cursor-grab touch-none active:cursor-grabbing"
+            style={{ WebkitTouchCallout: "none", WebkitUserSelect: "none" }}
+            onContextMenu={(e) => e.preventDefault()}
+            className="absolute inset-0 cursor-grab select-none touch-none active:cursor-grabbing"
           >
             <Stage gift={gift} light={light || reduced} />
+            <div
+              data-testid="gesture-overlay"
+              aria-hidden="true"
+              style={{ WebkitTouchCallout: "none", WebkitUserSelect: "none" }}
+              onContextMenu={(e) => e.preventDefault()}
+              className="absolute inset-0 z-20 select-none touch-none bg-transparent"
+            />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050e20] via-transparent to-transparent" />
           </div>
 

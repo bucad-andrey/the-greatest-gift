@@ -76,12 +76,14 @@ function pose(layer: string, id: string, pan: number): Pose {
         id === "opening"
           ? 0
           : id === "letter"
-            ? -38
+            ? -24
             : id === "sender"
-              ? 74
-              : 440,
+              ? -24
+              : -620,
         ["opening", "letter", "sender"].includes(id) ? 1 : 0,
       ];
+    case "shepherds-manger":
+      return [0, 0, id === "shepherds" ? 1 : 0];
     case "newborn":
       return [
         0,
@@ -104,9 +106,9 @@ function pose(layer: string, id: string, pan: number): Pose {
       ];
     case "sheep":
       return [
-        id === "birth" ? -360 : id === "shepherds" ? 88 : 0,
+        id === "birth" ? -360 : 0,
         0,
-        ["fields", "angel", "choir", "shepherds"].includes(id) ? 1 : 0,
+        ["fields", "angel", "choir"].includes(id) ? 1 : 0,
       ];
     case "magi-walk":
       return [id === "time" ? 0 : -240, 0, id === "time" ? 1 : 0];
@@ -212,8 +214,8 @@ export function buildTimeline(
     const render = () => {
       el.style.transform = "translate(" + state.x + "px," + state.y + "px)";
       if (name === "stone") {
-        el.style.transformOrigin = "196px 475px";
-        const roll = after === "risen" || before === "risen" ? state.x / 92 : 0;
+        el.style.transformOrigin = "210px 510px";
+        const roll = after === "risen" || before === "risen" ? state.x / 88 : 0;
         el.style.transform += " rotate(" + roll + "rad)";
       }
       el.style.opacity = String(state.opacity);

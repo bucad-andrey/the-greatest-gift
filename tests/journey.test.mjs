@@ -996,10 +996,10 @@ test("Stage wires all 55 manifest SVGs with inner data-ambient hooks and centere
   assert.equal(/data-layer="[^"]+"[^>]*data-ambient="true"/.test(stageSrc), false);
   assert.ok(stageSrc.includes('data-ambient="true"'));
 
-  // Tomb stone geometric center: x=120, y=399, width=152, height=152 -> (196, 475).
+  // Tomb stone geometric center: x=122, y=422, width=176, height=176 -> (210, 510).
   assert.match(
     stageSrc,
-    /gospel-tomb-stone\.svg[\s\S]*?x="120"[\s\S]*?y="399"[\s\S]*?width="152"[\s\S]*?height="152"/,
+    /gospel-tomb-stone\.svg[\s\S]*?x="122"[\s\S]*?y="422"[\s\S]*?width="176"[\s\S]*?height="176"/,
   );
 });
 

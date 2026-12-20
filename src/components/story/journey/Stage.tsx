@@ -15,7 +15,8 @@ export function Stage({
   return (
     <svg
       aria-hidden="true"
-      className="absolute inset-0 h-full w-full overflow-visible"
+      className="pointer-events-none select-none absolute inset-0 h-full w-full overflow-visible"
+      style={{ WebkitTouchCallout: "none", WebkitUserSelect: "none" }}
       viewBox="0 0 420 840"
       preserveAspectRatio="xMidYMid meet"
     >
@@ -234,6 +235,31 @@ export function Stage({
           width="370"
           height="320"
         />
+        <g data-layer="shepherds-manger">
+          <image
+            href={ASSET("nativity-shepherd-praise.svg")}
+            x="4"
+            y="406"
+            width="112"
+            height="136"
+          />
+          <image
+            href={ASSET("nativity-lamb-standing.svg")}
+            x="-8"
+            y="504"
+            width="64"
+            height="58"
+            data-ambient="true"
+          />
+          <image
+            href={ASSET("nativity-lamb-standing.svg")}
+            x="358"
+            y="504"
+            width="62"
+            height="56"
+            data-ambient="true"
+          />
+        </g>
         <g data-layer="newborn">
           <image
             href={ASSET("nativity-glow-manger.svg")}
@@ -350,7 +376,7 @@ export function Stage({
         <image
           href={ASSET("visit-magi-walk.svg")}
           x="92"
-          y="362"
+          y="412"
           width="236"
           height="174"
           data-ambient="true"
@@ -497,19 +523,19 @@ export function Stage({
 
       <g data-layer="people">
         <image
-          href={ASSET("gospel-disciples-group.svg")}
-          x="30"
-          y="352"
-          width="360"
-          height="259"
+          href={ASSET("gospel-jesus-adult.svg")}
+          x="136"
+          y="286"
+          width="148"
+          height="198"
+          data-ambient="true"
         />
         <image
-          href={ASSET("gospel-jesus-adult.svg")}
-          x="126"
-          y="330"
-          width="168"
-          height="224"
-          data-ambient="true"
+          href={ASSET("gospel-disciples-group.svg")}
+          x="26"
+          y="392"
+          width="368"
+          height="264"
         />
       </g>
 
@@ -558,10 +584,10 @@ export function Stage({
       <g data-layer="stone">
         <image
           href={ASSET("gospel-tomb-stone.svg")}
-          x="120"
-          y="399"
-          width="152"
-          height="152"
+          x="122"
+          y="422"
+          width="176"
+          height="176"
           data-ambient="true"
         />
       </g>
@@ -579,8 +605,8 @@ export function Stage({
       <g data-layer="witnesses">
         <image
           href={ASSET("gospel-women-tomb.svg")}
-          x="18"
-          y="366"
+          x="16"
+          y="410"
           width="185"
           height="193"
           data-ambient="true"
@@ -638,42 +664,64 @@ export function Stage({
           height="162"
           data-ambient="true"
         />
-        <g transform="rotate(-5 210 439)">
+        <g transform="rotate(-2 210 439)">
           <rect
             x="59"
             y="321"
             width="302"
             height="218"
-            rx="9"
-            fill="#fff1cc"
+            rx="16"
+            fill="#131E3A"
+            stroke="#F59E0B"
+            strokeWidth="2.4"
           />
           <path
-            d="M59 535L210 397L361 535M59 328L210 464L361 328"
-            fill="#f7d99e"
-            stroke="#c39659"
-            strokeWidth="2"
+            d="M59 535L210 412L361 535"
+            fill="#172547"
+            stroke="#F59E0B"
+            strokeOpacity="0.45"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M59 325L210 448L361 325Z"
+            fill="#1E2F56"
+            stroke="#F59E0B"
+            strokeWidth="1.8"
           />
           <circle
             cx="210"
-            cy="454"
+            cy="436"
             r="28"
-            fill="#a63433"
-            stroke="#772434"
-            strokeWidth="4"
+            fill="#DC2626"
+            stroke="#F59E0B"
+            strokeWidth="3"
           />
-          <text x="210" y="464" textAnchor="middle" fill={gold} fontSize="32">
+          <text x="210" y="446" textAnchor="middle" fill={gold} fontSize="28">
             ✦
           </text>
           <text
             x="210"
-            y="368"
+            y="372"
             textAnchor="middle"
-            fill="#732d2e"
-            fontFamily="Georgia"
-            fontSize="21"
+            fill="#FEF3C7"
+            fontFamily="Georgia, serif"
+            fontSize="20"
+            fontWeight="600"
           >
-            {gift?.senderName ? "With love" : "Merry Christmas"}
+            Merry Christmas
           </text>
+          {gift?.senderName && (
+            <text
+              x="210"
+              y="514"
+              textAnchor="middle"
+              fill="#FDE68A"
+              fontFamily="Georgia, serif"
+              fontSize="18"
+            >
+              From {gift.senderName}
+            </text>
+          )}
         </g>
       </g>
     </svg>
