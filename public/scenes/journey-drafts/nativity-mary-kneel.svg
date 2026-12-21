@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 460" width="380" height="460" role="img" aria-label="Mary clearly kneeling tenderly beside the manger">
+  <defs>
+    <linearGradient id="nativity-mary-kneel__mantle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82A6"/>
+      <stop offset="58%" stop-color="#22577A"/>
+      <stop offset="100%" stop-color="#173753"/>
+    </linearGradient>
+    <linearGradient id="nativity-mary-kneel__mantleDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D4A68"/>
+      <stop offset="100%" stop-color="#10253A"/>
+    </linearGradient>
+    <linearGradient id="nativity-mary-kneel__veil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="65%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#E5CFA0"/>
+    </linearGradient>
+    <linearGradient id="nativity-mary-kneel__skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E7B38B"/>
+      <stop offset="100%" stop-color="#C0845D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at kneeling base (190, 436 -> 0.50, 0.948) facing right toward manger -->
+  <g id="root" data-part="root" data-anchor="190,436">
+    <ellipse cx="186" cy="436" rx="122" ry="14" fill="#0B1120" opacity="0.42"/>
+
+    <!-- Clearly visible kneeling legs: tucked shin along ground + resting sandal behind + bent knee forward -->
+    <g data-part="robe" data-pivot="190,350">
+      <!-- Tucked back sandal foot peeking out behind -->
+      <ellipse cx="98" cy="422" rx="19" ry="9" transform="rotate(-12 98 422)" fill="#5A392E"/>
+      <!-- Horizontal tucked lower leg / shin resting along ground -->
+      <path
+        d="M108,390 L248,396 C268,398 274,424 252,434 L112,432 C98,426 98,398 108,390 Z"
+        fill="url(#nativity-mary-kneel__mantleDark)"
+      />
+      <!-- Cream under-tunic fold peeking along tucked shin -->
+      <path d="M118,412 L246,416 L242,430 L116,428 Z" fill="#FEF3C7" opacity="0.52"/>
+      <!-- Bent thigh angling down-forward from hips to resting knee -->
+      <path
+        d="M150,278 L224,282 C248,322 268,368 274,404 C276,422 256,432 232,428 C206,424 176,408 148,378 C134,344 138,308 150,278 Z"
+        fill="url(#nativity-mary-kneel__mantle)"
+      />
+      <!-- Soft knee crease highlight so bent leg reads immediately -->
+      <path d="M214,342 C238,364 256,388 260,414" fill="none" stroke="#93C5FD" stroke-width="3.5" opacity="0.34" stroke-linecap="round"/>
+      <!-- Soft trailing hem pooling behind knees -->
+      <path d="M148,342 C122,368 96,392 80,418 C108,424 142,420 172,406 Z" fill="url(#nativity-mary-kneel__mantle)" opacity="0.92"/>
+    </g>
+
+    <!-- Upper torso leaning gently forward over the manger -->
+    <g data-part="torso" data-pivot="196,246">
+      <path d="M152,192 Q198,178 238,204 L232,294 Q186,304 146,284 Z" fill="url(#nativity-mary-kneel__mantle)"/>
+      <!-- Flowing cream veil draping smoothly down her back -->
+      <path d="M174,166 C132,196 108,256 102,324 C128,320 148,306 160,274 Z" fill="url(#nativity-mary-kneel__veil)" opacity="0.96"/>
+    </g>
+
+    <!-- Back & front arms clasped tenderly in adoration -->
+    <g data-part="arm-back" data-pivot="222,226">
+      <path d="M216,216 L282,248 L274,266 L208,238 Z" fill="#173753"/>
+      <ellipse cx="286" cy="256" rx="11.5" ry="9" fill="url(#nativity-mary-kneel__skin)"/>
+    </g>
+    <g data-part="arm-front" data-pivot="198,232">
+      <path d="M196,222 L272,256 L262,276 L186,246 Z" fill="url(#nativity-mary-kneel__mantle)"/>
+      <ellipse cx="276" cy="266" rx="12.5" ry="9.5" fill="url(#nativity-mary-kneel__skin)"/>
+    </g>
+
+    <!-- Head inclined lovingly toward Baby Jesus -->
+    <g data-part="head" data-pivot="208,178">
+      <rect x="196" y="164" width="18" height="24" rx="8" fill="url(#nativity-mary-kneel__skin)"/>
+      <ellipse cx="216" cy="148" rx="26" ry="29" transform="rotate(14 216 148)" fill="url(#nativity-mary-kneel__skin)"/>
+      <path d="M240,136 C238,106 208,98 182,112 C166,122 164,152 176,182 L196,172 C194,148 206,130 240,136 Z" fill="url(#nativity-mary-kneel__veil)"/>
+      <path d="M182,140 Q210,124 238,138" fill="none" stroke="#F59E0B" stroke-width="2.5" opacity="0.7"/>
+      <g data-part="face">
+        <path d="M222,148 Q227,151 232,148" fill="none" stroke="#4A2D28" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M220,163 Q226,167 232,163" fill="none" stroke="#8C5340" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280" role="img" aria-label="Warm golden lantern glow illumination layer">
+  <defs>
+    <radialGradient id="nativity-lantern-glow__halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.88"/>
+      <stop offset="28%" stop-color="#FDE68A" stop-opacity="0.52"/>
+      <stop offset="62%" stop-color="#F59E0B" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="root" data-part="root" data-anchor="140,140">
+    <circle cx="140" cy="140" r="134" fill="url(#nativity-lantern-glow__halo)"/>
+  </g>
+</svg>

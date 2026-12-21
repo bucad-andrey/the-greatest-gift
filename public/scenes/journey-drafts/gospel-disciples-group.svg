@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" width="640" height="460" role="img" aria-label="Twelve attentive disciples gathered closely behind Jesus">
+  <defs>
+    <linearGradient id="gospel-disciples-group__robe1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3F6E7A"/>
+      <stop offset="100%" stop-color="#1E3444"/>
+    </linearGradient>
+    <linearGradient id="gospel-disciples-group__robe2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7B5644"/>
+      <stop offset="100%" stop-color="#3B272B"/>
+    </linearGradient>
+    <linearGradient id="gospel-disciples-group__robe3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#585478"/>
+      <stop offset="100%" stop-color="#272540"/>
+    </linearGradient>
+    <linearGradient id="gospel-disciples-group__robe4" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#566347"/>
+      <stop offset="100%" stop-color="#293125"/>
+    </linearGradient>
+    <linearGradient id="gospel-disciples-group__robe5" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#87503E"/>
+      <stop offset="100%" stop-color="#402323"/>
+    </linearGradient>
+    <linearGradient id="gospel-disciples-group__robe6" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3A5472"/>
+      <stop offset="100%" stop-color="#1A283E"/>
+    </linearGradient>
+    <linearGradient id="gospel-disciples-group__robe7" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6B4457"/>
+      <stop offset="100%" stop-color="#311E2D"/>
+    </linearGradient>
+    <linearGradient id="gospel-disciples-group__robe8" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#325A5C"/>
+      <stop offset="100%" stop-color="#172D34"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at feet line (320, 438 -> 0.50, 0.952) -->
+  <g id="root" data-part="root" data-anchor="320,438">
+    <!-- Ground shadow under the gathered crowd -->
+    <ellipse cx="320" cy="436" rx="292" ry="18" fill="#0B1120" opacity="0.46"/>
+
+    <!-- BACK ROW (6 disciples, slightly higher & tighter behind Jesus) -->
+    <!-- Back 1 (far left) -->
+    <g data-part="disciple-1" transform="translate(118, 128) scale(0.84)">
+      <path d="M-28,74 L28,74 L40,288 Q0,296 -40,288 Z" fill="url(#gospel-disciples-group__robe6)"/>
+      <path d="M-26,76 C-42,102 -46,160 -44,218 C-26,220 -14,212 -10,188 Z" fill="#C9B38C" opacity="0.88"/>
+      <rect x="-7" y="48" width="14" height="22" rx="6" fill="#C98A62"/>
+      <ellipse cx="0" cy="30" rx="20" ry="24" fill="#C98A62"/>
+      <path d="M-22,22 C-22,-2 4,-10 22,6 C26,18 22,42 16,52 C14,32 4,18 -22,22 Z" fill="#D9C39C"/>
+      <path d="M-16,32 C-16,54 0,64 16,56 C20,50 22,42 18,32 C10,42 -4,44 -16,32 Z" fill="#3B2426"/>
+      <circle cx="8" cy="27" r="2.2" fill="#1E1320"/>
+    </g>
+
+    <!-- Back 2 -->
+    <g data-part="disciple-2" transform="translate(192, 120) scale(0.85)">
+      <path d="M-28,74 L28,74 L40,288 Q0,296 -40,288 Z" fill="url(#gospel-disciples-group__robe4)"/>
+      <rect x="-7" y="48" width="14" height="22" rx="6" fill="#D49A72"/>
+      <ellipse cx="0" cy="30" rx="20" ry="24" fill="#D49A72"/>
+      <path d="M-20,24 C-20,0 4,-8 20,6 C12,10 -2,12 -20,24 Z" fill="#3B2426"/>
+      <path d="M-16,32 C-16,54 0,64 16,56 C20,50 22,42 18,32 C10,42 -4,44 -16,32 Z" fill="#3B2426"/>
+      <circle cx="8" cy="27" r="2.2" fill="#1E1320"/>
+    </g>
+
+    <!-- Back 3 (center-left behind Jesus's shoulder) -->
+    <g data-part="disciple-3" transform="translate(264, 114) scale(0.86)">
+      <path d="M-28,74 L28,74 L40,288 Q0,296 -40,288 Z" fill="url(#gospel-disciples-group__robe7)"/>
+      <path d="M-26,78 C-40,104 -42,162 -40,214 C-24,216 -14,208 -10,186 Z" fill="#C9B38C" opacity="0.82"/>
+      <rect x="-7" y="48" width="14" height="22" rx="6" fill="#B97D56"/>
+      <ellipse cx="0" cy="30" rx="20" ry="24" fill="#B97D56"/>
+      <path d="M-20,22 C-18,-2 6,-8 20,8 C10,12 -4,12 -20,22 Z" fill="#2E1D24"/>
+      <path d="M-16,34 C-16,56 0,64 16,56 C20,50 20,42 18,34 C8,44 -4,44 -16,34 Z" fill="#2E1D24"/>
+      <circle cx="7" cy="27" r="2.2" fill="#1E1320"/>
+    </g>
+
+    <!-- Back 4 (center-right behind Jesus's shoulder) -->
+    <g data-part="disciple-4" transform="translate(376, 114) scale(0.86)">
+      <path d="M-28,74 L28,74 L40,288 Q0,296 -40,288 Z" fill="url(#gospel-disciples-group__robe5)"/>
+      <rect x="-7" y="48" width="14" height="22" rx="6" fill="#E0A57C"/>
+      <ellipse cx="0" cy="30" rx="20" ry="24" fill="#E0A57C"/>
+      <path d="M-20,8 C-6,-8 18,-2 20,22 C4,12 -10,12 -20,8 Z" fill="#4A2E2B"/>
+      <path d="M-18,34 C-20,42 -20,50 -16,56 C0,64 16,56 16,34 C4,44 -8,44 -18,34 Z" fill="#4A2E2B"/>
+      <circle cx="-7" cy="27" r="2.2" fill="#1E1320"/>
+    </g>
+
+    <!-- Back 5 -->
+    <g data-part="disciple-5" transform="translate(448, 120) scale(0.85)">
+      <path d="M-28,74 L28,74 L40,288 Q0,296 -40,288 Z" fill="url(#gospel-disciples-group__robe3)"/>
+      <path d="M26,76 C42,102 46,160 44,218 C26,220 14,212 10,188 Z" fill="#D9C39C" opacity="0.86"/>
+      <rect x="-7" y="48" width="14" height="22" rx="6" fill="#C98A62"/>
+      <ellipse cx="0" cy="30" rx="20" ry="24" fill="#C98A62"/>
+      <path d="M-22,6 C-4,-10 22,-2 22,22 C-4,18 -14,32 -16,52 C-22,42 -26,18 -22,6 Z" fill="#C9B38C"/>
+      <circle cx="-8" cy="27" r="2.2" fill="#1E1320"/>
+    </g>
+
+    <!-- Back 6 (far right) -->
+    <g data-part="disciple-6" transform="translate(522, 128) scale(0.84)">
+      <path d="M-28,74 L28,74 L40,288 Q0,296 -40,288 Z" fill="url(#gospel-disciples-group__robe2)"/>
+      <rect x="-7" y="48" width="14" height="22" rx="6" fill="#D49A72"/>
+      <ellipse cx="0" cy="30" rx="20" ry="24" fill="#D49A72"/>
+      <path d="M-20,6 C-4,-8 20,0 20,24 C2,12 -12,10 -20,6 Z" fill="#2E1D24"/>
+      <path d="M-18,32 C-22,42 -20,50 -16,56 C0,64 16,54 16,32 C4,44 -10,42 -18,32 Z" fill="#2E1D24"/>
+      <circle cx="-8" cy="27" r="2.2" fill="#1E1320"/>
+    </g>
+
+    <!-- FRONT ROW (6 disciples, squeezed in closely on both sides behind Jesus) -->
+    <!-- Front 1 (far left) -->
+    <g data-part="disciple-7" transform="translate(76, 152) scale(0.94)">
+      <ellipse cx="-16" cy="288" rx="15" ry="6" fill="#462A24"/>
+      <ellipse cx="16" cy="288" rx="15" ry="6" fill="#5A392E"/>
+      <path d="M-30,72 L30,72 L44,284 Q0,294 -44,284 Z" fill="url(#gospel-disciples-group__robe1)"/>
+      <path d="M-30,74 C-50,104 -56,170 -56,238 C-36,240 -22,232 -14,206 Z" fill="#C9B38C"/>
+      <path d="M24,88 L62,120 L52,134 L14,104 Z" fill="#274952"/>
+      <circle cx="58" cy="128" r="7.5" fill="#D49A72"/>
+      <rect x="-7" y="46" width="14" height="22" rx="6" fill="#D49A72"/>
+      <ellipse cx="2" cy="28" rx="20" ry="24" fill="#D49A72"/>
+      <path d="M-16,28 C-16,52 2,62 20,54 C24,48 26,38 22,28 C12,38 -4,40 -16,28 Z" fill="#3B2426"/>
+      <circle cx="11" cy="24" r="2.3" fill="#1E1320"/>
+      <path d="M-18,18 C-18,-4 4,-10 20,2 C12,6 -2,8 -18,18 Z" fill="#3B2426"/>
+    </g>
+
+    <!-- Front 2 (mid-left) -->
+    <g data-part="disciple-8" transform="translate(154, 146) scale(0.95)">
+      <ellipse cx="-16" cy="288" rx="15" ry="6" fill="#462A24"/>
+      <ellipse cx="16" cy="288" rx="15" ry="6" fill="#5A392E"/>
+      <path d="M-30,72 L30,72 L44,284 Q0,294 -44,284 Z" fill="url(#gospel-disciples-group__robe2)"/>
+      <path d="M24,90 L58,122 L48,136 L14,106 Z" fill="#5E3A2B"/>
+      <circle cx="54" cy="130" r="7.5" fill="#C98A62"/>
+      <rect x="-7" y="46" width="14" height="22" rx="6" fill="#C98A62"/>
+      <ellipse cx="2" cy="28" rx="20" ry="24" fill="#C98A62"/>
+      <path d="M-16,28 C-16,52 2,62 20,54 C24,48 26,38 22,28 C12,38 -4,40 -16,28 Z" fill="#2E1D24"/>
+      <circle cx="11" cy="24" r="2.3" fill="#1E1320"/>
+      <path d="M-18,18 C-18,-4 4,-10 20,2 C12,6 -2,8 -18,18 Z" fill="#2E1D24"/>
+    </g>
+
+    <!-- Front 3 (inner-left, flanking Jesus closely) -->
+    <g data-part="disciple-9" transform="translate(232, 142) scale(0.95)">
+      <ellipse cx="-16" cy="288" rx="15" ry="6" fill="#462A24"/>
+      <ellipse cx="16" cy="288" rx="15" ry="6" fill="#5A392E"/>
+      <path d="M-30,72 L30,72 L44,284 Q0,294 -44,284 Z" fill="url(#gospel-disciples-group__robe3)"/>
+      <path d="M-28,74 C-44,104 -46,164 -44,226 C-28,228 -16,220 -12,196 Z" fill="#D9C39C" opacity="0.88"/>
+      <rect x="-7" y="46" width="14" height="22" rx="6" fill="#E0A57C"/>
+      <ellipse cx="2" cy="28" rx="20" ry="24" fill="#E0A57C"/>
+      <circle cx="11" cy="24" r="2.3" fill="#1E1320"/>
+      <path d="M-18,20 C-18,-4 6,-12 22,2 C26,12 24,28 18,38 C14,20 2,10 -18,20 Z" fill="#4A2E2B"/>
+    </g>
+
+    <!-- Front 4 (inner-right, flanking Jesus closely) -->
+    <g data-part="disciple-10" transform="translate(408, 142) scale(0.95)">
+      <ellipse cx="-16" cy="288" rx="15" ry="6" fill="#462A24"/>
+      <ellipse cx="16" cy="288" rx="15" ry="6" fill="#5A392E"/>
+      <path d="M-30,72 L30,72 L44,284 Q0,294 -44,284 Z" fill="url(#gospel-disciples-group__robe5)"/>
+      <path d="M28,74 C44,104 46,164 44,226 C28,228 16,220 12,196 Z" fill="#D9C39C" opacity="0.88"/>
+      <rect x="-7" y="46" width="14" height="22" rx="6" fill="#C98A62"/>
+      <ellipse cx="-2" cy="28" rx="20" ry="24" fill="#C98A62"/>
+      <path d="M-22,28 C-26,38 -24,48 -20,54 C-2,62 16,52 16,28 C4,40 -12,38 -22,28 Z" fill="#2E1D24"/>
+      <circle cx="-11" cy="24" r="2.3" fill="#1E1320"/>
+      <path d="M-20,2 C-4,-10 18,-4 18,18 C2,8 -12,6 -20,2 Z" fill="#2E1D24"/>
+    </g>
+
+    <!-- Front 5 (mid-right) -->
+    <g data-part="disciple-11" transform="translate(486, 146) scale(0.95)">
+      <ellipse cx="-16" cy="288" rx="15" ry="6" fill="#462A24"/>
+      <ellipse cx="16" cy="288" rx="15" ry="6" fill="#5A392E"/>
+      <path d="M-30,72 L30,72 L44,284 Q0,294 -44,284 Z" fill="url(#gospel-disciples-group__robe8)"/>
+      <path d="M-24,90 L-58,122 L-48,136 L-14,106 Z" fill="#203E42"/>
+      <circle cx="-54" cy="130" r="7.5" fill="#D49A72"/>
+      <rect x="-7" y="46" width="14" height="22" rx="6" fill="#D49A72"/>
+      <ellipse cx="-2" cy="28" rx="20" ry="24" fill="#D49A72"/>
+      <path d="M-22,28 C-26,38 -24,48 -20,54 C-2,62 16,52 16,28 C4,40 -12,38 -22,28 Z" fill="#3B2426"/>
+      <circle cx="-11" cy="24" r="2.3" fill="#1E1320"/>
+      <path d="M-20,2 C-4,-10 18,-4 18,18 C2,8 -12,6 -20,2 Z" fill="#3B2426"/>
+    </g>
+
+    <!-- Front 6 (far right) -->
+    <g data-part="disciple-12" transform="translate(564, 152) scale(0.94)">
+      <ellipse cx="-16" cy="288" rx="15" ry="6" fill="#462A24"/>
+      <ellipse cx="16" cy="288" rx="15" ry="6" fill="#5A392E"/>
+      <path d="M-30,72 L30,72 L44,284 Q0,294 -44,284 Z" fill="url(#gospel-disciples-group__robe6)"/>
+      <path d="M30,74 C50,104 56,170 56,238 C36,240 22,232 14,206 Z" fill="#C9B38C"/>
+      <path d="M-24,88 L-62,120 L-52,134 L-14,104 Z" fill="#253852"/>
+      <circle cx="-58" cy="128" r="7.5" fill="#E0A57C"/>
+      <rect x="-7" y="46" width="14" height="22" rx="6" fill="#E0A57C"/>
+      <ellipse cx="-2" cy="28" rx="20" ry="24" fill="#E0A57C"/>
+      <circle cx="-11" cy="24" r="2.3" fill="#1E1320"/>
+      <path d="M-22,2 C-6,-12 18,-4 18,20 C-2,10 -14,20 -18,38 C-24,28 -26,12 -22,2 Z" fill="#4A2E2B"/>
+    </g>
+  </g>
+</svg>

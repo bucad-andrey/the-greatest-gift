@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 480" width="460" height="480" role="img" aria-label="Two women arriving at the empty tomb in joyful dawn wonder">
+  <defs>
+    <linearGradient id="gospel-women-tomb__plum" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B4367"/>
+      <stop offset="60%" stop-color="#5E294D"/>
+      <stop offset="100%" stop-color="#371934"/>
+    </linearGradient>
+    <linearGradient id="gospel-women-tomb__teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#357A84"/>
+      <stop offset="60%" stop-color="#22525E"/>
+      <stop offset="100%" stop-color="#14323D"/>
+    </linearGradient>
+    <linearGradient id="gospel-women-tomb__veil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#E5CFA0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at feet line (230, 456 -> 0.50, 0.95) facing right toward empty tomb -->
+  <g id="root" data-part="root" data-anchor="230,456">
+    <!-- Woman 1 (left, plum mantle, raising hand in awe) -->
+    <g data-part="woman-1" data-pivot="132,452">
+      <ellipse cx="132" cy="456" rx="64" ry="10" fill="#0B1120" opacity="0.42"/>
+      <ellipse cx="112" cy="452" rx="17" ry="7" fill="#4E2E2B"/>
+      <ellipse cx="152" cy="452" rx="17" ry="7" fill="#5E3932"/>
+      <path d="M94,190 L170,190 L186,448 Q132,458 78,448 Z" fill="url(#gospel-women-tomb__plum)"/>
+      <path d="M104,160 C68,192 52,262 48,342 C72,338 88,324 100,290 Z" fill="url(#gospel-women-tomb__veil)"/>
+      <!-- Both arms: far arm raised in wonder, near arm carrying spice jar -->
+      <path d="M162,208 L216,166 L226,184 L172,228 Z" fill="#5E294D"/>
+      <circle cx="224" cy="172" r="9" fill="#E3AC84"/>
+      <path d="M114,212 L166,252 L156,268 L102,232 Z" fill="url(#gospel-women-tomb__plum)"/>
+      <circle cx="164" cy="260" r="9" fill="#E3AC84"/>
+      <ellipse cx="176" cy="252" rx="11" ry="14" fill="#D99B52"/>
+      <rect x="124" y="160" width="16" height="24" rx="7" fill="#E3AC84"/>
+      <ellipse cx="136" cy="140" rx="23" ry="27" fill="#E3AC84"/>
+      <path d="M160,128 C158,100 130,92 106,106 C92,116 90,146 102,174 L120,164 C118,140 128,124 160,128 Z" fill="url(#gospel-women-tomb__veil)"/>
+      <circle cx="146" cy="138" r="2.4" fill="#2A1822"/>
+    </g>
+
+    <!-- Woman 2 (right, teal mantle, stepping forward toward the light) -->
+    <g data-part="woman-2" data-pivot="316,452">
+      <ellipse cx="316" cy="456" rx="64" ry="10" fill="#0B1120" opacity="0.42"/>
+      <ellipse cx="296" cy="452" rx="17" ry="7" fill="#4E2E2B"/>
+      <ellipse cx="336" cy="452" rx="17" ry="7" fill="#5E3932"/>
+      <path d="M278,198 L354,198 L370,448 Q316,458 262,448 Z" fill="url(#gospel-women-tomb__teal)"/>
+      <path d="M288,168 C252,200 236,268 232,346 C256,342 272,328 284,296 Z" fill="#FDE68A" opacity="0.92"/>
+      <path d="M346,216 L402,184 L412,202 L356,236 Z" fill="#22525E"/>
+      <circle cx="410" cy="190" r="9" fill="#D49A72"/>
+      <path d="M298,220 L352,258 L342,274 L286,240 Z" fill="url(#gospel-women-tomb__teal)"/>
+      <circle cx="350" cy="266" r="9" fill="#D49A72"/>
+      <rect x="308" y="168" width="16" height="24" rx="7" fill="#D49A72"/>
+      <ellipse cx="320" cy="148" rx="23" ry="27" fill="#D49A72"/>
+      <path d="M344,136 C342,108 314,100 290,114 C276,124 274,154 286,182 L304,172 C302,148 312,132 344,136 Z" fill="#FDE68A"/>
+      <circle cx="330" cy="146" r="2.4" fill="#2A1822"/>
+    </g>
+  </g>
+</svg>

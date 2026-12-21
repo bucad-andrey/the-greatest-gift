@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 500" width="460" height="500" role="img" aria-label="Heavenly choir angel playing a golden herald trumpet">
+  <defs>
+    <radialGradient id="nativity-angel-trumpet__aura" cx="48%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.58"/>
+      <stop offset="46%" stop-color="#FDE68A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nativity-angel-trumpet__wing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0F9FF"/>
+      <stop offset="56%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <linearGradient id="nativity-angel-trumpet__robe" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="60%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="nativity-angel-trumpet__gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="45%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="nativity-angel-trumpet__skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6CEAA"/>
+      <stop offset="100%" stop-color="#DFA57C"/>
+    </linearGradient>
+    <linearGradient id="nativity-angel-trumpet__hair" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="70%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at torso (220, 250 -> 0.478, 0.50) — faces right, mirrorable with scaleX(-1) -->
+  <g id="root" data-part="root" data-anchor="220,250">
+    <g data-part="aura" data-pivot="220,240">
+      <circle cx="220" cy="240" r="196" fill="url(#nativity-angel-trumpet__aura)"/>
+    </g>
+
+    <!-- Back swept wing -->
+    <g data-part="wings-back" data-pivot="194,218">
+      <path
+        d="M204,210 C172,132 132,82 96,88 C94,126 112,162 136,184 C112,196 110,214 132,224 C158,230 184,224 206,218 Z"
+        fill="url(#nativity-angel-trumpet__wing)"
+        opacity="0.78"
+      />
+    </g>
+
+    <!-- Primary swept wing -->
+    <g data-part="wings-front" data-pivot="186,222">
+      <path
+        d="M192,220 C134,154 64,124 26,148 C42,184 78,204 114,214 C80,224 68,242 88,256 C122,264 162,254 196,240 Z"
+        fill="url(#nativity-angel-trumpet__wing)"
+        opacity="0.95"
+      />
+      <path
+        d="M186,226 C140,188 94,174 58,180 C88,204 122,220 176,234 Z"
+        fill="#FFFBEB"
+        opacity="0.45"
+      />
+    </g>
+
+    <!-- Floating feet -->
+    <g data-part="feet" data-pivot="150,418">
+      <path d="M138,402 L118,430" stroke="#E6B28B" stroke-width="10" stroke-linecap="round"/>
+      <path d="M168,412 L148,440" stroke="#E6B28B" stroke-width="10" stroke-linecap="round"/>
+    </g>
+
+    <!-- Flowing sweeping robe -->
+    <g data-part="robe" data-pivot="206,240">
+      <path
+        d="M194,204 L250,210 L176,418 C144,408 116,396 86,392 L168,226 Z"
+        fill="url(#nativity-angel-trumpet__robe)"
+      />
+      <!-- Gold waist sash -->
+      <path d="M174,256 Q208,270 240,260 L236,274 Q202,284 168,270 Z" fill="#F59E0B" opacity="0.88"/>
+      <!-- Gold hem -->
+      <path d="M94,380 C124,384 152,394 180,406" fill="none" stroke="#F59E0B" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Upper torso -->
+    <g data-part="torso" data-pivot="220,228">
+      <path d="M192,204 Q222,194 252,210 L242,266 Q208,274 176,258 Z" fill="url(#nativity-angel-trumpet__robe)"/>
+      <rect x="214" y="178" width="20" height="28" rx="9" fill="url(#nativity-angel-trumpet__skin)"/>
+    </g>
+
+    <!-- Head, halo & serene profile facing trumpet -->
+    <g data-part="head" data-pivot="226,174">
+      <g data-part="halo" data-pivot="230,96">
+        <ellipse cx="230" cy="96" rx="40" ry="11" fill="none" stroke="#FDE68A" stroke-width="6.5"/>
+        <ellipse cx="230" cy="96" rx="40" ry="11" fill="none" stroke="#FFFBEB" stroke-width="2" opacity="0.9"/>
+      </g>
+      <path
+        d="M192,162 C188,128 212,110 240,116 C258,120 266,136 262,152 C248,140 230,138 214,148 C206,162 210,180 198,186 C188,182 186,172 192,162 Z"
+        fill="url(#nativity-angel-trumpet__hair)"
+      />
+      <ellipse cx="232" cy="158" rx="28" ry="31" fill="url(#nativity-angel-trumpet__skin)"/>
+      <path
+        d="M202,152 C202,122 226,112 248,118 C260,122 264,134 260,144 C246,134 228,134 212,144 Z"
+        fill="url(#nativity-angel-trumpet__hair)"
+      />
+      <g data-part="face">
+        <path d="M242,154 Q247,151 251,154" fill="none" stroke="#5C3A2E" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="244" cy="164" rx="5" ry="2.8" fill="#F4A28C" opacity="0.38"/>
+      </g>
+    </g>
+
+    <!-- Raised arms & gleaming golden herald trumpet -->
+    <g data-part="arm-front" data-pivot="232,216">
+      <path d="M232,208 L302,188 L306,210 L234,234 Z" fill="url(#nativity-angel-trumpet__robe)"/>
+      <path d="M294,190 L298,210" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="308" cy="198" r="10.5" fill="url(#nativity-angel-trumpet__skin)"/>
+
+      <g data-part="prop" data-pivot="262,168">
+        <!-- Trumpet stem -->
+        <path d="M260,168 L382,196 L380,206 L258,176 Z" fill="url(#nativity-angel-trumpet__gold)"/>
+        <!-- Flared bell -->
+        <path d="M378,194 L426,172 L416,234 L376,208 Z" fill="url(#nativity-angel-trumpet__gold)"/>
+        <ellipse cx="421" cy="203" rx="6" ry="28" transform="rotate(10 421 203)" fill="#FFFBEB" opacity="0.85"/>
+        <!-- Subtle golden fanfare shimmer lines -->
+        <g stroke="#FEF3C7" stroke-width="3" stroke-linecap="round" opacity="0.8">
+          <line x1="436" y1="194" x2="450" y2="186"/>
+          <line x1="438" y1="208" x2="454" y2="210"/>
+          <line x1="432" y1="222" x2="444" y2="232"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

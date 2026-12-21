@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Golden heavenly glow highlight behind the herald angels">
+  <defs>
+    <radialGradient id="angelsSkyGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.46"/>
+      <stop offset="45%" stop-color="#F59E0B" stop-opacity="0.22"/>
+      <stop offset="78%" stop-color="#F59E0B" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0B1120" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="angelLightBeam" x1="25%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.26"/>
+      <stop offset="65%" stop-color="#FDE68A" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g id="angels-highlight-left">
+    <polygon points="10,0 265,0 325,215 95,215" fill="url(#angelLightBeam)"/>
+    <ellipse cx="145" cy="96" rx="142" ry="68" fill="url(#angelsSkyGlow)"/>
+    <circle cx="62" cy="72" r="46" fill="url(#angelsSkyGlow)" opacity="0.7"/>
+    <circle cx="150" cy="116" r="50" fill="url(#angelsSkyGlow)" opacity="0.75"/>
+    <circle cx="228" cy="86" r="42" fill="url(#angelsSkyGlow)" opacity="0.7"/>
+  </g>
+</svg>

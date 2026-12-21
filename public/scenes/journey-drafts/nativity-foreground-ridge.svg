@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3240 620" width="3240" height="620" role="img" aria-label="Three-frame panoramic foreground framing ridge with cypress silhouettes">
+  <defs>
+    <linearGradient id="nativity-foreground-ridge__slope" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#131D36"/>
+      <stop offset="38%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </linearGradient>
+    <linearGradient id="nativity-foreground-ridge__rim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#FDE68A" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+
+  <g id="root" data-part="root" data-anchor="1620,500">
+    <!-- Foreground olive & cypress silhouettes -->
+    <g data-part="foliage" fill="#0B1120">
+      <path d="M240,340 Q260,185 280,340 Z"/>
+      <path d="M286,356 Q302,235 318,356 Z"/>
+      <path d="M1090,320 Q1112,165 1134,320 Z"/>
+      <path d="M1140,338 Q1156,222 1172,338 Z"/>
+      <path d="M2076,304 Q2098,154 2120,304 Z"/>
+      <path d="M2126,326 Q2142,216 2158,326 Z"/>
+      <path d="M2910,330 Q2932,178 2954,330 Z"/>
+    </g>
+
+    <!-- Primary framing foreground ridge -->
+    <g data-part="ridge">
+      <path
+        d="M0,310 Q420,182 880,300 Q1340,418 1820,262 Q2310,104 2780,266 Q3020,348 3240,268 L3240,620 L0,620 Z"
+        fill="url(#nativity-foreground-ridge__slope)"
+      />
+      <path
+        d="M0,310 Q420,182 880,300 Q1340,418 1820,262 Q2310,104 2780,266 Q3020,348 3240,268"
+        fill="none"
+        stroke="url(#nativity-foreground-ridge__rim)"
+        stroke-width="3.5"
+      />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260" role="img" aria-label="Golden frankincense censer with rising fragrant wisps">
+  <defs>
+    <radialGradient id="visit-gift-frankincense__glow" cx="50%" cy="52%" r="48%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.68"/>
+      <stop offset="48%" stop-color="#FDE68A" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="visit-gift-frankincense__gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="48%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+    <linearGradient id="visit-gift-frankincense__smoke" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FEF3C7" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g id="root" data-part="root" data-anchor="130,220">
+    <circle cx="130" cy="134" r="114" fill="url(#visit-gift-frankincense__glow)"/>
+    <ellipse cx="130" cy="220" rx="58" ry="11" fill="#0B1120" opacity="0.42"/>
+    <!-- Fragrant incense wisps -->
+    <g data-part="smoke" data-pivot="130,90" fill="none" stroke="url(#visit-gift-frankincense__smoke)" stroke-width="6" stroke-linecap="round">
+      <path d="M116,104 C104,80 126,64 114,40"/>
+      <path d="M132,96 C146,72 122,52 138,26"/>
+      <path d="M148,106 C160,84 142,68 154,44"/>
+    </g>
+    <!-- Ornate domed censer -->
+    <g data-part="vessel">
+      <circle cx="130" cy="96" r="10" fill="#FDE68A"/>
+      <path d="M84,142 C88,104 172,104 176,142 Z" fill="url(#visit-gift-frankincense__gold)"/>
+      <ellipse cx="130" cy="154" rx="56" ry="28" fill="url(#visit-gift-frankincense__gold)"/>
+      <path d="M84,154 Q130,174 176,154" fill="none" stroke="#0E7490" stroke-width="6"/>
+      <!-- Pedestal base -->
+      <path d="M114,178 L146,178 L162,216 L98,216 Z" fill="url(#visit-gift-frankincense__gold)"/>
+      <rect x="92" y="210" width="76" height="10" rx="5" fill="#B45309"/>
+    </g>
+  </g>
+</svg>

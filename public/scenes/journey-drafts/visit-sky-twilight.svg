@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-label="Changing night-to-twilight sky showing the passage of time">
+  <defs>
+    <linearGradient id="visit-sky-twilight__bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="26%" stop-color="#192347"/>
+      <stop offset="52%" stop-color="#352B5C"/>
+      <stop offset="72%" stop-color="#7C4456"/>
+      <stop offset="88%" stop-color="#D97D48"/>
+      <stop offset="100%" stop-color="#281E38"/>
+    </linearGradient>
+    <radialGradient id="visit-sky-twilight__horizonGlow" cx="50%" cy="76%" r="55%">
+      <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#F59E0B" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#352B5C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="visit-sky-twilight__moonHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#FEF3C7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="root" data-part="root" data-anchor="540,960">
+    <rect x="0" y="0" width="1080" height="1920" fill="url(#visit-sky-twilight__bg)"/>
+    <rect x="0" y="0" width="1080" height="1920" fill="url(#visit-sky-twilight__horizonGlow)"/>
+
+    <!-- Crescent moon marking the passage of nights -->
+    <g data-part="moon" data-pivot="820,310">
+      <circle cx="820" cy="310" r="118" fill="url(#visit-sky-twilight__moonHalo)"/>
+      <path
+        d="M842,258 A54,54 0 1,0 866,348 A42,42 0 1,1 842,258 Z"
+        fill="#FEF3C7"
+      />
+    </g>
+
+    <!-- Soft fading twilight stars -->
+    <g data-part="stars" fill="#FEF3C7">
+      <circle cx="142" cy="186" r="2.4" opacity="0.72"/>
+      <circle cx="268" cy="242" r="2" opacity="0.6"/>
+      <circle cx="386" cy="168" r="2.6" opacity="0.75"/>
+      <circle cx="520" cy="212" r="2.2" opacity="0.65"/>
+      <circle cx="654" cy="178" r="2.5" opacity="0.7"/>
+      <circle cx="944" cy="214" r="2.2" opacity="0.65"/>
+      <circle cx="194" cy="412" r="2" opacity="0.5"/>
+      <circle cx="348" cy="468" r="2.4" opacity="0.58"/>
+      <circle cx="712" cy="442" r="2.1" opacity="0.52"/>
+      <circle cx="918" cy="486" r="1.9" opacity="0.45"/>
+    </g>
+
+    <!-- Warm sunset/twilight cloud ribbons -->
+    <g data-part="twilight-clouds" fill="#FDE68A" opacity="0.22">
+      <path d="M80,760 Q240,710 420,736 Q580,694 760,760 Z"/>
+      <path d="M360,920 Q560,868 780,896 Q920,862 1040,920 Z"/>
+    </g>
+  </g>
+</svg>

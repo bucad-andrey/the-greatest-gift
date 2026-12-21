@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 320" width="340" height="320" role="img" aria-label="Warm Bethlehem field campfire with glow and rising embers">
+  <defs>
+    <radialGradient id="nativity-campfire-glow__halo" cx="50%" cy="64%" r="48%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.72"/>
+      <stop offset="32%" stop-color="#F59E0B" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#DC2626" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nativity-campfire-glow__flameOuter" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="60%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </linearGradient>
+    <linearGradient id="nativity-campfire-glow__flameInner" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at fire base (170, 276 -> 0.50, 0.863) -->
+  <g id="root" data-part="root" data-anchor="170,276">
+    <!-- Warm firelight glow -->
+    <g data-part="glow" data-pivot="170,210">
+      <circle cx="170" cy="204" r="154" fill="url(#nativity-campfire-glow__halo)"/>
+    </g>
+
+    <!-- Rising embers -->
+    <g data-part="embers" fill="#FEF3C7">
+      <circle cx="152" cy="96" r="4" opacity="0.75"/>
+      <circle cx="188" cy="78" r="3.2" opacity="0.7"/>
+      <circle cx="172" cy="118" r="4.5" opacity="0.85"/>
+      <circle cx="204" cy="132" r="3" opacity="0.65"/>
+      <circle cx="138" cy="138" r="3.5" opacity="0.68"/>
+    </g>
+
+    <!-- Layered flames -->
+    <g data-part="flames" data-pivot="170,256">
+      <path d="M170,126 C198,166 226,204 214,244 C204,264 136,264 126,244 C114,204 142,166 170,126 Z" fill="url(#nativity-campfire-glow__flameOuter)"/>
+      <path d="M170,164 C188,194 202,218 194,244 C186,258 154,258 146,244 C138,218 152,194 170,164 Z" fill="url(#nativity-campfire-glow__flameInner)"/>
+    </g>
+
+    <!-- Crossed firewood logs & stone ring -->
+    <g data-part="logs">
+      <path d="M108,268 L232,244" stroke="#4D2A24" stroke-width="18" stroke-linecap="round"/>
+      <path d="M108,244 L232,268" stroke="#6B3B2B" stroke-width="18" stroke-linecap="round"/>
+      <ellipse cx="122" cy="276" rx="18" ry="10" fill="#3B3246"/>
+      <ellipse cx="170" cy="282" rx="22" ry="11" fill="#4A3F54"/>
+      <ellipse cx="218" cy="276" rx="18" ry="10" fill="#3B3246"/>
+    </g>
+  </g>
+</svg>

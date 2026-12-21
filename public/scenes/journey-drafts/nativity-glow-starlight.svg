@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-label="Starlight atmospheric beams and golden illumination layer">
+  <defs>
+    <linearGradient id="nativity-glow-starlight__shaftMain" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.34"/>
+      <stop offset="42%" stop-color="#FDE68A" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="nativity-glow-starlight__angelBloom" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.35"/>
+      <stop offset="45%" stop-color="#F59E0B" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nativity-glow-starlight__villageMist" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#B45309" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0B1120" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="root" data-part="root" data-anchor="540,960">
+    <!-- Volumetric starlight rays descending from Star of Bethlehem -->
+    <g data-part="light-shafts" data-pivot="540,260">
+      <polygon points="540,260 220,1480 860,1480" fill="url(#nativity-glow-starlight__shaftMain)"/>
+      <polygon points="540,260 390,1420 690,1420" fill="url(#nativity-glow-starlight__shaftMain)" opacity="0.72"/>
+    </g>
+
+    <!-- Warm atmospheric glow behind announcing angel -->
+    <g data-part="angel-bloom" data-pivot="540,680">
+      <circle cx="540" cy="680" r="340" fill="url(#nativity-glow-starlight__angelBloom)"/>
+    </g>
+
+    <!-- Warm lantern haze hovering above Bethlehem village -->
+    <g data-part="village-haze" data-pivot="540,1220">
+      <ellipse cx="540" cy="1220" rx="460" ry="170" fill="url(#nativity-glow-starlight__villageMist)"/>
+    </g>
+
+    <!-- Soft floating golden dust motes -->
+    <g data-part="motes" fill="#FEF3C7">
+      <circle cx="318" cy="512" r="4" opacity="0.55"/>
+      <circle cx="764" cy="488" r="3.5" opacity="0.5"/>
+      <circle cx="242" cy="790" r="5" opacity="0.45"/>
+      <circle cx="838" cy="760" r="4.5" opacity="0.5"/>
+      <circle cx="412" cy="940" r="3.2" opacity="0.42"/>
+      <circle cx="688" cy="912" r="3.8" opacity="0.48"/>
+      <circle cx="332" cy="1160" r="4.2" opacity="0.4"/>
+      <circle cx="754" cy="1190" r="4.5" opacity="0.42"/>
+      <circle cx="486" cy="1365" r="3.5" opacity="0.38"/>
+      <circle cx="624" cy="1390" r="4" opacity="0.4"/>
+    </g>
+  </g>
+</svg>

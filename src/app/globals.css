@@ -26,6 +26,294 @@ body {
   padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
 }
 
+.prayer-reading > * {
+  flex-shrink: 0;
+}
+
+@media (max-height: 720px) {
+  .prayer-reading > [aria-hidden="true"] {
+    display: none;
+  }
+  .prayer-reading > h2 {
+    font-size: 1.55rem;
+  }
+  .prayer-reading [data-active] {
+    line-height: 1.38;
+    padding-block: 0.25rem;
+  }
+}
+
 .starlight-glow {
   box-shadow: 0 0 32px rgba(245, 158, 11, 0.25);
+}
+
+@keyframes nativity-angel-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+@keyframes nativity-glow-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes nativity-note-float {
+  0% {
+    transform: translate3d(0, 6px, 0) scale(0.9);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(0, -18px, 0) scale(1.08);
+    opacity: 0;
+  }
+}
+
+/* Phase 2 Interactive Journey UX Polish */
+@keyframes ambient-pop {
+  0% {
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+  35% {
+    transform: scale(1.09) rotate(-3deg);
+    filter: brightness(1.35) drop-shadow(0 0 16px rgba(245, 158, 11, 0.75));
+  }
+  70% {
+    transform: scale(0.98) rotate(2deg);
+    filter: brightness(1.15);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+}
+
+.ambient-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ambient-pop 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes voice-wave-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1.1);
+    opacity: 1;
+  }
+}
+
+.voice-wave {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 15px;
+}
+
+.voice-wave span {
+  width: 3px;
+  border-radius: 99px;
+  background: #F59E0B;
+  animation: voice-wave-bounce 0.9s ease-in-out infinite;
+}
+
+.voice-wave span:nth-child(1) {
+  height: 7px;
+  animation-delay: 0s;
+}
+
+.voice-wave span:nth-child(2) {
+  height: 14px;
+  animation-delay: 0.18s;
+}
+
+.voice-wave span:nth-child(3) {
+  height: 9px;
+  animation-delay: 0.34s;
+}
+
+@keyframes ghost-down {
+  0% {
+    transform: translateY(-24px) scale(0.9);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(34px) scale(1);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(42px) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes ghost-up {
+  0% {
+    transform: translateY(28px) scale(0.9);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-30px) scale(1);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-40px) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes ghost-left {
+  0% {
+    transform: translateX(38px) scale(0.9);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    transform: translateX(-38px) scale(1);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(-48px) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes ghost-right {
+  0% {
+    transform: translateX(-38px) scale(0.9);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    transform: translateX(42px) scale(1);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(52px) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes ghost-pulse {
+  0%,
+  100% {
+    transform: scale(0.88);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+}
+
+.ghost-hint {
+  pointer-events: none;
+}
+
+.ghost-dot {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(254, 243, 199, 0.92),
+    rgba(245, 158, 11, 0.38) 55%,
+    transparent 72%
+  );
+  border: 2px solid rgba(254, 243, 199, 0.85);
+  box-shadow: 0 0 24px rgba(245, 158, 11, 0.75);
+}
+
+.ghost-down .ghost-dot {
+  animation: ghost-down 1.6s ease-in-out infinite;
+}
+
+.ghost-up .ghost-dot {
+  animation: ghost-up 1.6s ease-in-out infinite;
+}
+
+.ghost-left .ghost-dot {
+  animation: ghost-left 1.6s ease-in-out infinite;
+}
+
+.ghost-right .ghost-dot {
+  animation: ghost-right 1.6s ease-in-out infinite;
+}
+
+.ghost-pulse .ghost-dot {
+  animation: ghost-pulse 1.4s ease-in-out infinite;
+}
+
+.karaoke-word {
+  display: inline-block;
+  margin-right: 0.26em;
+  color: rgba(254, 243, 199, 0.45);
+  transition: color 0.22s ease, text-shadow 0.22s ease;
+}
+
+.karaoke-word.spoken {
+  color: #FEF3C7;
+  text-shadow: 0 0 14px rgba(245, 158, 11, 0.48);
+}
+
+.karaoke-word.current {
+  color: #FFFFFF;
+  text-shadow: 0 0 18px rgba(245, 158, 11, 0.85);
+}
+
+.journey-stage-enter {
+  animation: journey-stage-enter 0.7s ease-out both;
+}
+
+@keyframes journey-stage-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-stage-enter,
+  .ambient-pop,
+  .voice-wave span,
+  .ghost-down .ghost-dot,
+  .ghost-up .ghost-dot,
+  .ghost-left .ghost-dot,
+  .ghost-right .ghost-dot,
+  .ghost-pulse .ghost-dot {
+    animation: none;
+  }
 }

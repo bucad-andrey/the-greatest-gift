@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 680" width="680" height="680" role="img" aria-label="Warm radiant golden glow behind the manger">
+  <defs>
+    <radialGradient id="nativity-glow-manger__core" cx="50%" cy="54%" r="48%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.92"/>
+      <stop offset="28%" stop-color="#FDE68A" stop-opacity="0.58"/>
+      <stop offset="60%" stop-color="#F59E0B" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="root" data-part="root" data-anchor="340,360">
+    <circle cx="340" cy="360" r="326" fill="url(#nativity-glow-manger__core)"/>
+  </g>
+</svg>

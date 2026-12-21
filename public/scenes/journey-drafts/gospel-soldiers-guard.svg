@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 500" width="680" height="500" role="img" aria-label="Two Roman soldiers guarding the sealed tomb">
+  <defs>
+    <linearGradient id="gospel-soldiers-guard__tunic" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#992A2F"/>
+      <stop offset="100%" stop-color="#4A1722"/>
+    </linearGradient>
+    <linearGradient id="gospel-soldiers-guard__armor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="55%" stop-color="#64748B"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="gospel-soldiers-guard__shield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B91C1C"/>
+      <stop offset="100%" stop-color="#5B1420"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at feet line (340, 476 -> 0.50, 0.952) -->
+  <g id="root" data-part="root" data-anchor="340,476">
+    <!-- Left Roman Soldier -->
+    <g data-part="soldier-left" data-pivot="116,472">
+      <ellipse cx="116" cy="476" rx="64" ry="10" fill="#0B1120" opacity="0.45"/>
+      <!-- Legs & sandals -->
+      <rect x="88" y="366" width="22" height="98" rx="7" fill="#C48B66"/>
+      <rect x="122" y="366" width="22" height="98" rx="7" fill="#B57B56"/>
+      <ellipse cx="99" cy="470" rx="18" ry="8" fill="#3D2422"/>
+      <ellipse cx="133" cy="470" rx="18" ry="8" fill="#4A2C26"/>
+      <!-- Crimson cape behind -->
+      <path d="M84,186 C64,234 54,322 52,418 L92,412 L96,214 Z" fill="#6E1D25"/>
+      <!-- Tunic & steel breastplate -->
+      <path d="M82,192 L150,192 L162,380 Q116,390 70,380 Z" fill="url(#gospel-soldiers-guard__tunic)"/>
+      <path d="M82,190 Q116,178 150,190 L146,294 Q116,304 86,294 Z" fill="url(#gospel-soldiers-guard__armor)"/>
+      <!-- Spear held in right hand -->
+      <path d="M148,210 L182,254 L168,268 L136,228 Z" fill="url(#gospel-soldiers-guard__tunic)"/>
+      <circle cx="178" cy="264" r="9.5" fill="#D49A72"/>
+      <line x1="178" y1="68" x2="178" y2="474" stroke="#5A392E" stroke-width="8" stroke-linecap="round"/>
+      <polygon points="178,42 168,74 188,74" fill="#CBD5E1"/>
+      <!-- Shield held by left arm -->
+      <path d="M84,212 L64,264 L80,274 L98,228 Z" fill="url(#gospel-soldiers-guard__tunic)"/>
+      <rect x="44" y="254" width="54" height="106" rx="12" fill="url(#gospel-soldiers-guard__shield)" stroke="#F59E0B" stroke-width="5"/>
+      <circle cx="71" cy="307" r="10" fill="#FDE68A"/>
+      <!-- Neck, head & crested Roman helmet -->
+      <rect x="108" y="160" width="16" height="24" rx="7" fill="#D49A72"/>
+      <ellipse cx="116" cy="142" rx="23" ry="26" fill="#D49A72"/>
+      <circle cx="124" cy="140" r="2.4" fill="#1E1320"/>
+      <!-- Helmet crest & dome -->
+      <path d="M86,112 C94,80 138,80 146,112 Z" fill="#DC2626"/>
+      <path d="M88,136 C88,104 144,104 144,136 L146,144 L86,144 Z" fill="url(#gospel-soldiers-guard__armor)"/>
+    </g>
+
+    <!-- Right Roman Soldier (mirrored guard stance) -->
+    <g data-part="soldier-right" data-pivot="564,472" transform="translate(680 0) scale(-1 1)">
+      <ellipse cx="116" cy="476" rx="64" ry="10" fill="#0B1120" opacity="0.45"/>
+      <rect x="88" y="366" width="22" height="98" rx="7" fill="#C48B66"/>
+      <rect x="122" y="366" width="22" height="98" rx="7" fill="#B57B56"/>
+      <ellipse cx="99" cy="470" rx="18" ry="8" fill="#3D2422"/>
+      <ellipse cx="133" cy="470" rx="18" ry="8" fill="#4A2C26"/>
+      <path d="M84,186 C64,234 54,322 52,418 L92,412 L96,214 Z" fill="#6E1D25"/>
+      <path d="M82,192 L150,192 L162,380 Q116,390 70,380 Z" fill="url(#gospel-soldiers-guard__tunic)"/>
+      <path d="M82,190 Q116,178 150,190 L146,294 Q116,304 86,294 Z" fill="url(#gospel-soldiers-guard__armor)"/>
+      <path d="M148,210 L182,254 L168,268 L136,228 Z" fill="url(#gospel-soldiers-guard__tunic)"/>
+      <circle cx="178" cy="264" r="9.5" fill="#D49A72"/>
+      <line x1="178" y1="68" x2="178" y2="474" stroke="#5A392E" stroke-width="8" stroke-linecap="round"/>
+      <polygon points="178,42 168,74 188,74" fill="#CBD5E1"/>
+      <path d="M84,212 L64,264 L80,274 L98,228 Z" fill="url(#gospel-soldiers-guard__tunic)"/>
+      <rect x="44" y="254" width="54" height="106" rx="12" fill="url(#gospel-soldiers-guard__shield)" stroke="#F59E0B" stroke-width="5"/>
+      <circle cx="71" cy="307" r="10" fill="#FDE68A"/>
+      <rect x="108" y="160" width="16" height="24" rx="7" fill="#D49A72"/>
+      <ellipse cx="116" cy="142" rx="23" ry="26" fill="#D49A72"/>
+      <circle cx="124" cy="140" r="2.4" fill="#1E1320"/>
+      <path d="M86,112 C94,80 138,80 146,112 Z" fill="#DC2626"/>
+      <path d="M88,136 C88,104 144,104 144,136 L146,144 L86,144 Z" fill="url(#gospel-soldiers-guard__armor)"/>
+    </g>
+  </g>
+</svg>

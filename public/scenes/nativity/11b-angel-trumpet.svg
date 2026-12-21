@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Herald angel with golden trumpet">
+  <defs>
+    <linearGradient id="angelRobeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="65%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="angelWingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="60%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <linearGradient id="trumpetGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="60%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </linearGradient>
+  </defs>
+
+  <g id="angel-with-trumpet" transform="translate(6 8)">
+    <g id="wings-back">
+      <path
+        d="M72,72 C52,44 26,28 10,36 C16,50 28,58 40,62 C26,64 18,72 24,80 C34,84 48,80 62,78 Z"
+        fill="url(#angelWingGrad)"
+        opacity="0.88"
+      />
+      <path
+        d="M84,66 C76,34 62,14 48,14 C46,28 52,42 60,54 C54,56 52,64 60,70 Z"
+        fill="url(#angelWingGrad)"
+        opacity="0.72"
+      />
+    </g>
+
+    <path
+      d="M78,70 L102,74 L68,148 C54,142 40,136 28,136 L62,80 Z"
+      fill="url(#angelRobeGrad)"
+    />
+    <path
+      d="M32,130 C44,130 56,136 69,142"
+      fill="none"
+      stroke="#F59E0B"
+      stroke-width="2.6"
+      stroke-linecap="round"
+    />
+
+    <path
+      d="M42,140 L34,150 M52,144 L44,154"
+      stroke="#F1C39B"
+      stroke-width="4.5"
+      stroke-linecap="round"
+    />
+
+    <path
+      d="M90,74 L116,74 L118,84 L88,86 Z"
+      fill="url(#angelRobeGrad)"
+    />
+    <path d="M114,75 L117,84" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="119" cy="79" r="4.5" fill="#F1C39B"/>
+
+    <path d="M112,68 L158,76 L156,82 L111,72 Z" fill="url(#trumpetGold)"/>
+    <polygon points="154,70 168,66 164,90 152,84" fill="url(#trumpetGold)"/>
+    <ellipse cx="166" cy="78" rx="3" ry="12" fill="#FEF3C7" opacity="0.85"/>
+
+    <circle cx="96" cy="56" r="14.5" fill="#F4C79F"/>
+    <path
+      d="M82,54 C80,40 94,34 106,40 C112,44 112,50 108,52 C102,48 94,48 88,54 C86,60 88,66 84,68 C78,66 78,58 82,54 Z"
+      fill="#F59E0B"
+    />
+    <ellipse
+      cx="95"
+      cy="30"
+      rx="16"
+      ry="4.5"
+      fill="none"
+      stroke="#FDE68A"
+      stroke-width="3"
+    />
+  </g>
+</svg>

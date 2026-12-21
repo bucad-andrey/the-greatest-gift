@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Arched wooden Nativity stable">
+  <defs>
+    <linearGradient id="archOuterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B06D2B"/>
+      <stop offset="50%" stop-color="#7D491B"/>
+      <stop offset="100%" stop-color="#4A290D"/>
+    </linearGradient>
+    <linearGradient id="beamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#945721"/>
+      <stop offset="100%" stop-color="#613612"/>
+    </linearGradient>
+  </defs>
+
+  <g id="stable-structure">
+    <path
+      d="M214,414 C210,278 292,158 400,158 C508,158 590,278 586,414 L560,414 C562,294 492,188 400,188 C308,188 238,294 240,414 Z"
+      fill="url(#archOuterGrad)"
+    />
+    <path
+      d="M196,398 C206,262 292,154 400,154 C508,154 594,262 604,398 L584,412 C578,286 502,174 400,174 C298,174 222,286 216,412 Z"
+      fill="#8C521F"
+      opacity="0.75"
+    />
+
+    <g id="interior-rafters" fill="url(#beamGrad)" opacity="0.88">
+      <polygon points="274,244 526,244 532,258 268,258"/>
+      <polygon points="354,186 368,186 306,414 290,414"/>
+      <polygon points="432,186 446,186 510,414 494,414"/>
+      <polygon points="264,296 314,344 306,354 256,308"/>
+      <polygon points="536,296 486,344 494,354 544,308"/>
+    </g>
+
+    <path
+      d="M214,414 Q400,424 586,414"
+      fill="none"
+      stroke="#362010"
+      stroke-width="4"
+      stroke-linecap="round"
+    />
+  </g>
+</svg>

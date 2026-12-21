@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Complete 55-Asset Journey &amp; Animation Workbench</title>
+    <style>
+      :root {
+        --bg: #070c18;
+        --panel: #0f172a;
+        --panel-2: #131e3a;
+        --border: rgba(245, 158, 11, 0.28);
+        --gold: #f59e0b;
+        --cream: #fef3c7;
+        --muted: rgba(254, 243, 199, 0.72);
+        --emerald: #10b981;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 20px 16px 56px;
+        background: var(--bg);
+        color: var(--cream);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      .wrap { max-width: 1340px; margin: 0 auto; }
+      header.top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      h1 { margin: 0; font-size: 22px; }
+      .badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: rgba(245, 158, 11, 0.16);
+        color: var(--gold);
+        border: 1px solid var(--border);
+      }
+      .lead { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(320px, 440px) minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+      @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 16px;
+      }
+      .stage-shell {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+      .phone-frame {
+        position: relative;
+        width: 100%;
+        max-width: 390px;
+        aspect-ratio: 9 / 16;
+        border-radius: 26px;
+        overflow: hidden;
+        border: 2px solid rgba(254, 243, 199, 0.22);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        background: #0b1120;
+        transition: aspect-ratio 0.25s ease, max-width 0.25s ease;
+      }
+      .checker {
+        background-color: #0b1120;
+        background-image:
+          linear-gradient(45deg, #162033 25%, transparent 25%),
+          linear-gradient(-45deg, #162033 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #162033 75%),
+          linear-gradient(-45deg, transparent 75%, #162033 75%);
+        background-size: 20px 20px;
+        background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      }
+      .stage-inner { position: absolute; inset: 0; overflow: hidden; }
+      .layer-node {
+        position: absolute;
+        pointer-events: none;
+        will-change: transform, opacity;
+        transform-origin: center center;
+        transition: opacity 0.2s ease;
+      }
+      .layer-node > div { width: 100%; height: 100%; }
+      .layer-node img, .layer-node svg { display: block; width: 100%; height: 100%; }
+      .mirrored { transform: scaleX(-1); }
+
+      .safe-overlay, .anchors-overlay {
+        position: absolute; inset: 0; pointer-events: none; display: none;
+      }
+      .safe-overlay { z-index: 90; }
+      .anchors-overlay { z-index: 95; }
+      .safe-overlay.active, .anchors-overlay.active { display: block; }
+      .safe-top-mask {
+        position: absolute; top: 0; left: 0; right: 0; height: 17%;
+        background: rgba(220, 38, 38, 0.16);
+        border-bottom: 1.5px dashed rgba(245, 158, 11, 0.85);
+        display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px;
+        font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+      }
+      .safe-bottom-mask {
+        position: absolute; bottom: 0; left: 0; right: 0; height: 32%;
+        background: rgba(220, 38, 38, 0.14);
+        border-top: 1.5px dashed rgba(245, 158, 11, 0.85);
+        display: flex; align-items: flex-start; justify-content: center; padding-top: 5px;
+        font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+      }
+      .safe-box {
+        position: absolute; left: 11%; right: 11%; top: 17%; bottom: 32%;
+        border: 1.5px solid rgba(16, 185, 129, 0.85);
+      }
+      .safe-box::after {
+        content: "SAFE ZONE · 78% W · 17%–68% H";
+        position: absolute; top: 6px; left: 8px; font-size: 9px; font-weight: 700;
+        color: var(--emerald); background: rgba(7, 12, 24, 0.72); padding: 2px 6px; border-radius: 4px;
+      }
+      .anchor-pin { position: absolute; width: 14px; height: 14px; transform: translate(-50%, -50%); }
+      .anchor-pin::before, .anchor-pin::after { content: ""; position: absolute; background: #f59e0b; }
+      .anchor-pin::before { left: 6px; top: 0; width: 2px; height: 14px; }
+      .anchor-pin::after { top: 6px; left: 0; height: 2px; width: 14px; }
+      .anchor-pin span {
+        position: absolute; left: 14px; top: -4px; white-space: nowrap; font-size: 10px; font-weight: 600;
+        color: #fffbeb; background: rgba(11, 17, 32, 0.86); border: 1px solid rgba(245, 158, 11, 0.65);
+        padding: 1px 5px; border-radius: 4px;
+      }
+
+      .controls-grid { display: grid; gap: 14px; }
+      .section-title {
+        margin: 0 0 8px; font-size: 11px; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold);
+      }
+      .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+      button.pill {
+        background: rgba(245, 158, 11, 0.1); color: var(--cream);
+        border: 1px solid var(--border); border-radius: 999px;
+        padding: 5px 11px; font-size: 12px; cursor: pointer;
+      }
+      button.pill:hover { background: rgba(245, 158, 11, 0.24); }
+      button.pill.active { background: var(--gold); color: #0b1120; font-weight: 700; }
+      .slider-row { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
+      .slider-row input[type="range"] { flex: 1; accent-color: var(--gold); }
+      .layer-list { display: flex; flex-direction: column; gap: 5px; max-height: 290px; overflow-y: auto; }
+      .layer-row {
+        display: grid; grid-template-columns: auto 1fr 78px; align-items: center; gap: 8px;
+        padding: 5px 8px; border-radius: 8px; background: rgba(19, 30, 58, 0.65);
+        border: 1px solid rgba(254, 243, 199, 0.08); font-size: 12px;
+      }
+      .layer-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+      .layer-meta { font-size: 10px; color: var(--muted); }
+
+      @keyframes starPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+      @keyframes angelFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-9px); } }
+      @keyframes wingFlutterL { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-5.5deg); } }
+      @keyframes wingFlutterR { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(5.5deg); } }
+      @keyframes camelBob { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-5px) rotate(-1.2deg); } }
+      @keyframes neckNod { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-4deg); } }
+      @keyframes riderSway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(2.4deg); } }
+      @keyframes lanternFlicker { 0%, 100% { opacity: 0.82; } 50% { opacity: 1; } }
+      @keyframes noteDrift { 0%, 100% { transform: translateY(0px); opacity: 0.85; } 50% { transform: translateY(-10px); opacity: 1; } }
+
+      .anim-star [data-anim="star"] { animation: starPulse 3.6s ease-in-out infinite; }
+      .anim-angel [data-anim="angel"] { animation: angelFloat 3.8s ease-in-out infinite; }
+      .anim-angel [data-anim="choir"] { animation: angelFloat 3.2s ease-in-out infinite; }
+      .anim-angel [data-anim="notes"] { animation: noteDrift 3.0s ease-in-out infinite; }
+      .anim-angel [data-part="wings-front"] {
+        transform-box: fill-box; transform-origin: 95% 75%; animation: wingFlutterL 2.8s ease-in-out infinite;
+      }
+      .anim-angel [data-part="wings-back"] {
+        transform-box: fill-box; transform-origin: 5% 75%; animation: wingFlutterR 2.8s ease-in-out infinite;
+      }
+      .anim-camel [data-anim="camel"] { animation: camelBob 2.2s ease-in-out infinite; }
+      .anim-camel [data-part="camel-neck-head"] {
+        transform-box: fill-box; transform-origin: 82% 76%; animation: neckNod 2.2s ease-in-out infinite;
+      }
+      .anim-camel [data-part="rider"] {
+        transform-box: fill-box; transform-origin: 50% 82%; animation: riderSway 2.2s ease-in-out infinite;
+      }
+      .anim-lantern [data-part="lantern-glows"] { animation: lanternFlicker 2.6s ease-in-out infinite; }
+
+      .cards-section { margin-top: 22px; }
+      .asset-grid {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 14px;
+      }
+      .asset-card {
+        background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+        padding: 12px; display: flex; flex-direction: column; gap: 8px;
+      }
+      .asset-thumb {
+        height: 175px; border-radius: 10px; display: flex; align-items: center;
+        justify-content: center; padding: 10px; overflow: hidden;
+      }
+      .asset-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+      .asset-name { font-size: 13px; font-weight: 700; color: var(--cream); }
+      .asset-sub { font-size: 11px; color: var(--muted); line-height: 1.4; }
+      .rig-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+      .rig-chip {
+        font-size: 10px; padding: 2px 6px; border-radius: 4px;
+        background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.25);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div>
+          <span class="badge">Complete Library · 55 Assets (Gates 0–4)</span>
+          <h1>The Greatest Gift — Complete Journey &amp; Animation Workbench</h1>
+          <p class="lead">
+            All 55 rig-ready 1080 × 1920 SVGs across Opening, Nativity, Later Visit, Ministry, Cross, Resurrection, Prayer &amp; Celebration
+          </p>
+        </div>
+        <div class="lead" id="loadModeNote">Loading inline SVGs…</div>
+      </header>
+
+      <div class="layout">
+        <div class="card stage-shell">
+          <div class="phone-frame" id="phoneFrame">
+            <div class="stage-inner" id="stageInner"></div>
+            <div class="safe-overlay active" id="safeOverlay">
+              <div class="safe-top-mask">Top 17% · Captions &amp; HUD</div>
+              <div class="safe-box"></div>
+              <div class="safe-bottom-mask">Bottom 32% · Gesture Hints &amp; Controls</div>
+            </div>
+            <div class="anchors-overlay" id="anchorsOverlay"></div>
+          </div>
+          <div class="slider-row" style="width: 100%; max-width: 390px">
+            <span>Pan</span>
+            <input type="range" id="panSlider" min="-100" max="100" value="0" />
+            <span id="panReadout" style="width: 44px; text-align: right">0%</span>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="card">
+            <h2 class="section-title">0 · Story Shot Preset (Full 23-Shot Journey)</h2>
+            <div class="pill-row" id="shotPills">
+              <button class="pill active" data-shot="risen">Resurrection · Empty Tomb</button>
+              <button class="pill" data-shot="cross">The Cross &amp; Recipient</button>
+              <button class="pill" data-shot="ministry">Ministry · Jesus &amp; Disciples</button>
+              <button class="pill" data-shot="receive">Receive the Gift</button>
+              <button class="pill" data-shot="prayer">Prayer &amp; Celebration</button>
+              <button class="pill" data-shot="gifts">Later Visit · Magi &amp; Gifts</button>
+              <button class="pill" data-shot="birth">Nativity · Birth of Jesus</button>
+              <button class="pill" data-shot="journey">Nativity · The Long Road</button>
+              <button class="pill" data-shot="fields">Nativity · Shepherds' Field</button>
+              <button class="pill" data-shot="caravan">Nativity · Wise Men Caravan</button>
+              <button class="pill" data-shot="choir">Nativity · Heavenly Choir</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="section-title">1 · Device Portrait Crop</h2>
+            <div class="pill-row" id="devicePills">
+              <button class="pill active" data-w="390" data-ar="9 / 16">1080×1920 (9:16)</button>
+              <button class="pill" data-w="360" data-ar="360 / 640">360×640</button>
+              <button class="pill" data-w="375" data-ar="375 / 667">375×667</button>
+              <button class="pill" data-w="390" data-ar="390 / 844">390×844</button>
+              <button class="pill" data-w="412" data-ar="412 / 915">412×915</button>
+              <button class="pill" data-w="430" data-ar="430 / 932">430×932</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="section-title">2 · QA Overlays &amp; Live Motion Tests</h2>
+            <div class="pill-row">
+              <button class="pill active" id="toggleSafe">Safe Zone (78% × 17–68%)</button>
+              <button class="pill" id="toggleAnchors">Anchor Crosshairs</button>
+              <button class="pill active" id="toggleStar">Star Pulse</button>
+              <button class="pill active" id="toggleAngel">Angel Wing &amp; Notes</button>
+              <button class="pill active" id="toggleCamel">Camel Gait &amp; Sway</button>
+              <button class="pill active" id="toggleLantern">Lantern Shimmer</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="section-title">3 · Active Shot Layers &amp; Opacity</h2>
+            <div class="layer-list" id="layerList"></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="cards-section">
+        <h2 class="section-title">All 55 Journey Assets (Isolated Transparency &amp; Rig Parts)</h2>
+        <div class="asset-grid" id="assetGrid"></div>
+      </section>
+    </div>
+
+    <script>
+      const CATALOG = [
+        { id: "nativity-sky-midnight", file: "./nativity-sky-midnight.svg", label: "Midnight Sky", viewBox: "0 0 1080 1920", anchor: "center", rigParts: ["constellations", "stars-far", "stars-bright"] },
+        { id: "nativity-constellations-overlay", file: "./nativity-constellations-overlay.svg", label: "Constellations Overlay", viewBox: "0 0 1080 1200", anchor: "center", rigParts: ["lines", "nodes"] },
+        { id: "nativity-clouds-drift", file: "./nativity-clouds-drift.svg", label: "3-Frame Night Clouds", viewBox: "0 0 3240 900", anchor: "panoramic-center", rigParts: ["clouds-upper", "clouds-mid", "clouds-low"] },
+        { id: "nativity-star-bethlehem", file: "./nativity-star-bethlehem.svg", label: "Star of Bethlehem", viewBox: "0 0 480 560", anchor: "star-core", rigParts: ["guiding-beam", "outer-halo", "rays-secondary", "rays-primary", "core"] },
+        { id: "nativity-glow-heavenly", file: "./nativity-glow-heavenly.svg", label: "Heavenly Choir Bloom", viewBox: "0 0 1080 1200", anchor: "center", rigParts: ["sunburst", "bloom"] },
+        { id: "nativity-hills-panoramic", file: "./nativity-hills-panoramic.svg", label: "3-Frame Panoramic Hills", viewBox: "0 0 3240 1920", anchor: "panoramic-center", rigParts: ["mountains-far", "hills-mid", "terrain-path", "foreground-slope"] },
+        { id: "nativity-village-bethlehem", file: "./nativity-village-bethlehem.svg", label: "Lantern-Lit Bethlehem", viewBox: "0 0 1080 520", anchor: "ground-base", rigParts: ["houses-upper", "houses-lower", "windows", "lantern-glows"] },
+        { id: "nativity-glow-starlight", file: "./nativity-glow-starlight.svg", label: "Starlight Shafts & Glow", viewBox: "0 0 1080 1920", anchor: "center", rigParts: ["light-shafts", "angel-bloom", "village-haze", "motes"] },
+        { id: "nativity-angel-announce", file: "./nativity-angel-announce.svg", label: "Central Announcing Angel", viewBox: "0 0 520 560", anchor: "torso", rigParts: ["aura", "wings-back", "wings-front", "robe", "arm-back", "arm-front", "head", "halo"] },
+        { id: "nativity-angel-trumpet", file: "./nativity-angel-trumpet.svg", label: "Choir Trumpet Angel", viewBox: "0 0 460 500", anchor: "torso", rigParts: ["aura", "wings-back", "wings-front", "robe", "head", "arm-front", "prop"] },
+        { id: "nativity-music-notes", file: "./nativity-music-notes.svg", label: "Floating Musical Notes", viewBox: "0 0 720 320", anchor: "center", rigParts: ["note-1", "note-2", "note-3", "note-4", "note-5"] },
+        { id: "nativity-wiseman1-camel-travel", file: "./nativity-wiseman1-camel-travel.svg", label: "Wise Man 1 (Crimson · Gold)", viewBox: "0 0 560 560", anchor: "saddle", rigParts: ["camel-legs-back", "camel-body", "camel-neck-head", "camel-legs-front", "saddle", "rider", "prop"] },
+        { id: "nativity-wiseman2-camel-travel", file: "./nativity-wiseman2-camel-travel.svg", label: "Wise Man 2 (Teal · Frankincense)", viewBox: "0 0 560 560", anchor: "saddle", rigParts: ["camel-legs-back", "camel-body", "camel-neck-head", "camel-legs-front", "saddle", "rider", "prop"] },
+        { id: "nativity-wiseman3-camel-travel", file: "./nativity-wiseman3-camel-travel.svg", label: "Wise Man 3 (Plum · Myrrh)", viewBox: "0 0 560 560", anchor: "saddle", rigParts: ["camel-legs-back", "camel-body", "camel-neck-head", "camel-legs-front", "saddle", "rider", "prop"] },
+        { id: "nativity-foreground-ridge", file: "./nativity-foreground-ridge.svg", label: "3-Frame Foreground Ridge", viewBox: "0 0 3240 620", anchor: "panoramic-bottom", rigParts: ["foliage", "ridge"] },
+        { id: "nativity-mary-donkey-travel", file: "./nativity-mary-donkey-travel.svg", label: "Mary Riding Donkey (Seated)", viewBox: "0 0 540 520", anchor: "saddle", rigParts: ["donkey-legs-back", "donkey-body", "donkey-neck-head", "donkey-legs-front", "saddle", "rider", "head"] },
+        { id: "nativity-mary-journey", file: "./nativity-mary-journey.svg", label: "Mary Riding (Solo)", viewBox: "0 0 360 440", anchor: "saddle", rigParts: ["robe", "torso", "arm-front", "head"] },
+        { id: "nativity-donkey-travel", file: "./nativity-donkey-travel.svg", label: "Donkey (Traveling)", viewBox: "0 0 440 400", anchor: "saddle", rigParts: ["legs-back", "tail", "body", "neck-head", "legs-front", "saddle"] },
+        { id: "nativity-joseph-walk", file: "./nativity-joseph-walk.svg", label: "Joseph Walking + Lantern", viewBox: "0 0 380 520", anchor: "feet", rigParts: ["feet", "robe", "arm-back", "torso", "head", "arm-front", "prop"] },
+        { id: "nativity-lantern-glow", file: "./nativity-lantern-glow.svg", label: "Warm Lantern Glow", viewBox: "0 0 280 280", anchor: "center", rigParts: ["root"] },
+        { id: "nativity-villagers-group", file: "./nativity-villagers-group.svg", label: "Bethlehem Villagers", viewBox: "0 0 640 360", anchor: "feet", rigParts: ["villager-1", "villager-2", "villager-3"] },
+        { id: "nativity-stable-arch", file: "./nativity-stable-arch.svg", label: "Wooden Stable Arch", viewBox: "0 0 880 760", anchor: "ground-base", rigParts: ["interior", "structure", "straw-floor"] },
+        { id: "nativity-glow-manger", file: "./nativity-glow-manger.svg", label: "Golden Manger Glow", viewBox: "0 0 680 680", anchor: "center", rigParts: ["root"] },
+        { id: "nativity-manger-baby-jesus", file: "./nativity-manger-baby-jesus.svg", label: "Baby Jesus in Manger", viewBox: "0 0 420 340", anchor: "ground-base", rigParts: ["halo", "straw", "baby-jesus", "manger-frame"] },
+        { id: "nativity-mary-kneel", file: "./nativity-mary-kneel.svg", label: "Mary Kneeling", viewBox: "0 0 360 460", anchor: "feet", rigParts: ["robe", "torso", "arm-front", "head"] },
+        { id: "nativity-joseph-stand", file: "./nativity-joseph-stand.svg", label: "Joseph Standing", viewBox: "0 0 380 540", anchor: "feet", rigParts: ["robe", "arm-back", "torso", "arm-front", "head"] },
+        { id: "nativity-shepherd-watch", file: "./nativity-shepherd-watch.svg", label: "Shepherd Keeping Watch", viewBox: "0 0 380 520", anchor: "feet", rigParts: ["robe", "arm-front", "torso", "head", "prop"] },
+        { id: "nativity-shepherd-praise", file: "./nativity-shepherd-praise.svg", label: "Shepherd in Praise", viewBox: "0 0 380 460", anchor: "feet", rigParts: ["robe", "arm-back", "torso", "arm-front", "head"] },
+        { id: "nativity-sheep-flock", file: "./nativity-sheep-flock.svg", label: "Sheep Flock (3)", viewBox: "0 0 540 260", anchor: "feet", rigParts: ["sheep-1", "sheep-2", "sheep-3"] },
+        { id: "nativity-lamb-standing", file: "./nativity-lamb-standing.svg", label: "Gentle Lamb", viewBox: "0 0 240 220", anchor: "feet", rigParts: ["legs", "body", "head"] },
+        { id: "nativity-campfire-glow", file: "./nativity-campfire-glow.svg", label: "Field Campfire & Glow", viewBox: "0 0 340 320", anchor: "ground-base", rigParts: ["glow", "embers", "flames", "logs"] },
+        { id: "visit-sky-twilight", file: "./visit-sky-twilight.svg", label: "Changing Twilight Sky", viewBox: "0 0 1080 1920", anchor: "center", rigParts: ["moon", "stars", "twilight-clouds"] },
+        { id: "visit-house-bethlehem", file: "./visit-house-bethlehem.svg", label: "Bethlehem House", viewBox: "0 0 760 720", anchor: "ground-base", rigParts: ["roof", "walls", "doorway", "lantern"] },
+        { id: "visit-mary-child-jesus", file: "./visit-mary-child-jesus.svg", label: "Mary & Young Child Jesus", viewBox: "0 0 460 500", anchor: "feet", rigParts: ["mary", "child-jesus", "child-halo"] },
+        { id: "visit-magi-walk", file: "./visit-magi-walk.svg", label: "Magi Walking (3)", viewBox: "0 0 680 500", anchor: "feet", rigParts: ["magus-1", "magus-2", "magus-3"] },
+        { id: "visit-magi-kneel", file: "./visit-magi-kneel.svg", label: "Magi Kneeling (3)", viewBox: "0 0 680 440", anchor: "feet", rigParts: ["magus-1", "magus-2", "magus-3"] },
+        { id: "visit-camel-kneel", file: "./visit-camel-kneel.svg", label: "Resting Kneeling Camel", viewBox: "0 0 500 360", anchor: "ground-base", rigParts: ["legs-folded", "body", "neck-head", "saddle"] },
+        { id: "visit-gift-gold", file: "./visit-gift-gold.svg", label: "Gift of Gold", viewBox: "0 0 260 260", anchor: "ground-base", rigParts: ["lid", "coins", "sparkles"] },
+        { id: "visit-gift-frankincense", file: "./visit-gift-frankincense.svg", label: "Gift of Frankincense", viewBox: "0 0 260 260", anchor: "ground-base", rigParts: ["smoke", "vessel"] },
+        { id: "visit-gift-myrrh", file: "./visit-gift-myrrh.svg", label: "Gift of Myrrh", viewBox: "0 0 260 260", anchor: "ground-base", rigParts: ["vessel"] },
+        { id: "gospel-jesus-adult", file: "./gospel-jesus-adult.svg", label: "Adult Jesus Teaching", viewBox: "0 0 420 560", anchor: "feet", rigParts: ["robe", "arm-left", "arm-right", "torso", "head"] },
+        { id: "gospel-disciples-group", file: "./gospel-disciples-group.svg", label: "Disciples Listening (3)", viewBox: "0 0 640 460", anchor: "feet", rigParts: ["disciple-1", "disciple-2", "disciple-3"] },
+        { id: "gospel-recipient-modern", file: "./gospel-recipient-modern.svg", label: "Modern Recipient (3/4 Back)", viewBox: "0 0 380 520", anchor: "feet", rigParts: ["legs", "arm-left", "arm-right", "torso", "scarf", "head"] },
+        { id: "gospel-water-reflections", file: "./gospel-water-reflections.svg", label: "Water & Light Reflections", viewBox: "0 0 1080 560", anchor: "center", rigParts: ["water-plane", "reflections"] },
+        { id: "gospel-shadows-separation", file: "./gospel-shadows-separation.svg", label: "Separation Shadows & Chasm", viewBox: "0 0 1080 1920", anchor: "center", rigParts: ["chasm-left", "chasm-right", "rift-mist"] },
+        { id: "gospel-cross-symbolic", file: "./gospel-cross-symbolic.svg", label: "Symbolic Empty Cross", viewBox: "0 0 560 720", anchor: "ground-base", rigParts: ["hill-crest", "cross-beams"] },
+        { id: "gospel-glow-cross", file: "./gospel-glow-cross.svg", label: "Cross Crimson/Gold Glow", viewBox: "0 0 1080 1200", anchor: "center", rigParts: ["rays"] },
+        { id: "gospel-tomb-entrance", file: "./gospel-tomb-entrance.svg", label: "Garden Tomb (Empty)", viewBox: "0 0 760 660", anchor: "ground-base", rigParts: ["rock-shell", "chamber", "track"] },
+        { id: "gospel-tomb-stone", file: "./gospel-tomb-stone.svg", label: "Rollable Tomb Stone", viewBox: "0 0 380 380", anchor: "center-roll", rigParts: ["facets"] },
+        { id: "gospel-soldiers-guard", file: "./gospel-soldiers-guard.svg", label: "Roman Guards (2)", viewBox: "0 0 680 500", anchor: "feet", rigParts: ["soldier-left", "soldier-right"] },
+        { id: "gospel-women-tomb", file: "./gospel-women-tomb.svg", label: "Women at Empty Tomb", viewBox: "0 0 460 480", anchor: "feet", rigParts: ["woman-1", "woman-2"] },
+        { id: "gospel-sunrise-glow", file: "./gospel-sunrise-glow.svg", label: "Resurrection Sunrise Sky", viewBox: "0 0 1080 1920", anchor: "center", rigParts: ["rays", "sun-bloom"] },
+        { id: "gospel-hands-receive", file: "./gospel-hands-receive.svg", label: "Open Receiving Hands", viewBox: "0 0 680 520", anchor: "center", rigParts: ["aura", "gift-heart", "hand-left", "hand-right"] },
+        { id: "closing-emerald-glow", file: "./closing-emerald-glow.svg", label: "Prayer Emerald Glow", viewBox: "0 0 1080 1920", anchor: "center", rigParts: ["motes"] },
+        { id: "closing-gift-ribbon", file: "./closing-gift-ribbon.svg", label: "Christmas Gift & Ribbon", viewBox: "0 0 640 520", anchor: "ground-base", rigParts: ["box-base", "box-lid", "ribbon-bow", "sparkles"] },
+      ];
+
+      const BASE_ENV = [
+        { id: "sky", file: "./nativity-sky-midnight.svg", label: "Midnight Sky", leftPct: 0, topPct: 0, widthPct: 100, heightPct: 100, zIndex: 1, depth: 0.08, anchor: { xPct: 50, yPct: 50, type: "center" } },
+        { id: "constellations", file: "./nativity-constellations-overlay.svg", label: "Constellations", leftPct: 0, topPct: 0, widthPct: 100, heightPct: 62.5, zIndex: 2, depth: 0.12, anchor: { xPct: 50, yPct: 31, type: "center" } },
+        { id: "clouds", file: "./nativity-clouds-drift.svg", label: "Panoramic Clouds", leftPct: -100, topPct: 4, widthPct: 300, heightPct: 46.8, zIndex: 3, depth: 0.2, anchor: { xPct: 50, yPct: 26, type: "panoramic" } },
+        { id: "star", file: "./nativity-star-bethlehem.svg", label: "Star of Bethlehem", leftPct: 27.96, topPct: 2.34, widthPct: 44.07, heightPct: 28.91, zIndex: 4, depth: 0.16, animKey: "star", anchor: { xPct: 50, yPct: 14.5, type: "star-core" } },
+        { id: "hills", file: "./nativity-hills-panoramic.svg", label: "Panoramic Hills", leftPct: -100, topPct: 0, widthPct: 300, heightPct: 100, zIndex: 10, depth: 0.45, anchor: { xPct: 50, yPct: 73, type: "panoramic" } },
+        { id: "village", file: "./nativity-village-bethlehem.svg", label: "Bethlehem Village", leftPct: 0, topPct: 39.58, widthPct: 100, heightPct: 27.08, zIndex: 12, depth: 0.34, anchor: { xPct: 50, yPct: 61.5, type: "ground" } },
+        { id: "glow", file: "./nativity-glow-starlight.svg", label: "Starlight Glow", leftPct: 0, topPct: 0, widthPct: 100, heightPct: 100, zIndex: 18, depth: 0.25, anchor: { xPct: 50, yPct: 50, type: "center" } },
+        { id: "ridge", file: "./nativity-foreground-ridge.svg", label: "Foreground Ridge", leftPct: -100, topPct: 68, widthPct: 300, heightPct: 32.3, zIndex: 34, depth: 0.92, anchor: { xPct: 50, yPct: 84, type: "bottom" } },
+      ];
+
+      const SHOTS = {
+        risen: [
+          { id: "sunrise", file: "./gospel-sunrise-glow.svg", label: "Resurrection Sunrise", leftPct: 0, topPct: 0, widthPct: 100, heightPct: 100, zIndex: 1, depth: 0.1, anchor: { xPct: 50, yPct: 50, type: "center" } },
+          { id: "hills", file: "./nativity-hills-panoramic.svg", label: "Panoramic Hills", leftPct: -100, topPct: 0, widthPct: 300, heightPct: 100, zIndex: 10, depth: 0.45, anchor: { xPct: 50, yPct: 73, type: "panoramic" } },
+          { id: "tomb", file: "./gospel-tomb-entrance.svg", label: "Empty Tomb", leftPct: 14, topPct: 37, widthPct: 76, heightPct: 38, zIndex: 21, depth: 0.62, anchor: { xPct: 52, yPct: 73, type: "ground" } },
+          { id: "stone", file: "./gospel-tomb-stone.svg", label: "Rolled Stone", leftPct: 68, topPct: 53, widthPct: 34, heightPct: 19, zIndex: 25, depth: 0.68, anchor: { xPct: 85, yPct: 62.5, type: "center-roll" } },
+          { id: "women", file: "./gospel-women-tomb.svg", label: "Women at Tomb", leftPct: 2, topPct: 50, widthPct: 44, heightPct: 26, zIndex: 27, depth: 0.74, anchor: { xPct: 24, yPct: 75, type: "feet" } },
+          { id: "ridge", file: "./nativity-foreground-ridge.svg", label: "Foreground Ridge", leftPct: -100, topPct: 68, widthPct: 300, heightPct: 32.3, zIndex: 34, depth: 0.92, anchor: { xPct: 50, yPct: 84, type: "bottom" } },
+        ],
+        cross: [
+          { id: "sky", file: "./nativity-sky-midnight.svg", label: "Midnight Sky", leftPct: 0, topPct: 0, widthPct: 100, heightPct: 100, zIndex: 1, depth: 0.08, anchor: { xPct: 50, yPct: 50, type: "center" } },
+          { id: "shadows", file: "./gospel-shadows-separation.svg", label: "Separation Shadows", leftPct: 0, topPct: 0, widthPct: 100, heightPct: 100, zIndex: 12, depth: 0.3, anchor: { xPct: 50, yPct: 50, type: "center" } },
+          { id: "cross-glow", file: "./gospel-glow-cross.svg", label: "Cross Backlight", leftPct: 0, topPct: 10, widthPct: 100, heightPct: 64, zIndex: 20, depth: 0.24, animKey: "star", anchor: { xPct: 50, yPct: 42, type: "center" } },
+          { id: "cross", file: "./gospel-cross-symbolic.svg", label: "Symbolic Cross", leftPct: 22, topPct: 28, widthPct: 56, heightPct: 44, zIndex: 24, depth: 0.66, anchor: { xPct: 50, yPct: 70, type: "ground" } },
+          { id: "recipient", file: "./gospel-recipient-modern.svg", label: "Modern Recipient", leftPct: 10, topPct: 55, widthPct: 34, heightPct: 27, zIndex: 30, depth: 0.84, anchor: { xPct: 27, yPct: 81, type: "feet" } },
+          { id: "ridge", file: "./nativity-foreground-ridge.svg", label: "Foreground Ridge", leftPct: -100, topPct: 68, widthPct: 300, heightPct: 32.3, zIndex: 34, depth: 0.92, anchor: { xPct: 50, yPct: 84, type: "bottom" } },
+        ],
+        ministry: [
+          { id: "twilight", file: "./visit-sky-twilight.svg", label: "Twilight Sky", leftPct: 0, topPct: 0, widthPct: 100, heightPct: 100, zIndex: 1, depth: 0.08, anchor: { xPct: 50, yPct: 50, type: "center" } },
+          { id: "water", file: "./gospel-water-reflections.svg", label: "Water Reflections", leftPct: 0, topPct: 56, widthPct: 100, heightPct: 32, zIndex: 15, depth: 0.52, anchor: { xPct: 50, yPct: 72, type: "center" } },
+          { id: "disciples", file: "./gospel-disciples-group.svg", label: "Disciples", leftPct: 7, topPct: 51, widthPct: 86, heightPct: 26, zIndex: 25, depth: 0.7, anchor: { xPct: 50, yPct: 76, type: "feet" } },
+          { id: "jesus", file: "./gospel-jesus-adult.svg", label: "Adult Jesus", leftPct: 30, topPct: 44, widthPct: 40, heightPct: 32, zIndex: 27, depth: 0.74, anchor: { xPct: 50, yPct: 75, type: "feet" } },
+          { id: "ridge", file: "./nativity-foreground-ridge.svg", label: "Foreground Ridge", leftPct: -100, topPct: 68, widthPct: 300, heightPct: 32.3, zIndex: 34, depth: 0.92, anchor: { xPct: 50, yPct: 84, type: "bottom" } },
+        ],
+        receive: [
+          { id: "sunrise", file: "./gospel-sunrise-glow.svg", label: "Radiant Sunrise", leftPct: 0, topPct: 0, widthPct: 100, heightPct: 100, zIndex: 1, depth: 0.1, anchor: { xPct: 50, yPct: 50, type: "center" } },
+          { id: "water", file: "./gospel-water-reflections.svg", label: "Water Reflections", leftPct: 0, topPct: 60, widthPct: 100, heightPct: 32, zIndex: 15, depth: 0.52, anchor: { xPct: 50, yPct: 76, type: "center" } },
+          { id: "hands", file: "./gospel-hands-receive.svg", label: "Receiving Hands", leftPct: 12, topPct: 32, widthPct: 76, heightPct: 35, zIndex: 28, depth: 0.8, animKey: "angel", anchor: { xPct: 50, yPct: 50, type: "center" } },
+        ],
+        prayer: [
+          { id: "emerald", file: "./closing-emerald-glow.svg", label: "Salvation Emerald Glow", leftPct: 0, topPct: 0, widthPct: 100, heightPct: 100, zIndex: 1, depth: 0.12, anchor: { xPct: 50, yPct: 50, type: "center" } },
+          { id: "gift", file: "./closing-gift-ribbon.svg", label: "Christmas Gift & Ribbon", leftPct: 19, topPct: 34, widthPct: 62, heightPct: 32, zIndex: 28, depth: 0.78, animKey: "angel", anchor: { xPct: 50, yPct: 62, type: "ground" } },
+        ],
+        gifts: [
+          { id: "twilight", file: "./visit-sky-twilight.svg", label: "Twilight Sky", leftPct: 0, topPct: 0, widthPct: 100, heightPct: 100, zIndex: 1, depth: 0.08, anchor: { xPct: 50, yPct: 50, type: "center" } },
+          ...BASE_ENV.filter((l) => !["sky", "village"].includes(l.id)),
+          { id: "house", file: "./visit-house-bethlehem.svg", label: "Bethlehem House", leftPct: -6, topPct: 38, widthPct: 64, heightPct: 36, zIndex: 20, depth: 0.6, anchor: { xPct: 26, yPct: 73, type: "ground" } },
+          { id: "camel-rest", file: "./visit-camel-kneel.svg", label: "Kneeling Camel", leftPct: 60, topPct: 56, widthPct: 42, heightPct: 17, zIndex: 22, depth: 0.64, anchor: { xPct: 81, yPct: 71, type: "ground" } },
+          { id: "mary-child", file: "./visit-mary-child-jesus.svg", label: "Mary & Child Jesus", leftPct: 6, topPct: 50, widthPct: 37, heightPct: 24, zIndex: 24, depth: 0.68, anchor: { xPct: 24, yPct: 73, type: "feet" } },
+          { id: "magi-kneel", file: "./visit-magi-kneel.svg", label: "Kneeling Magi", leftPct: 38, topPct: 55, widthPct: 60, heightPct: 22, zIndex: 27, depth: 0.74, anchor: { xPct: 68, yPct: 76, type: "feet" } },
+          { id: "gift-gold", file: "./visit-gift-gold.svg", label: "Gold", leftPct: 32, topPct: 68, widthPct: 14, heightPct: 8, zIndex: 29, depth: 0.78, anchor: { xPct: 39, yPct: 75, type: "ground" } },
+          { id: "gift-frank", file: "./visit-gift-frankincense.svg", label: "Frankincense", leftPct: 45, topPct: 68, widthPct: 14, heightPct: 8, zIndex: 29, depth: 0.78, anchor: { xPct: 52, yPct: 75, type: "ground" } },
+          { id: "gift-myrrh", file: "./visit-gift-myrrh.svg", label: "Myrrh", leftPct: 58, topPct: 68, widthPct: 14, heightPct: 8, zIndex: 29, depth: 0.78, anchor: { xPct: 65, yPct: 75, type: "ground" } },
+        ],
+        magiWalk: [
+          { id: "twilight", file: "./visit-sky-twilight.svg", label: "Twilight Sky", leftPct: 0, topPct: 0, widthPct: 100, heightPct: 100, zIndex: 1, depth: 0.08, anchor: { xPct: 50, yPct: 50, type: "center" } },
+          ...BASE_ENV.filter((l) => !["sky", "village"].includes(l.id)),
+          { id: "house", file: "./visit-house-bethlehem.svg", label: "Bethlehem House", leftPct: -8, topPct: 38, widthPct: 62, heightPct: 36, zIndex: 20, depth: 0.6, anchor: { xPct: 24, yPct: 73, type: "ground" } },
+          { id: "mary-child", file: "./visit-mary-child-jesus.svg", label: "Mary & Child Jesus", leftPct: 4, topPct: 50, widthPct: 36, heightPct: 24, zIndex: 24, depth: 0.68, anchor: { xPct: 22, yPct: 73, type: "feet" } },
+          { id: "magi-walk", file: "./visit-magi-walk.svg", label: "Walking Magi", leftPct: 36, topPct: 51, widthPct: 62, heightPct: 26, zIndex: 26, depth: 0.72, anchor: { xPct: 67, yPct: 76, type: "feet" } },
+        ],
+        birth: [
+          ...BASE_ENV.filter((l) => l.id !== "village"),
+          { id: "stable", file: "./nativity-stable-arch.svg", label: "Wooden Stable", leftPct: 6, topPct: 33, widthPct: 88, heightPct: 43, zIndex: 20, depth: 0.62, anchor: { xPct: 50, yPct: 74, type: "ground" } },
+          { id: "manger-glow", file: "./nativity-glow-manger.svg", label: "Manger Glow", leftPct: 16, topPct: 42, widthPct: 68, heightPct: 38, zIndex: 21, depth: 0.64, animKey: "star", anchor: { xPct: 50, yPct: 61, type: "center" } },
+          { id: "mary-kneel", file: "./nativity-mary-kneel.svg", label: "Mary Kneeling", leftPct: 13, topPct: 51, widthPct: 34, heightPct: 24.5, zIndex: 25, depth: 0.68, anchor: { xPct: 30, yPct: 74.5, type: "feet" } },
+          { id: "joseph-stand", file: "./nativity-joseph-stand.svg", label: "Joseph Standing", leftPct: 53, topPct: 46, widthPct: 36, heightPct: 29, zIndex: 25, depth: 0.68, anchor: { xPct: 71, yPct: 74, type: "feet" } },
+          { id: "baby-jesus", file: "./nativity-manger-baby-jesus.svg", label: "Baby Jesus in Manger", leftPct: 33, topPct: 58, widthPct: 34, heightPct: 16, zIndex: 26, depth: 0.7, anchor: { xPct: 50, yPct: 73, type: "ground" } },
+        ],
+        journey: [
+          ...BASE_ENV,
+          { id: "villagers", file: "./nativity-villagers-group.svg", label: "Villagers (Praising)", leftPct: 4, topPct: 55, widthPct: 46, heightPct: 16, zIndex: 19, depth: 0.56, anchor: { xPct: 27, yPct: 70, type: "feet" } },
+          { id: "mary-donkey", file: "./nativity-mary-donkey-travel.svg", label: "Mary Seated on Donkey", leftPct: 11, topPct: 50, widthPct: 50, heightPct: 27.5, zIndex: 27, depth: 0.76, animKey: "camel", anchor: { xPct: 37, yPct: 65, type: "saddle" } },
+          { id: "joseph-walk", file: "./nativity-joseph-walk.svg", label: "Joseph Walking", leftPct: 54, topPct: 50, widthPct: 36, heightPct: 28, zIndex: 28, depth: 0.78, anchor: { xPct: 72, yPct: 77, type: "feet" } },
+          { id: "lantern-glow", file: "./nativity-lantern-glow.svg", label: "Lantern Glow", leftPct: 49, topPct: 58, widthPct: 26, heightPct: 15, zIndex: 29, depth: 0.79, animKey: "star", anchor: { xPct: 62, yPct: 65, type: "center" } },
+        ],
+        fields: [
+          ...BASE_ENV,
+          { id: "campfire", file: "./nativity-campfire-glow.svg", label: "Campfire", leftPct: 42, topPct: 60, widthPct: 26, heightPct: 14, zIndex: 25, depth: 0.75, animKey: "star", anchor: { xPct: 55, yPct: 72, type: "ground" } },
+          { id: "shepherd1", file: "./nativity-shepherd-watch.svg", label: "Shepherd Watch", leftPct: 8, topPct: 49, widthPct: 34, heightPct: 27, zIndex: 26, depth: 0.74, anchor: { xPct: 25, yPct: 75, type: "feet" } },
+          { id: "shepherd2", file: "./nativity-shepherd-praise.svg", label: "Shepherd Praise", leftPct: 28, topPct: 53, widthPct: 33, heightPct: 23, zIndex: 27, depth: 0.76, anchor: { xPct: 44, yPct: 75, type: "feet" } },
+          { id: "sheep", file: "./nativity-sheep-flock.svg", label: "Sheep Flock", leftPct: 46, topPct: 64, widthPct: 50, heightPct: 14, zIndex: 28, depth: 0.78, anchor: { xPct: 71, yPct: 77, type: "feet" } },
+          { id: "lamb", file: "./nativity-lamb-standing.svg", label: "Gentle Lamb", leftPct: 16, topPct: 67, widthPct: 19, heightPct: 10, zIndex: 29, depth: 0.8, anchor: { xPct: 25, yPct: 76, type: "feet" } },
+        ],
+        star: BASE_ENV.filter((l) => l.id !== "village"),
+        styleframe: [
+          ...BASE_ENV,
+          { id: "angel", file: "./nativity-angel-announce.svg", label: "Announcing Angel", leftPct: 26.02, topPct: 19.95, widthPct: 47.96, heightPct: 29.06, zIndex: 24, depth: 0.68, animKey: "angel", anchor: { xPct: 50, yPct: 34.5, type: "torso" } },
+          { id: "wm1", file: "./nativity-wiseman1-camel-travel.svg", label: "Lead Wise Man", leftPct: 26.94, topPct: 53.13, widthPct: 51.85, heightPct: 29.17, zIndex: 28, depth: 0.78, animKey: "camel", anchor: { xPct: 54, yPct: 67.5, type: "saddle" } },
+        ],
+        caravan: [
+          ...BASE_ENV,
+          { id: "wm3", file: "./nativity-wiseman3-camel-travel.svg", label: "Wise Man 3 (Plum)", leftPct: 62, topPct: 51.5, widthPct: 40, heightPct: 22.5, zIndex: 26, depth: 0.7, animKey: "camel", anchor: { xPct: 82.8, yPct: 62.6, type: "saddle" } },
+          { id: "wm2", file: "./nativity-wiseman2-camel-travel.svg", label: "Wise Man 2 (Teal)", leftPct: 36, topPct: 53.2, widthPct: 43, heightPct: 24.2, zIndex: 27, depth: 0.74, animKey: "camel", anchor: { xPct: 58.4, yPct: 65.1, type: "saddle" } },
+          { id: "wm1", file: "./nativity-wiseman1-camel-travel.svg", label: "Wise Man 1 (Crimson)", leftPct: 8, topPct: 55.2, widthPct: 47, heightPct: 26.4, zIndex: 28, depth: 0.78, animKey: "camel", anchor: { xPct: 32.5, yPct: 68.2, type: "saddle" } },
+        ],
+        choir: [
+          ...BASE_ENV,
+          { id: "heaven-bloom", file: "./nativity-glow-heavenly.svg", label: "Heavenly Bloom", leftPct: 0, topPct: 8, widthPct: 100, heightPct: 62.5, zIndex: 6, depth: 0.22, anchor: { xPct: 50, yPct: 34, type: "center" } },
+          { id: "notes", file: "./nativity-music-notes.svg", label: "Musical Notes", leftPct: 11, topPct: 16, widthPct: 78, heightPct: 19.5, zIndex: 25, depth: 0.7, animKey: "notes", anchor: { xPct: 50, yPct: 25.5, type: "center" } },
+          { id: "choir-l1", file: "./nativity-angel-trumpet.svg", label: "Trumpet Angel (Left Top)", leftPct: 2, topPct: 24, widthPct: 32, heightPct: 19.5, zIndex: 22, depth: 0.62, animKey: "choir", anchor: { xPct: 17.3, yPct: 33.8, type: "torso" } },
+          { id: "choir-r1", file: "./nativity-angel-trumpet.svg", label: "Trumpet Angel (Right Top)", leftPct: 66, topPct: 24, widthPct: 32, heightPct: 19.5, zIndex: 22, depth: 0.62, animKey: "choir", mirrorX: true, anchor: { xPct: 82.7, yPct: 33.8, type: "torso" } },
+          { id: "choir-l2", file: "./nativity-angel-trumpet.svg", label: "Trumpet Angel (Left Low)", leftPct: 8, topPct: 40, widthPct: 28, heightPct: 17, zIndex: 23, depth: 0.65, animKey: "choir", anchor: { xPct: 21.4, yPct: 48.5, type: "torso" } },
+          { id: "choir-r2", file: "./nativity-angel-trumpet.svg", label: "Trumpet Angel (Right Low)", leftPct: 64, topPct: 40, widthPct: 28, heightPct: 17, zIndex: 23, depth: 0.65, animKey: "choir", mirrorX: true, anchor: { xPct: 78.6, yPct: 48.5, type: "torso" } },
+          { id: "angel", file: "./nativity-angel-announce.svg", label: "Announcing Angel", leftPct: 26.02, topPct: 23.5, widthPct: 47.96, heightPct: 29.06, zIndex: 24, depth: 0.68, animKey: "angel", anchor: { xPct: 50, yPct: 38, type: "torso" } },
+        ],
+      };
+
+      const phoneFrame = document.getElementById("phoneFrame");
+      const stageInner = document.getElementById("stageInner");
+      const anchorsOverlay = document.getElementById("anchorsOverlay");
+      const layerList = document.getElementById("layerList");
+      const assetGrid = document.getElementById("assetGrid");
+      const loadModeNote = document.getElementById("loadModeNote");
+      const panSlider = document.getElementById("panSlider");
+      const panReadout = document.getElementById("panReadout");
+
+      const svgCache = new Map();
+      const layerEls = new Map();
+      stageInner.classList.add("anim-star", "anim-angel", "anim-camel", "anim-lantern");
+
+      async function fetchSvg(file) {
+        if (svgCache.has(file)) return svgCache.get(file);
+        try {
+          const res = await fetch(file);
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const txt = await res.text();
+          svgCache.set(file, txt);
+          return txt;
+        } catch {
+          svgCache.set(file, null);
+          return null;
+        }
+      }
+
+      async function renderShot(shotKey) {
+        const layers = SHOTS[shotKey] || SHOTS.caravan;
+        stageInner.innerHTML = "";
+        anchorsOverlay.innerHTML = "";
+        layerList.innerHTML = "";
+        layerEls.clear();
+        panSlider.value = "0";
+        panReadout.textContent = "0%";
+
+        let inlineOk = 0;
+        for (const layer of layers) {
+          const wrap = document.createElement("div");
+          wrap.className = "layer-node";
+          wrap.style.left = layer.leftPct + "%";
+          wrap.style.top = layer.topPct + "%";
+          wrap.style.width = layer.widthPct + "%";
+          wrap.style.height = layer.heightPct + "%";
+          wrap.style.zIndex = layer.zIndex;
+          wrap.dataset.depth = String(layer.depth);
+
+          const mirrorWrap = document.createElement("div");
+          if (layer.mirrorX) mirrorWrap.className = "mirrored";
+
+          const animWrap = document.createElement("div");
+          if (layer.animKey) animWrap.dataset.anim = layer.animKey;
+
+          const svgText = await fetchSvg(layer.file);
+          if (svgText) {
+            animWrap.innerHTML = svgText;
+            const svgEl = animWrap.querySelector("svg");
+            if (svgEl) {
+              svgEl.style.width = "100%";
+              svgEl.style.height = "100%";
+              svgEl.setAttribute("preserveAspectRatio", "xMidYMid meet");
+            }
+            inlineOk++;
+          } else {
+            const img = document.createElement("img");
+            img.src = layer.file;
+            img.alt = layer.label;
+            animWrap.appendChild(img);
+          }
+
+          mirrorWrap.appendChild(animWrap);
+          wrap.appendChild(mirrorWrap);
+          stageInner.appendChild(wrap);
+          layerEls.set(layer.id, wrap);
+
+          const pin = document.createElement("div");
+          pin.className = "anchor-pin";
+          pin.style.left = layer.anchor.xPct + "%";
+          pin.style.top = layer.anchor.yPct + "%";
+          pin.innerHTML = `<span>${layer.id} (${layer.anchor.type})</span>`;
+          anchorsOverlay.appendChild(pin);
+
+          const row = document.createElement("div");
+          row.className = "layer-row";
+          row.innerHTML = `
+            <label>
+              <input type="checkbox" checked data-layer-toggle="${layer.id}" />
+              <span>${layer.label}</span>
+            </label>
+            <span class="layer-meta">z:${layer.zIndex} · d:${layer.depth}</span>
+            <input type="range" min="0" max="100" value="100" data-layer-opacity="${layer.id}" />
+          `;
+          layerList.appendChild(row);
+        }
+
+        loadModeNote.textContent =
+          inlineOk === layers.length
+            ? "Inline SVG mode active (full part-level wing, camel-neck & lantern animation)"
+            : "Image mode (open via http://localhost:3000/scenes/journey-drafts/preview.html for part-level animations)";
+      }
+
+      function mountCatalogCards() {
+        for (const item of CATALOG) {
+          const card = document.createElement("div");
+          card.className = "asset-card";
+          card.innerHTML = `
+            <div class="asset-thumb checker">
+              <img src="${item.file}" alt="${item.label}" />
+            </div>
+            <div class="asset-name">${item.label}</div>
+            <div class="asset-sub">
+              <code>${item.file.replace("./", "")}</code><br/>
+              viewBox: ${item.viewBox} · anchor: ${item.anchor}
+            </div>
+            <div class="rig-chips">
+              ${item.rigParts.map((p) => `<span class="rig-chip">${p}</span>`).join("")}
+            </div>
+          `;
+          assetGrid.appendChild(card);
+        }
+      }
+
+      panSlider.addEventListener("input", () => {
+        const val = Number(panSlider.value);
+        panReadout.textContent = val + "%";
+        layerEls.forEach((el) => {
+          const depth = Number(el.dataset.depth || 0);
+          el.style.transform = `translateX(${-val * depth * 0.65}%)`;
+        });
+      });
+
+      layerList.addEventListener("input", (e) => {
+        const toggleId = e.target.dataset.layerToggle;
+        if (toggleId) layerEls.get(toggleId).style.display = e.target.checked ? "block" : "none";
+        const opId = e.target.dataset.layerOpacity;
+        if (opId) layerEls.get(opId).style.opacity = String(Number(e.target.value) / 100);
+      });
+
+      document.getElementById("shotPills").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-shot]");
+        if (!btn) return;
+        document.querySelectorAll("#shotPills button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderShot(btn.dataset.shot);
+      });
+
+      document.getElementById("devicePills").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-ar]");
+        if (!btn) return;
+        document.querySelectorAll("#devicePills button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        phoneFrame.style.maxWidth = btn.dataset.w + "px";
+        phoneFrame.style.aspectRatio = btn.dataset.ar;
+      });
+
+      function bindToggle(btnId, targetEl, className) {
+        const btn = document.getElementById(btnId);
+        btn.addEventListener("click", () => {
+          const active = btn.classList.toggle("active");
+          targetEl.classList.toggle(className, active);
+        });
+      }
+      bindToggle("toggleSafe", document.getElementById("safeOverlay"), "active");
+      bindToggle("toggleAnchors", anchorsOverlay, "active");
+      bindToggle("toggleStar", stageInner, "anim-star");
+      bindToggle("toggleAngel", stageInner, "anim-angel");
+      bindToggle("toggleCamel", stageInner, "anim-camel");
+      bindToggle("toggleLantern", stageInner, "anim-lantern");
+
+      mountCatalogCards();
+      renderShot("risen");
+    </script>
+  </body>
+</html>

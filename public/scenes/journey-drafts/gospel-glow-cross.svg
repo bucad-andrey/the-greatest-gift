@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1200" width="1080" height="1200" role="img" aria-label="Dark crimson and restrained warm golden backlight behind the Cross">
+  <defs>
+    <radialGradient id="gospel-glow-cross__crimson" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.58"/>
+      <stop offset="28%" stop-color="#DC2626" stop-opacity="0.34"/>
+      <stop offset="64%" stop-color="#7F1D1D" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0B1120" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gospel-glow-cross__ray" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#F59E0B" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g id="root" data-part="root" data-anchor="540,552">
+    <!-- Restrained light shafts radiating from behind the Cross -->
+    <g data-part="rays" data-pivot="540,520" fill="url(#gospel-glow-cross__ray)">
+      <polygon points="540,520 260,60 440,40"/>
+      <polygon points="540,520 640,40 820,60"/>
+      <polygon points="540,520 120,420 180,280"/>
+      <polygon points="540,520 900,280 960,420"/>
+    </g>
+    <circle cx="540" cy="540" r="520" fill="url(#gospel-glow-cross__crimson)"/>
+  </g>
+</svg>

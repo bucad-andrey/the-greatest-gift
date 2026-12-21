@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 500" width="680" height="500" role="img" aria-label="Three Wise Men walking reverently toward the house carrying gifts">
+  <defs>
+    <linearGradient id="visit-magi-walk__crimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DC2626"/>
+      <stop offset="60%" stop-color="#991B1B"/>
+      <stop offset="100%" stop-color="#5B1420"/>
+    </linearGradient>
+    <linearGradient id="visit-magi-walk__teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E7490"/>
+      <stop offset="60%" stop-color="#115E59"/>
+      <stop offset="100%" stop-color="#133A47"/>
+    </linearGradient>
+    <linearGradient id="visit-magi-walk__plum" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7E22CE"/>
+      <stop offset="60%" stop-color="#581C87"/>
+      <stop offset="100%" stop-color="#31134D"/>
+    </linearGradient>
+    <linearGradient id="visit-magi-walk__gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at feet line (340, 476 -> 0.50, 0.952) facing LEFT -->
+  <g id="root" data-part="root" data-anchor="340,476">
+    <!-- Wise Man 1 (Left — Crimson, carrying Gold chest) -->
+    <g data-part="magus-1" data-pivot="132,472">
+      <ellipse cx="132" cy="476" rx="68" ry="11" fill="#0B1120" opacity="0.44"/>
+      <ellipse cx="102" cy="470" rx="18" ry="7.5" fill="#462626"/>
+      <ellipse cx="156" cy="472" rx="18" ry="7.5" fill="#5A302C"/>
+      <!-- Flowing royal cape trailing right -->
+      <path d="M154,186 C192,220 208,318 214,442 C186,450 162,444 148,430 Z" fill="#7F1D1D"/>
+      <path d="M96,196 L172,196 L186,466 Q132,476 82,464 Z" fill="url(#visit-magi-walk__crimson)"/>
+      <path d="M96,262 Q134,274 172,262 L174,274 Q134,286 94,274 Z" fill="url(#visit-magi-walk__gold)"/>
+      <!-- Both arms holding gold chest forward-left -->
+      <path d="M104,210 L58,248 L68,266 L116,232 Z" fill="#7F1D1D"/>
+      <path d="M148,214 L84,254 L94,272 L160,236 Z" fill="url(#visit-magi-walk__crimson)"/>
+      <circle cx="62" cy="258" r="9.5" fill="#D8986E"/>
+      <circle cx="88" cy="264" r="9.5" fill="#D8986E"/>
+      <rect x="38" y="232" width="42" height="26" rx="4" fill="url(#visit-magi-walk__gold)"/>
+      <path d="M36,234 Q59,218 82,234 Z" fill="#FDE68A"/>
+      <!-- Neck, head, full beard & royal turban -->
+      <rect x="122" y="164" width="18" height="24" rx="7" fill="#D8986E"/>
+      <ellipse cx="128" cy="144" rx="24" ry="28" fill="#D8986E"/>
+      <path d="M102,144 C102,172 120,186 142,176 C150,170 154,158 150,144 C138,156 120,158 102,144 Z" fill="#2D1B2A"/>
+      <circle cx="114" cy="140" r="2.6" fill="#1E1320"/>
+      <path d="M102,132 C100,104 126,92 152,104 C166,112 166,132 154,140 C142,130 122,128 102,132 Z" fill="#FEF3C7"/>
+      <path d="M102,128 Q130,120 158,132 L156,140 Q128,128 102,136 Z" fill="url(#visit-magi-walk__gold)"/>
+      <circle cx="116" cy="129" r="4.5" fill="#DC2626"/>
+    </g>
+
+    <!-- Wise Man 2 (Center — Teal, carrying Frankincense censer) -->
+    <g data-part="magus-2" data-pivot="346,472">
+      <ellipse cx="346" cy="476" rx="68" ry="11" fill="#0B1120" opacity="0.44"/>
+      <ellipse cx="318" cy="470" rx="18" ry="7.5" fill="#3B2526"/>
+      <ellipse cx="370" cy="472" rx="18" ry="7.5" fill="#4D302D"/>
+      <path d="M368,186 C406,220 422,318 428,442 C400,450 376,444 362,430 Z" fill="#FDE68A" opacity="0.9"/>
+      <path d="M310,196 L386,196 L400,466 Q346,476 296,464 Z" fill="url(#visit-magi-walk__teal)"/>
+      <path d="M310,262 Q348,274 386,262 L388,274 Q348,286 308,274 Z" fill="url(#visit-magi-walk__gold)"/>
+      <!-- Both arms holding censer -->
+      <path d="M318,210 L272,248 L282,266 L330,232 Z" fill="#0F4C5C"/>
+      <path d="M362,214 L298,254 L308,272 L374,236 Z" fill="url(#visit-magi-walk__teal)"/>
+      <circle cx="276" cy="258" r="9.5" fill="#C9875E"/>
+      <circle cx="302" cy="264" r="9.5" fill="#C9875E"/>
+      <ellipse cx="278" cy="244" rx="16" ry="12" fill="url(#visit-magi-walk__gold)"/>
+      <path d="M266,236 Q278,216 290,236 Z" fill="#FDE68A"/>
+      <!-- Neck, head, full beard & cream headwrap -->
+      <rect x="336" y="164" width="18" height="24" rx="7" fill="#C9875E"/>
+      <ellipse cx="342" cy="144" rx="24" ry="28" fill="#C9875E"/>
+      <path d="M316,144 C316,170 334,184 356,174 C364,168 368,156 364,144 C352,156 334,158 316,144 Z" fill="#231926"/>
+      <circle cx="328" cy="140" r="2.6" fill="#1E1320"/>
+      <path d="M314,132 C312,102 342,90 368,104 C382,112 384,138 376,160 L360,148 C348,136 332,132 314,132 Z" fill="#FEF3C7"/>
+      <path d="M314,126 Q344,116 374,130 L372,140 Q342,126 314,136 Z" fill="url(#visit-magi-walk__gold)"/>
+    </g>
+
+    <!-- Wise Man 3 (Right — Elder in Plum, carrying Myrrh amphora) -->
+    <g data-part="magus-3" data-pivot="552,472">
+      <ellipse cx="552" cy="476" rx="68" ry="11" fill="#0B1120" opacity="0.44"/>
+      <ellipse cx="524" cy="470" rx="18" ry="7.5" fill="#3B2526"/>
+      <ellipse cx="576" cy="472" rx="18" ry="7.5" fill="#4D302D"/>
+      <path d="M574,186 C612,220 628,318 634,442 C606,450 582,444 568,430 Z" fill="#3B0764"/>
+      <path d="M516,196 L592,196 L606,466 Q552,476 502,464 Z" fill="url(#visit-magi-walk__plum)"/>
+      <path d="M516,262 Q554,274 592,262 L594,274 Q554,286 514,274 Z" fill="url(#visit-magi-walk__gold)"/>
+      <!-- Both arms holding myrrh jar -->
+      <path d="M524,210 L478,248 L488,266 L536,232 Z" fill="#4C1D95"/>
+      <path d="M568,214 L504,254 L514,272 L580,236 Z" fill="url(#visit-magi-walk__plum)"/>
+      <circle cx="482" cy="258" r="9.5" fill="#E3AC84"/>
+      <circle cx="508" cy="264" r="9.5" fill="#E3AC84"/>
+      <ellipse cx="486" cy="242" rx="13" ry="16" fill="#FEF3C7"/>
+      <rect x="480" y="218" width="12" height="10" rx="3" fill="url(#visit-magi-walk__gold)"/>
+      <!-- Neck, head, full silver elder beard & crown -->
+      <rect x="542" y="164" width="18" height="24" rx="7" fill="#E3AC84"/>
+      <ellipse cx="548" cy="144" rx="24" ry="28" fill="#E3AC84"/>
+      <path d="M522,144 C520,178 538,196 562,182 C572,174 576,160 570,144 C558,158 540,160 522,144 Z" fill="#E2E8F0"/>
+      <circle cx="534" cy="140" r="2.6" fill="#1E1320"/>
+      <path d="M522,130 L528,100 L542,114 L554,94 L566,114 L578,102 L578,132 Z" fill="url(#visit-magi-walk__gold)"/>
+      <path d="M524,130 Q550,124 578,132 L576,140 Q548,132 524,138 Z" fill="#7E22CE"/>
+    </g>
+  </g>
+</svg>

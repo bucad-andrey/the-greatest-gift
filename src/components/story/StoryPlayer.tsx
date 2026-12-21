@@ -3,29 +3,30 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  CheckCircle2,
   Pause,
   Play,
-  RotateCcw,
-  Sparkles,
-  Star,
+  SkipForward,
   Volume2,
   VolumeX,
 } from "lucide-react";
 import { audioManager } from "@/lib/audioManager";
+import { preloadNativityAssets } from "@/lib/nativityAssets";
 import {
-  PRAYER_LINES,
   getActiveCaptionIndex,
   getActiveScenes,
   getSceneCaptions,
   type StoryGift,
   type StoryScene,
 } from "@/lib/storyConfig";
+import { CelebrationScreen } from "./CelebrationScreen";
+import { Journey } from "./journey/Journey";
+import { Scene8Prayer, PrayerActions } from "./scenes/Scene8Prayer";
 import { GiftLanding } from "./GiftLanding";
 import { SnowfallCanvas } from "./SnowfallCanvas";
 import {
   Scene1Greeting,
   Scene2SenderTribute,
+  Scene3Birth,
   Scene4Reason,
   Scene5PerfectGift,
   Scene6EternalLife,
@@ -34,20 +35,28 @@ import {
 
 export interface StoryPlayerProps {
   gift?: StoryGift | null;
+  demo?: boolean;
+  allowSkip?: boolean;
+  prayerEntry?: { muted: boolean; onRestart: (back: boolean, muted: boolean) => void };
 }
 
 type StoryPhase = "landing" | "playing" | "celebration";
 
-export function StoryPlayer({ gift }: StoryPlayerProps) {
+export function StoryPlayer({
+  gift,
+  demo = false,
+  allowSkip = false,
+  prayerEntry,
+}: StoryPlayerProps) {
   const prefersReducedMotion = useReducedMotion();
   const shouldReduceMotion = Boolean(prefersReducedMotion);
   const activeScenes = useMemo(() => getActiveScenes(gift), [gift]);
 
-  const [phase, setPhase] = useState<StoryPhase>("landing");
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [phase, setPhase] = useState<StoryPhase>(prayerEntry ? "playing" : "landing");
+  const [activeIndex, setActiveIndex] = useState(prayerEntry ? activeScenes.length - 1 : 0);
   const [isPaused, setIsPaused] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
-  const [audioUnlocked, setAudioUnlocked] = useState(false);
+  const [isMuted, setIsMuted] = useState(prayerEntry?.muted ?? false);
+  const [audioUnlocked, setAudioUnlocked] = useState(!!prayerEntry);
   const [sceneProgress, setSceneProgress] = useState(0);
   const [activeCaptionIndex, setActiveCaptionIndex] = useState(-1);
   const [prayerResetTick, setPrayerResetTick] = useState(0);
@@ -83,7 +92,8 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const lastSwipeAtRef = useRef(0);
 
-  useEffect(() => () => audioManager.dispose(), []);
+  const fromJourney = !!prayerEntry;
+  useEffect(() => () => { if (!fromJourney) audioManager.dispose(); }, [fromJourney]);
 
   useEffect(() => {
     setActiveIndex((prev) =>
@@ -117,9 +127,8 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
         return;
       }
 
-      setActiveIndex((prev) =>
-        prev < activeScenesRef.current.length - 1 ? prev + 1 : prev
-      );
+      setSceneProgress(1);
+      setActiveCaptionIndex(-1);
     };
     completeSceneRef.current = handleSceneComplete;
 
@@ -187,7 +196,7 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
 
   // RAF progress & live caption / prayer-line sync loop
   useEffect(() => {
-    if (phase !== "playing" || isPaused) {
+    if (phase !== "playing" || isPaused || completedRef.current) {
       lastTickRef.current = null;
       return;
     }
@@ -196,6 +205,10 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
     lastTickRef.current = performance.now();
 
     const updateProgress = (now: number) => {
+      if (completedRef.current) {
+        return;
+      }
+
       const deltaMs = Math.max(0, now - (lastTickRef.current ?? now));
       lastTickRef.current = now;
 
@@ -264,10 +277,12 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
     currentScene.id,
     currentScene.defaultDurationMs,
     sceneCaptions,
+    prayerResetTick,
   ]);
 
   const handleOpenGift = useCallback(() => {
     audioManager.unlockAndStartBgm();
+    preloadNativityAssets();
     setAudioUnlocked(true);
     setActiveIndex(0);
     setIsPaused(false);
@@ -276,10 +291,11 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
   }, []);
 
   const goPrev = useCallback(() => {
+    if (prayerEntry) return prayerEntry.onRestart(true, isMuted);
     if (clampedIndex <= 0) return;
     setIsPaused(false);
     setActiveIndex((prev) => Math.max(0, prev - 1));
-  }, [clampedIndex]);
+  }, [clampedIndex, prayerEntry, isMuted]);
 
   const goNext = useCallback(() => {
     if (currentScene.id === 8) return;
@@ -309,7 +325,9 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
       const target = e.target;
       if (
         target instanceof Element &&
-        target.closest('button, a, input, textarea, select, [role="button"]')
+        target.closest(
+          'button, a, input, textarea, select, [role="button"], [data-interactive-stage="true"]'
+        )
       ) {
         touchStartRef.current = null;
         return;
@@ -384,11 +402,12 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
   }, []);
 
   const handleReplay = useCallback(() => {
+    if (prayerEntry) return prayerEntry.onRestart(false, isMuted);
     setActiveIndex(0);
     setIsPaused(false);
     setPrayerResetTick(0);
     setPhase("playing");
-  }, []);
+  }, [prayerEntry, isMuted]);
 
   // Keyboard navigation while playing
   useEffect(() => {
@@ -423,132 +442,87 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
     };
   }, [phase, goPrev, goNext, handleTogglePause]);
 
+  const handlePlayChime = useCallback((path: string, volume?: number) => {
+    audioManager.playChime(path, volume);
+  }, []);
+
+  const isLastLetterScene =
+    currentScene.id === 2 ||
+    (currentScene.id === 1 && activeScenes.length === 7);
+
   const renderSceneContent = () => {
+    const sharedProps = {
+      scene: currentScene,
+      gift,
+      reducedMotion: shouldReduceMotion,
+      sceneProgress,
+      isPaused,
+      onContinue: goNext,
+      onRequestNext: goNext,
+      onRequestPrev: goPrev,
+    };
+
     switch (currentScene.id) {
       case 1:
         return (
           <Scene1Greeting
-            scene={currentScene}
-            gift={gift}
-            reducedMotion={shouldReduceMotion}
+            {...sharedProps}
+            isLastLetterScene={isLastLetterScene}
           />
         );
       case 2:
         return (
           <Scene2SenderTribute
-            scene={currentScene}
-            gift={gift}
-            reducedMotion={shouldReduceMotion}
+            {...sharedProps}
+            isLastLetterScene={isLastLetterScene}
           />
         );
       case 3:
         return (
-          <div className="flex min-h-0 w-full max-w-sm flex-col items-center text-center">
-            <div
-              className="mb-6 flex h-20 w-20 items-center justify-center rounded-full border border-starlight/35 bg-navy/80 shadow-[0_0_28px_rgba(245,158,11,0.22)]"
-              aria-hidden="true"
-            >
-              <Star className="h-9 w-9 fill-starlight/25 text-starlight" />
-            </div>
-            <h2 className="max-w-xs font-serif text-3xl font-semibold leading-tight text-cream">
-              {currentScene.title}
-            </h2>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-cream/85 sm:text-base">
-              {currentScene.subtitle}
-            </p>
-          </div>
+          <Scene3Birth
+            scene={currentScene}
+            gift={gift}
+            reducedMotion={shouldReduceMotion}
+            sceneProgress={sceneProgress}
+            isPaused={isPaused}
+            onContinue={goNext}
+            onRequestNext={goNext}
+            onRequestPrev={goPrev}
+            onPlayChime={handlePlayChime}
+          />
         );
       case 4:
-        return (
-          <Scene4Reason
-            scene={currentScene}
-            gift={gift}
-            reducedMotion={shouldReduceMotion}
-          />
-        );
+        return <Scene4Reason {...sharedProps} />;
       case 5:
-        return (
-          <Scene5PerfectGift
-            scene={currentScene}
-            gift={gift}
-            reducedMotion={shouldReduceMotion}
-          />
-        );
+        return <Scene5PerfectGift {...sharedProps} />;
       case 6:
-        return (
-          <Scene6EternalLife
-            scene={currentScene}
-            gift={gift}
-            reducedMotion={shouldReduceMotion}
-          />
-        );
+        return <Scene6EternalLife {...sharedProps} />;
       case 7:
-        return (
-          <Scene7Receive
-            scene={currentScene}
-            gift={gift}
-            reducedMotion={shouldReduceMotion}
-          />
-        );
+        return <Scene7Receive {...sharedProps} />;
       case 8:
       default:
         return (
-          <div className="flex min-h-0 w-full max-w-sm flex-col items-center text-center">
-            <div
-              className="mb-3 flex h-16 w-16 items-center justify-center rounded-full border border-salvation/40 bg-salvation/15 shadow-[0_0_24px_rgba(16,185,129,0.22)]"
-              aria-hidden="true"
-            >
-              <Sparkles className="h-7 w-7 text-salvation" />
-            </div>
-            <h2 className="max-w-xs font-serif text-3xl font-semibold leading-tight text-cream">
-              {currentScene.title}
-            </h2>
-            <p className="mt-2 max-w-xs text-sm leading-relaxed text-cream/85 sm:text-base">
-              {currentScene.subtitle}
-            </p>
-            <div
-              key={prayerResetTick}
-              className="mt-3.5 w-full max-w-sm space-y-2 rounded-2xl border border-salvation/30 bg-midnight/70 p-3.5 text-left backdrop-blur-sm"
-            >
-              {PRAYER_LINES.map((line, idx) => {
-                const isActive =
-                  !prayerAudioFinished && idx === activeCaptionIndex;
-                const isSpoken =
-                  prayerAudioFinished ||
-                  (activeCaptionIndex >= 0 && idx < activeCaptionIndex);
-
-                return (
-                  <motion.p
-                    key={line}
-                    data-active={isActive ? "true" : "false"}
-                    initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={
-                      shouldReduceMotion
-                        ? { duration: 0 }
-                        : {
-                            duration: 0.45,
-                            delay: idx * 0.14,
-                            ease: "easeOut",
-                          }
-                    }
-                    className={`rounded-lg px-2.5 py-1.5 font-serif text-sm leading-relaxed transition-colors duration-300 ${
-                      isActive
-                        ? "bg-salvation/20 font-semibold text-cream ring-1 ring-salvation/50 shadow-[0_0_16px_rgba(16,185,129,0.2)]"
-                        : isSpoken
-                          ? "text-cream/95"
-                          : "text-cream/70"
-                    }`}
-                  >
-                    {line}
-                  </motion.p>
-                );
-              })}
-            </div>
-          </div>
+          <Scene8Prayer
+            title={currentScene.title}
+            subtitle={currentScene.subtitle}
+            activeCaptionIndex={activeCaptionIndex}
+            prayerAudioFinished={prayerAudioFinished}
+            prayerResetTick={prayerResetTick}
+            shouldReduceMotion={shouldReduceMotion}
+          />
         );
     }
   };
+
+  if (!prayerEntry) {
+    return (
+      <Journey
+        gift={gift ?? null}
+        demo={demo}
+        allowSkip={allowSkip}
+      />
+    );
+  }
 
   return (
     <main
@@ -580,6 +554,7 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
             <header className="absolute inset-x-0 top-0 z-30 safe-top px-4 pt-3">
               <div
                 aria-label="Story progress"
+                hidden={fromJourney}
                 className="flex w-full items-center gap-1.5"
               >
                 {activeScenes.map((scene, i) => {
@@ -619,11 +594,32 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
               </div>
 
               <div className="mt-3 flex items-center justify-between">
-                <span className="rounded-full border border-white/10 bg-midnight/50 px-3 py-1 text-xs font-medium text-cream/80 backdrop-blur-sm">
+                {fromJourney ? (
+                  <button className="min-h-12 px-3 text-sm" onClick={(event) => {
+                    event.stopPropagation();
+                    goPrev();
+                  }}>← Back</button>
+                ) : <span className="rounded-full border border-white/10 bg-midnight/50 px-3 py-1 text-xs font-medium text-cream/80 backdrop-blur-sm">
                   {clampedIndex + 1} / {activeScenes.length}
-                </span>
+                </span>}
 
                 <div className="flex items-center gap-2">
+                  {allowSkip && currentScene.id === 8 && (
+                    <button
+                      type="button"
+                      data-testid="skip-scene-btn"
+                      aria-label="Skip prayer scene"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleAmen();
+                      }}
+                      className="flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-starlight/40 bg-midnight/70 px-3 text-xs font-semibold text-starlight backdrop-blur-sm transition hover:border-starlight hover:bg-starlight/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-starlight"
+                    >
+                      <span>Skip</span>
+                      <SkipForward className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  )}
+
                   <button
                     type="button"
                     aria-label={isPaused ? "Play story" : "Pause story"}
@@ -684,6 +680,7 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
                   aria-live="polite"
                   data-testid="live-caption"
                   className="flex min-h-[52px] w-full shrink-0 items-center justify-center"
+                  style={currentScene.id === 3 ? { minHeight: 64 } : undefined}
                 >
                   <AnimatePresence mode="wait">
                     {activeCaptionCue && (
@@ -726,32 +723,49 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
 
               {/* Bottom Bar: Scene 8 Prayer Gate OR Navigation Hint */}
               {currentScene.id === 8 ? (
-                <div className="pointer-events-auto relative z-30 mx-auto flex w-full max-w-xs shrink-0 flex-col gap-2.5 pt-3">
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleAmen();
-                    }}
-                    className="min-h-[50px] w-full cursor-pointer rounded-full bg-salvation px-6 py-3 text-base font-semibold text-midnight shadow-[0_0_24px_rgba(16,185,129,0.4)] transition hover:brightness-105 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-salvation"
-                  >
-                    Amen, I Prayed This
-                  </button>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleReadAgain();
-                    }}
-                    className="min-h-[40px] w-full cursor-pointer rounded-full border border-white/15 bg-midnight/50 px-4 py-2 text-xs font-medium text-cream/80 transition hover:border-starlight/40 hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-starlight"
-                  >
-                    Read again
-                  </button>
-                </div>
+                <PrayerActions onAmen={handleAmen} onReadAgain={handleReadAgain} />
               ) : (
-                <footer className="flex shrink-0 items-center justify-between pt-2 text-[11px] text-cream/55">
-                  <span>{clampedIndex > 0 ? "Tap left · Back" : ""}</span>
-                  <span>{isPaused ? "Paused" : "Tap right · Next"}</span>
+                <footer className="pointer-events-auto relative z-30 flex shrink-0 items-center justify-between pt-2 text-xs text-cream/70">
+                  <button
+                    type="button"
+                    disabled={clampedIndex <= 0}
+                    aria-hidden={clampedIndex <= 0}
+                    tabIndex={clampedIndex <= 0 ? -1 : 0}
+                    onTouchStart={(e) => e.stopPropagation()}
+                    onTouchEnd={(e) => e.stopPropagation()}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      goPrev();
+                    }}
+                    className={`min-h-[40px] rounded-full border border-white/10 bg-midnight/45 px-3 py-1.5 font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-starlight ${
+                      clampedIndex <= 0
+                        ? "pointer-events-none invisible"
+                        : "cursor-pointer hover:border-starlight/40 hover:text-cream"
+                    }`}
+                  >
+                    ← Back
+                  </button>
+                  <span className="px-2 text-center text-[11px] text-cream/55">
+                    {isPaused
+                      ? "Paused"
+                      : sceneProgress >= 1
+                        ? "Ready to continue"
+                        : "Tap or swipe"}
+                  </span>
+                  <button
+                    type="button"
+                    onTouchStart={(e) => e.stopPropagation()}
+                    onTouchEnd={(e) => e.stopPropagation()}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      goNext();
+                    }}
+                    className="min-h-[40px] cursor-pointer rounded-full border border-white/10 bg-midnight/45 px-3 py-1.5 font-medium transition hover:border-starlight/40 hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-starlight"
+                  >
+                    Next →
+                  </button>
                 </footer>
               )}
             </div>
@@ -759,68 +773,7 @@ export function StoryPlayer({ gift }: StoryPlayerProps) {
         )}
 
         {phase === "celebration" && (
-          <section
-            aria-label="Celebration"
-            className="relative z-30 flex h-full w-full flex-col items-center justify-between px-6 py-10 text-center safe-top safe-bottom"
-          >
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-salvation/35 bg-salvation/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-salvation">
-              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Welcome Home</span>
-            </div>
-
-            <motion.div
-              initial={
-                shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94 }
-              }
-              animate={
-                shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }
-              }
-              transition={{
-                duration: shouldReduceMotion ? 0.15 : 0.5,
-                ease: "easeOut",
-              }}
-              className="flex max-w-xs flex-col items-center space-y-4"
-            >
-              <div className="flex h-24 w-24 items-center justify-center rounded-full border border-starlight/45 bg-gradient-to-br from-salvation/25 via-navy to-starlight/20 starlight-glow">
-                <Sparkles className="h-11 w-11 text-starlight" aria-hidden="true" />
-              </div>
-
-              <h2 className="font-serif text-3xl font-semibold leading-snug text-cream">
-                Heaven Rejoices With You Today
-              </h2>
-
-              <p className="text-sm leading-relaxed text-cream/80 sm:text-base">
-                The greatest gift of Christmas is now yours — eternal life,
-                peace with God, and a light that never fades.
-              </p>
-            </motion.div>
-
-            <div className="w-full max-w-xs space-y-3">
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleReplay();
-                }}
-                className="flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-starlight px-6 py-3 text-base font-semibold text-midnight shadow-lg transition hover:brightness-105 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-starlight"
-              >
-                <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                <span>Replay Story</span>
-              </button>
-
-              <div
-                aria-disabled="true"
-                className="rounded-2xl border border-starlight/25 bg-midnight/60 px-4 py-3 text-center"
-              >
-                <p className="text-sm font-medium text-cream/90">
-                  Send This Gift to Someone You Love
-                </p>
-                <p className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.14em] text-starlight/80">
-                  Coming in Day 7
-                </p>
-              </div>
-            </div>
-          </section>
+          <CelebrationScreen reducedMotion={shouldReduceMotion} onReplay={handleReplay} />
         )}
       </div>
     </main>

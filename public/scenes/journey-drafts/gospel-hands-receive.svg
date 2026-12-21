@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 520" width="680" height="520" role="img" aria-label="Two clear open upturned hands with visible fingers cradling a radiant golden and emerald gift of eternal life">
+  <defs>
+    <radialGradient id="gospel-hands-receive__aura" cx="50%" cy="40%" r="48%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="30%" stop-color="#FEF3C7" stop-opacity="0.65"/>
+      <stop offset="60%" stop-color="#10B981" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gospel-hands-receive__heart" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="52%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </linearGradient>
+    <linearGradient id="gospel-hands-receive__skinLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0BC94"/>
+      <stop offset="55%" stop-color="#D4956A"/>
+      <stop offset="100%" stop-color="#A86D4B"/>
+    </linearGradient>
+    <linearGradient id="gospel-hands-receive__skinShade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C6845C"/>
+      <stop offset="100%" stop-color="#8C543A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anchored at center (340, 290 -> 0.50, 0.558) -->
+  <g id="root" data-part="root" data-anchor="340,290">
+    <!-- Radiant emerald-and-gold blessing glow -->
+    <g data-part="aura" data-pivot="340,210">
+      <circle cx="340" cy="210" r="224" fill="url(#gospel-hands-receive__aura)"/>
+    </g>
+
+    <!-- Glowing Heart / Gift of Eternal Life hovering above open hands -->
+    <g data-part="gift-heart" data-pivot="340,200">
+      <path
+        d="M340,276 C236,212 248,120 310,130 C328,134 336,148 340,160 C344,148 352,134 370,130 C432,120 444,212 340,276 Z"
+        fill="url(#gospel-hands-receive__heart)"
+      />
+      <path d="M340,170 L345,192 L367,197 L345,202 L340,224 L335,202 L313,197 L335,192 Z" fill="#FFFBEB" opacity="0.92"/>
+    </g>
+
+    <!-- Left open cupped hand with clearly visible wrist, palm, thumb, and 4 fingers -->
+    <g data-part="hand-left" data-pivot="196,420">
+      <!-- Wrist & forearm -->
+      <path d="M44,442 L152,390 L178,448 L72,494 Z" fill="url(#gospel-hands-receive__skinShade)"/>
+      <!-- Far fingers (index, middle, ring) curving gently upward -->
+      <path d="M214,358 C246,342 284,332 314,338 C324,340 324,354 312,358 L234,376 Z" fill="url(#gospel-hands-receive__skinShade)"/>
+      <path d="M222,374 C258,362 296,356 326,364 C336,368 334,382 320,384 L236,396 Z" fill="url(#gospel-hands-receive__skinLight)"/>
+      <path d="M220,394 C256,386 292,384 318,392 C328,396 324,410 310,410 L232,416 Z" fill="url(#gospel-hands-receive__skinLight)"/>
+      <!-- Pinky finger along bottom curve -->
+      <path d="M208,414 C240,412 274,414 298,422 C306,426 302,438 288,438 L210,438 Z" fill="url(#gospel-hands-receive__skinShade)"/>
+      <!-- Cupped palm & warm thumb arching upward -->
+      <path
+        d="M132,394 C146,356 176,336 210,322 C226,316 238,324 234,336 C228,348 210,356 196,368 L244,376 L232,444 C194,452 152,442 132,394 Z"
+        fill="url(#gospel-hands-receive__skinLight)"
+      />
+      <!-- Soft golden rim light along thumb & upper fingers -->
+      <path d="M160,356 C182,336 206,326 226,326" fill="none" stroke="#FEF3C7" stroke-width="4" opacity="0.6" stroke-linecap="round"/>
+      <path d="M242,354 C272,346 296,344 314,346" fill="none" stroke="#FEF3C7" stroke-width="3" opacity="0.45" stroke-linecap="round"/>
+    </g>
+
+    <!-- Right open cupped hand (mirrored cleanly for symmetrical receiving posture) -->
+    <g data-part="hand-right" data-pivot="484,420" transform="translate(680 0) scale(-1 1)">
+      <path d="M44,442 L152,390 L178,448 L72,494 Z" fill="url(#gospel-hands-receive__skinShade)"/>
+      <path d="M214,358 C246,342 284,332 314,338 C324,340 324,354 312,358 L234,376 Z" fill="url(#gospel-hands-receive__skinShade)"/>
+      <path d="M222,374 C258,362 296,356 326,364 C336,368 334,382 320,384 L236,396 Z" fill="url(#gospel-hands-receive__skinLight)"/>
+      <path d="M220,394 C256,386 292,384 318,392 C328,396 324,410 310,410 L232,416 Z" fill="url(#gospel-hands-receive__skinLight)"/>
+      <path d="M208,414 C240,412 274,414 298,422 C306,426 302,438 288,438 L210,438 Z" fill="url(#gospel-hands-receive__skinShade)"/>
+      <path
+        d="M132,394 C146,356 176,336 210,322 C226,316 238,324 234,336 C228,348 210,356 196,368 L244,376 L232,444 C194,452 152,442 132,394 Z"
+        fill="url(#gospel-hands-receive__skinLight)"
+      />
+      <path d="M160,356 C182,336 206,326 226,326" fill="none" stroke="#FEF3C7" stroke-width="4" opacity="0.6" stroke-linecap="round"/>
+      <path d="M242,354 C272,346 296,344 314,346" fill="none" stroke="#FEF3C7" stroke-width="3" opacity="0.45" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
