@@ -226,31 +226,6 @@ export function Stage({ light }: { light: boolean }) {
           width="370"
           height="320"
         />
-        <g data-layer="shepherds-manger">
-          <image
-            href={ASSET("nativity-shepherd-praise.svg")}
-            x="4"
-            y="406"
-            width="112"
-            height="136"
-          />
-          <image
-            href={ASSET("nativity-lamb-standing.svg")}
-            x="-8"
-            y="504"
-            width="64"
-            height="58"
-            data-ambient="true"
-          />
-          <image
-            href={ASSET("nativity-lamb-standing.svg")}
-            x="358"
-            y="504"
-            width="62"
-            height="56"
-            data-ambient="true"
-          />
-        </g>
         <g data-layer="newborn">
           <image
             href={ASSET("nativity-glow-manger.svg")}
@@ -282,6 +257,32 @@ export function Stage({ light }: { light: boolean }) {
             data-ambient="true"
           />
         </g>
+      </g>
+
+      <g data-layer="shepherds-manger">
+        <image
+          href={ASSET("nativity-shepherd-praise.svg")}
+          x="4"
+          y="406"
+          width="112"
+          height="136"
+        />
+        <image
+          href={ASSET("nativity-lamb-standing.svg")}
+          x="-8"
+          y="504"
+          width="64"
+          height="58"
+          data-ambient="true"
+        />
+        <image
+          href={ASSET("nativity-lamb-standing.svg")}
+          x="358"
+          y="504"
+          width="62"
+          height="56"
+          data-ambient="true"
+        />
       </g>
 
       <g data-layer="travel-arrival">
@@ -514,19 +515,19 @@ export function Stage({ light }: { light: boolean }) {
 
       <g data-layer="people">
         <image
-          href={ASSET("gospel-jesus-adult.svg")}
-          x="136"
-          y="286"
-          width="148"
-          height="198"
-          data-ambient="true"
+          href={ASSET("gospel-disciples-group.svg")}
+          x="10"
+          y="346"
+          width="400"
+          height="264"
         />
         <image
-          href={ASSET("gospel-disciples-group.svg")}
-          x="26"
-          y="392"
-          width="368"
-          height="264"
+          href={ASSET("gospel-jesus-adult.svg")}
+          x="126"
+          y="394"
+          width="168"
+          height="224"
+          data-ambient="true"
         />
       </g>
 

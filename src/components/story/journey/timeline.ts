@@ -65,6 +65,7 @@ function pose(layer: string, id: string, pan: number): Pose {
           "gifts",
           "choir",
           "angel",
+          "light",
           "ministry",
         ].includes(id)
           ? 1
@@ -125,7 +126,11 @@ function pose(layer: string, id: string, pan: number): Pose {
     case "gifts":
       return [0, id === "gifts" ? 0 : -70, id === "gifts" ? 1 : 0];
     case "people":
-      return [id === "light" ? 390 : 0, 0, id === "ministry" ? 1 : 0];
+      return [
+        id === "light" ? 28 : 0,
+        0,
+        ["light", "ministry"].includes(id) ? 1 : 0,
+      ];
     case "recipient":
       return [
         0,
