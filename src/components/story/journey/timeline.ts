@@ -3,7 +3,7 @@ import type { StorySequence } from "@/lib/journey";
 
 type Pose = [number, number, number]; // x, y, opacity in the shared 420 × 840 viewBox
 const tracks: Record<string, Record<string, [number, number]>> = {
-  star: { letter: [0, 0.55], clouds: [0.1, 0.8], star: [0.18, 0.82] },
+  star: { clouds: [0.1, 0.8], star: [0.18, 0.82] },
   caravan: { town: [0.24, 0.76], caravan: [0, 0.93] },
   choir: { angel: [0, 0.62], choir: [0.28, 0.72], dawn: [0.4, 0.6] },
   birth: { family: [0, 0.6], newborn: [0.22, 0.78] },
@@ -69,18 +69,6 @@ function pose(layer: string, id: string, pan: number): Pose {
         ].includes(id)
           ? 1
           : 0,
-      ];
-    case "letter":
-      return [
-        0,
-        id === "opening"
-          ? 0
-          : id === "letter"
-            ? -24
-            : id === "sender"
-              ? -24
-              : -620,
-        ["opening", "letter", "sender"].includes(id) ? 1 : 0,
       ];
     case "shepherds-manger":
       return [0, 0, id === "shepherds" ? 1 : 0];

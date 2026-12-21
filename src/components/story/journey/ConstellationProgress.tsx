@@ -1,14 +1,13 @@
 "use client";
 
 export const CONSTELLATION_LABELS = [
-  "Opening",
   "Nativity",
   "Magi",
   "Gospel",
   "Prayer",
 ] as const;
 
-const STAR_X = [16, 83, 150, 217, 284] as const;
+const STAR_X = [16, 105, 195, 284] as const;
 const THREAD_LENGTH = 268;
 
 export interface ConstellationProgressProps {
@@ -24,7 +23,7 @@ export function ConstellationProgress({
     0,
     Math.min(CONSTELLATION_LABELS.length - 1, Math.round(activeStep)),
   );
-  const dashOffset = THREAD_LENGTH * (1 - clampedStep / 4);
+  const dashOffset = THREAD_LENGTH * (1 - clampedStep / (CONSTELLATION_LABELS.length - 1));
 
   return (
     <header

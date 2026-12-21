@@ -292,7 +292,21 @@ body {
   text-shadow: 0 0 18px rgba(245, 158, 11, 0.85);
 }
 
+.journey-stage-enter {
+  animation: journey-stage-enter 0.7s ease-out both;
+}
+
+@keyframes journey-stage-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .journey-stage-enter,
   .ambient-pop,
   .voice-wave span,
   .ghost-down .ghost-dot,

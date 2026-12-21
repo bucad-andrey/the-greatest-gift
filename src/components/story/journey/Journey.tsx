@@ -27,7 +27,7 @@ import {
   journey,
 } from "@/lib/journey";
 import type { StoryGift } from "@/lib/storyConfig";
-import { GiftLanding } from "../GiftLanding";
+import { EnvelopeOpening } from "./EnvelopeOpening";
 import { StoryPlayer } from "../StoryPlayer";
 import { ConstellationProgress } from "./ConstellationProgress";
 import { control } from "./control";
@@ -85,8 +85,8 @@ export function Journey({
   const ambientTimersRef = useRef<Set<number>>(new Set());
 
   const shots = useMemo(
-    () => journey(demo, !!gift?.senderName.trim()),
-    [demo, gift],
+    () => journey(demo),
+    [demo],
   );
   const shot = shots[index];
   const stopped = hidden;
@@ -273,9 +273,9 @@ export function Journey({
   return (
     <main className="relative mx-auto h-[100dvh] max-w-[480px] select-none overflow-hidden bg-midnight text-cream">
       {!opened ? (
-        <GiftLanding
+        <EnvelopeOpening
           gift={gift}
-          onOpen={() => {
+          onUnlock={() => {
             const device = navigator as Navigator & {
               connection?: { saveData?: boolean };
               deviceMemory?: number;
@@ -286,8 +286,8 @@ export function Journey({
                 navigator.hardwareConcurrency <= 4,
             );
             audioManager.unlockAndStartBgm();
-            open(true);
           }}
+          onComplete={() => open(true)}
         />
       ) : !shot ? (
         <div className="grid h-full place-content-center justify-items-center gap-6 bg-gradient-to-b from-navy to-midnight">
@@ -313,9 +313,9 @@ export function Journey({
             role="group"
             style={{ WebkitTouchCallout: "none", WebkitUserSelect: "none" }}
             onContextMenu={(e) => e.preventDefault()}
-            className="absolute inset-0 cursor-grab select-none touch-none active:cursor-grabbing"
+            className="journey-stage-enter absolute inset-0 cursor-grab select-none touch-none active:cursor-grabbing"
           >
-            <Stage gift={gift} light={light || reduced} />
+            <Stage light={light || reduced} />
             <div
               data-testid="gesture-overlay"
               aria-hidden="true"
@@ -336,21 +336,6 @@ export function Journey({
             activeStep={getConstellationStep(shot)}
             reducedMotion={reduced}
           />
-
-          {shot.id === "sender" && (
-            <div className="pointer-events-none absolute inset-x-6 top-1/4 z-25 rounded-2xl bg-midnight/95 p-6 text-center shadow-xl">
-              {gift?.photoUrl && (
-                <div
-                  className="mx-auto mb-3 size-20 rounded-full bg-cover bg-center ring-2 ring-starlight/60"
-                  style={{ backgroundImage: `url("${gift.photoUrl}")` }}
-                />
-              )}
-              <h2 className="font-serif text-3xl">From {gift?.senderName}</h2>
-              {gift?.shortNote && (
-                <p className="mt-2 text-sm text-cream/90">{gift.shortNote}</p>
-              )}
-            </div>
-          )}
 
           {shot.action === "hold" && (
             <div

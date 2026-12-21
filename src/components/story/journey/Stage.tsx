@@ -1,17 +1,8 @@
-import type { StoryGift } from "@/lib/storyConfig";
-
-const gold = "#ffdb87";
 const many = (n: number) => Array.from({ length: n }, (_, i) => i);
 
 const ASSET = (file: string) => `/scenes/journey-drafts/${file}`;
 
-export function Stage({
-  gift,
-  light,
-}: {
-  gift?: StoryGift | null;
-  light: boolean;
-}) {
+export function Stage({ light }: { light: boolean }) {
   return (
     <svg
       aria-hidden="true"
@@ -653,76 +644,6 @@ export function Stage({
           width="1440"
           height="276"
         />
-      </g>
-
-      <g data-layer="letter">
-        <image
-          href={ASSET("closing-gift-ribbon.svg")}
-          x="110"
-          y="218"
-          width="200"
-          height="162"
-          data-ambient="true"
-        />
-        <g transform="rotate(-2 210 439)">
-          <rect
-            x="59"
-            y="321"
-            width="302"
-            height="218"
-            rx="16"
-            fill="#131E3A"
-            stroke="#F59E0B"
-            strokeWidth="2.4"
-          />
-          <path
-            d="M59 535L210 412L361 535"
-            fill="#172547"
-            stroke="#F59E0B"
-            strokeOpacity="0.45"
-            strokeWidth="1.5"
-          />
-          <path
-            d="M59 325L210 448L361 325Z"
-            fill="#1E2F56"
-            stroke="#F59E0B"
-            strokeWidth="1.8"
-          />
-          <circle
-            cx="210"
-            cy="436"
-            r="28"
-            fill="#DC2626"
-            stroke="#F59E0B"
-            strokeWidth="3"
-          />
-          <text x="210" y="446" textAnchor="middle" fill={gold} fontSize="28">
-            ✦
-          </text>
-          <text
-            x="210"
-            y="372"
-            textAnchor="middle"
-            fill="#FEF3C7"
-            fontFamily="Georgia, serif"
-            fontSize="20"
-            fontWeight="600"
-          >
-            Merry Christmas
-          </text>
-          {gift?.senderName && (
-            <text
-              x="210"
-              y="514"
-              textAnchor="middle"
-              fill="#FDE68A"
-              fontFamily="Georgia, serif"
-              fontSize="18"
-            >
-              From {gift.senderName}
-            </text>
-          )}
-        </g>
       </g>
     </svg>
   );

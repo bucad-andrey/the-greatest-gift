@@ -199,10 +199,14 @@ export const script = [
   ),
 ];
 
-export function journey(demo: boolean, sender: boolean) {
+/**
+ * The opening letter and sender tribute (chapters 1–2) now play inside the
+ * animated envelope landing, so the journey itself starts at the Nativity.
+ */
+export function journey(demo: boolean) {
   const selected = demo
     ? ["star", "caravan", "choir"].map((id) => script.find((s) => s.id === id)!)
-    : script.filter((s) => sender || s.chapterId !== 2);
+    : script.filter((s) => s.chapterId > 2);
   return selected.map((s, i) => ({
     ...s,
     nextSequenceId: selected[i + 1]?.id,
@@ -267,12 +271,13 @@ export function canAutoProceed(shot: StorySequence): boolean {
 }
 
 export function getConstellationStep(shot: StorySequence): number {
+  // 0 Nativity · 1 Magi · 2 Gospel · 3 Prayer (the opening lives in the envelope)
   if (shot.chapterId <= 2) return 0;
   if (shot.chapterId === 3) {
-    return MAGI_SHOT_IDS.has(shot.id) ? 2 : 1;
+    return MAGI_SHOT_IDS.has(shot.id) ? 1 : 0;
   }
-  if (shot.chapterId <= 7) return 3;
-  return 4;
+  if (shot.chapterId <= 7) return 2;
+  return 3;
 }
 
 export function getShotCta(shot: StorySequence): string {

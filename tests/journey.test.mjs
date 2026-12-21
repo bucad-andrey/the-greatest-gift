@@ -30,7 +30,10 @@ const { control } = await import("../src/components/story/journey/control.ts");
 hooks.deregister();
 
 test("each travel shot takes one swipe and rejects an ambiguous diagonal", async (t) => {
-  for (const shot of script.filter((s) => s.action === "travel")) {
+  for (const shot of script.filter(
+    (s) => s.action === "travel" && s.chapterId > 2,
+  )) {
+    // Chapters 1–2 (letter, sender) now live inside EnvelopeOpening.
     await t.test(shot.id, (sub) => {
       const { send, callbacks, advance, exits } = setup(sub, shot.id);
       callbacks.onEnd();
@@ -158,15 +161,21 @@ test("review routes preserve chronology, narration inventory, optional sender an
     journey(false, false).some((s) => s.chapterId === 2),
     false,
   );
-  assert.equal(journey(false, true)[1].chapterId, 2);
+  assert.equal(
+    journey(false, true).some((s) => s.chapterId <= 2),
+    false,
+  );
+  assert.equal(journey(false, true)[0].id, "star");
   assert.equal(script.at(-1).id, "receive");
   assert.ok(
     script.findIndex((s) => s.id === "shepherds") <
       script.findIndex((s) => s.id === "caravan"),
   );
   assert.equal(new Set(script.map((s) => s.id)).size, script.length);
+  const route = script.filter((s) => s.chapterId > 2);
   journey(false, true).forEach((s, i) => {
-    assert.equal(s.nextSequenceId, script[i + 1]?.id);
+    assert.equal(s.id, route[i].id);
+    assert.equal(s.nextSequenceId, route[i + 1]?.id);
     assert.ok(
       statSync("public/rehearsal/" + s.narrationId + ".mp3").size > 1000,
     );
@@ -677,33 +686,33 @@ test("journey Phase 2 helpers classify auto-proceed, constellation steps, and ge
   const expectedSteps = {
     letter: 0,
     sender: 0,
-    star: 1,
-    village: 1,
-    journey: 1,
-    stable: 1,
-    birth: 1,
-    fields: 1,
-    angel: 1,
-    choir: 1,
-    shepherds: 1,
-    time: 2,
-    caravan: 2,
-    gifts: 2,
-    light: 2,
-    ministry: 3,
-    sin: 3,
-    reason: 3,
-    cross: 3,
-    burial: 3,
-    risen: 3,
-    life: 3,
-    receive: 3,
+    star: 0,
+    village: 0,
+    journey: 0,
+    stable: 0,
+    birth: 0,
+    fields: 0,
+    angel: 0,
+    choir: 0,
+    shepherds: 0,
+    time: 1,
+    caravan: 1,
+    gifts: 1,
+    light: 1,
+    ministry: 2,
+    sin: 2,
+    reason: 2,
+    cross: 2,
+    burial: 2,
+    risen: 2,
+    life: 2,
+    receive: 2,
   };
   assert.equal(script.length, 23);
   for (const shot of script) {
     assert.equal(getConstellationStep(shot), expectedSteps[shot.id]);
   }
-  assert.equal(getConstellationStep({ ...script[0], chapterId: 8 }), 4);
+  assert.equal(getConstellationStep({ ...script[0], chapterId: 8 }), 3);
 
   const expectedCtas = {
     letter: "Follow the Star ↑",
@@ -981,11 +990,14 @@ test("Stage wires all 55 manifest SVGs with inner data-ambient hooks and centere
     .filter((f) => f && f.endsWith(".svg") && f !== manifest.composite);
 
   assert.equal(svgFiles.length, 55);
+  // The opening letter moved into EnvelopeOpening, so its Stage ribbon is retired.
+  const retired = new Set(["closing-gift-ribbon.svg"]);
   for (const file of svgFiles) {
     assert.ok(
       statSync(`public/scenes/journey-drafts/${file}`).size > 0,
       `Missing SVG asset ${file}`,
     );
+    if (retired.has(file)) continue;
     assert.ok(
       stageSrc.includes(`ASSET("${file}")`),
       `Stage.tsx must wire ${file}`,
@@ -1032,9 +1044,10 @@ test("Phase 2 HUD, StardustCanvas, ConstellationProgress, and Journey invariants
 
   assert.ok(constellationSrc.includes(".safe-top") || constellationSrc.includes("safe-top"));
   assert.equal(constellationSrc.includes("<button"), false);
-  for (const label of ["Opening", "Nativity", "Magi", "Gospel", "Prayer"]) {
+  for (const label of ["Nativity", "Magi", "Gospel", "Prayer"]) {
     assert.ok(constellationSrc.includes(`"${label}"`));
   }
+  assert.equal(constellationSrc.includes('"Opening"'), false);
 
   assert.match(stardustSrc, /MAX_PARTICLES\s*=\s*48/);
   assert.ok(stardustSrc.includes("pointer-events-none"));
@@ -1254,4 +1267,40 @@ test("audioManager.getVoiceProgress returns 0 after playMoment or playScene load
     delete globalThis.window;
     delete globalThis.document;
   }
+});
+
+test("Envelope opening replaces the opening shots and previews sample photo + note", () => {
+  const envelopeSrc = readFileSync(
+    "src/components/story/journey/EnvelopeOpening.tsx",
+    "utf8",
+  );
+  const journeySrc = readFileSync(
+    "src/components/story/journey/Journey.tsx",
+    "utf8",
+  );
+  const pageSrc = readFileSync("src/app/page.tsx", "utf8");
+
+  // Journey starts straight at the Nativity, with or without a sender.
+  for (const sender of [false, true]) {
+    const route = journey(false, sender);
+    assert.equal(route[0].id, "star");
+    assert.equal(route.some((s) => s.id === "letter" || s.id === "sender"), false);
+  }
+  assert.ok(journeySrc.includes("<EnvelopeOpening"));
+  assert.equal(journeySrc.includes("<GiftLanding"), false);
+
+  // Cards only exist for a sender photo and/or message.
+  assert.match(envelopeSrc, /const hasCards = Boolean\(photoUrl\) \|\| hasNote/);
+  assert.ok(envelopeSrc.includes("flyAway"));
+  assert.ok(envelopeSrc.includes("useReducedMotion"));
+  for (const phase of ["card1", "swap", "card2", "closing", "leaving"]) {
+    assert.ok(envelopeSrc.includes(`"${phase}"`), `missing phase ${phase}`);
+  }
+  // Zero audio before the first tap: unlock only runs from openEnvelope.
+  assert.match(envelopeSrc, /setPhase\("opening"\);\s*onUnlock\(\);/);
+
+  // Preview/demo links carry a placeholder photo and a sample note.
+  assert.ok(pageSrc.includes("/demo/sender-placeholder.svg"));
+  assert.ok(pageSrc.includes("DEMO_NOTE_SAMPLE"));
+  assert.ok(statSync("public/demo/sender-placeholder.svg").size > 0);
 });
