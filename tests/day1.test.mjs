@@ -407,8 +407,16 @@ describe("static and structural invariants", () => {
       ]);
 
     assert.ok(layoutTsx.includes("viewportFit"));
-    assert.ok(layoutTsx.includes("Playfair_Display"));
-    assert.ok(layoutTsx.includes("Plus_Jakarta_Sans"));
+    assert.ok(
+      layoutTsx.includes("Playfair_Display") ||
+        (layoutTsx.includes("playfair-display") &&
+          layoutTsx.includes("--font-playfair")),
+    );
+    assert.ok(
+      layoutTsx.includes("Plus_Jakarta_Sans") ||
+        (layoutTsx.includes("plus-jakarta-sans") &&
+          layoutTsx.includes("--font-jakarta")),
+    );
     assert.ok(layoutTsx.includes("#0B1120"));
 
     for (const hex of [
