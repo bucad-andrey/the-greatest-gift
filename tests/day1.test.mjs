@@ -407,8 +407,16 @@ describe("static and structural invariants", () => {
       ]);
 
     assert.ok(layoutTsx.includes("viewportFit"));
-    assert.ok(layoutTsx.includes("Playfair_Display"));
-    assert.ok(layoutTsx.includes("Plus_Jakarta_Sans"));
+    assert.ok(
+      layoutTsx.includes("Playfair_Display") ||
+        (layoutTsx.includes("playfair-display") &&
+          layoutTsx.includes("--font-playfair")),
+    );
+    assert.ok(
+      layoutTsx.includes("Plus_Jakarta_Sans") ||
+        (layoutTsx.includes("plus-jakarta-sans") &&
+          layoutTsx.includes("--font-jakarta")),
+    );
     assert.ok(layoutTsx.includes("#0B1120"));
 
     for (const hex of [
@@ -431,8 +439,8 @@ describe("static and structural invariants", () => {
 
     assert.ok(storyPlayerTsx.includes("h-[100dvh]"));
     assert.ok(storyPlayerTsx.includes("max-w-[480px]"));
-    assert.ok(storyPlayerTsx.includes("Amen, I Prayed This"));
-    assert.ok(storyPlayerTsx.includes("Replay Story"));
+    assert.ok((await readFile("src/components/story/scenes/Scene8Prayer.tsx", "utf8")).includes("Amen, I Prayed This"));
+    assert.ok((await readFile("src/components/story/CelebrationScreen.tsx", "utf8")).includes("Replay Story"));
     assert.ok(storyPlayerTsx.includes("stopPropagation"));
 
     assert.ok(giftLandingTsx.includes("Tap to Open Your Gift"));

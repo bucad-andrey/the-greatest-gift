@@ -27,70 +27,80 @@
     {
       "text": "Over two thousand years ago, under a starry Bethlehem sky,",
       "startMs": 0,
-      "endMs": 2000
-    },
-    {
-      "text": "God stepped into our world as a newborn baby,",
-      "startMs": 2000,
       "endMs": 4000
     },
     {
-      "text": "lying in a humble manger.",
+      "text": "God stepped into our world as a newborn baby,",
       "startMs": 4000,
-      "endMs": 6000
+      "endMs": 8000
+    },
+    {
+      "text": "lying in a humble manger.",
+      "startMs": 8000,
+      "endMs": 12000
     }
   ],
   "4": [
     {
-      "text": "Behind every light and celebration is the true reason for Christmas:",
-      "startMs": 0,
-      "endMs": 2500
-    },
-    {
-      "text": "the birth of Jesus Christ, our Savior.",
-      "startMs": 2500,
-      "endMs": 5000
-    }
-  ],
-  "5": [
-    {
-      "text": "Before any gift under a tree, God gave us Jesus —",
-      "startMs": 0,
-      "endMs": 2500
-    },
-    {
-      "text": "the Perfect Gift the whole world received.",
-      "startMs": 2500,
-      "endMs": 5000
-    }
-  ],
-  "6": [
-    {
-      "text": "Because God loved us so deeply, Jesus came to rescue us.",
+      "text": "Why did the King of Heaven come to a humble manger?",
       "startMs": 0,
       "endMs": 2000
     },
     {
-      "text": "Through His cross and resurrection,",
+      "text": "Sin separated us from God with a penalty we could never pay.",
       "startMs": 2000,
       "endMs": 4000
     },
     {
-      "text": "He Himself is giving us the free Gift of Eternal Life.",
+      "text": "So Jesus came into our world to rescue us.",
       "startMs": 4000,
       "endMs": 6000
     }
   ],
-  "7": [
+  "5": [
     {
-      "text": "A gift is yours when you open your heart and take it.",
+      "text": "On the cross, Jesus took the penalty of our sin upon Himself.",
       "startMs": 0,
-      "endMs": 2500
+      "endMs": 2000
     },
     {
-      "text": "All we need to do is believe and receive it.",
-      "startMs": 2500,
-      "endMs": 5000
+      "text": "He gave His life out of love —",
+      "startMs": 2000,
+      "endMs": 4000
+    },
+    {
+      "text": "the Perfect Gift, paid in full.",
+      "startMs": 4000,
+      "endMs": 6000
+    }
+  ],
+  "6": [
+    {
+      "text": "He was buried — but on the third day, He rose again!",
+      "startMs": 0,
+      "endMs": 2600
+    },
+    {
+      "text": "Death could not hold Him down.",
+      "startMs": 2600,
+      "endMs": 5200
+    },
+    {
+      "text": "Jesus now offers us the free Gift of Eternal Life.",
+      "startMs": 5200,
+      "endMs": 8000
+    }
+  ],
+  "7": [
+    {
+      "text": "Forgiveness and eternal life are already paid for.",
+      "startMs": 0,
+      "endMs": 3000
+    },
+    {
+      "text": "All we need to do is believe and open our heart to receive Him.",
+      "startMs": 3000,
+      "endMs": 6000
     }
   ],
   "8": [

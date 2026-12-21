@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Stylized Joseph standing with staff">
+  <defs>
+    <linearGradient id="josephRobe" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A2E1B"/>
+      <stop offset="100%" stop-color="#28180E"/>
+    </linearGradient>
+  </defs>
+
+  <g id="joseph">
+    <line
+      x1="425"
+      y1="278"
+      x2="421"
+      y2="416"
+      stroke="#23140B"
+      stroke-width="4.5"
+      stroke-linecap="round"
+    />
+    <path
+      d="M446,272 C455,272 462,279 462,289 C462,299 456,306 447,306 C439,306 434,299 434,289 C434,279 439,272 446,272 Z"
+      fill="#EAC096"
+    />
+    <path
+      d="M437,274 C446,267 460,271 464,282 C467,292 468,306 468,318 L458,314 C457,300 455,286 449,281 C444,277 439,278 437,274 Z"
+      fill="#1F140E"
+    />
+    <path
+      d="M435,292 C436,302 442,308 450,307 C454,306 456,303 457,298 C452,301 444,301 439,296 Z"
+      fill="#2C1B12"
+    />
+    <path
+      d="M441,306 L464,310 L476,416 L427,416 L434,344 L424,340 L424,331 L438,328 Z"
+      fill="url(#josephRobe)"
+    />
+    <path
+      d="M424,335 L438,338"
+      stroke="#DFB386"
+      stroke-width="4.5"
+      stroke-linecap="round"
+    />
+  </g>
+</svg>

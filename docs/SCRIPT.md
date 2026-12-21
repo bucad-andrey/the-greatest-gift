@@ -1,5 +1,7 @@
 # Spoken Voice-Over Script — *The Greatest Gift*
 
+For the cinematic storyboard, use the [recording sheet](features/recording-sheet.md) for exact lines, filenames, and rehearsal lengths. The matching files in `public/rehearsal` use Microsoft Zira for timing review. The script below covers the original player and the shared prayer.
+
 > **Project**: *The Greatest Gift* (`c:\Andrey\The Gospel`)  
 > **Total Target Runtime**: **~2:00 – 2:30 minutes** (`10–18 seconds` per scene)  
 > **Tone & Delivery**: Warm, unhurried, intimate, and conversational — like sharing a heartfelt story with a close friend over coffee on Christmas Eve. Pause gently between sentences so the music and visuals breathe.
@@ -20,7 +22,8 @@
      - `public/audio/vo-06-eternal-life.mp3`
      - `public/audio/vo-07-receive.mp3`
      - `public/audio/vo-08-prayer.mp3`
-   - Keep the combined audio bundle (`soundtrack.mp3` + `vo-01..08.mp3`) under **2 MB** for fast 4G/5G mobile playback.
+     - `public/audio/joy-to-the-world.mp3` *(one-shot chime cue on Scene 3 Beat 5 — synthesized ~6s descending melody `C5 → B4 → A4 → G4 → F4 → E4 → D4 → C4`)*
+   - Keep the combined audio bundle (`soundtrack.mp3` + `joy-to-the-world.mp3` + `vo-01..08.mp3`) under **2 MB** for fast 4G/5G mobile playback (`< 350 KB` for synthesized Day 2/Day 4 placeholders).
 4. **Whisper Caption Sync**:
    - Run offline Whisper (`--output_format json`) on `vo-01-greeting.mp3` .. `vo-08-prayer.mp3`.
    - Convert the JSON segment timestamps into `src/data/transcripts.json` via:
@@ -58,6 +61,15 @@
 
 ## Scene 3 — *The Birth of Jesus*
 - **File**: `public/audio/vo-03-birth.mp3`
+- **Review track** — 12 seconds of placeholder sound. Retain the recording script below for Day 6 and retime captions from the final narration.
+
+| Review time | On-screen caption |
+| --- | --- |
+| 0–4 s | Over two thousand years ago, under a starry Bethlehem sky, |
+| 4–8 s | God stepped into our world as a newborn baby, |
+| 8–12 s | lying in a humble manger. |
+
+
 - **Target Duration**: `14–18 seconds`
 
 ### Primary (Warm Conversational English)
@@ -66,54 +78,70 @@
 ### Alternative (Natural Taglish)
 > Mahigit dalawang libong taon na ang nakalipas, sa ilalim ng tahimik at mabituing langit ng Bethlehem, may kahanga-hangang nangyari. Hindi nanatiling malayo ang Diyos — pumasok Siya sa mundo natin bilang isang sanggol, nakahiga sa isang simpleng sabsaban.
 
+### 6 Interactive Nativity Beats (Scene 3 · Beats 0–5 + Chime Cue)
+- **Interactive Mode**: Each beat holds cleanly while the viewer performs its tactile gesture (with tap fallbacks); Beat 5 triggers `public/audio/joy-to-the-world.mp3` via `audioManager.playChime()`.
+
+| Beat | ID & Gesture | Primary (Warm Conversational English) | Alternative (Natural Taglish) |
+| :---: | :--- | :--- | :--- |
+| **0** | `star` *(Drag down / Tap)* | Over two thousand years ago, a bright star shone over a quiet Bethlehem sky. | Mahigit dalawang libong taon na ang nakalipas, isang maliwanag na bituin ang sumikat sa langit ng Bethlehem. |
+| **1** | `manger` *(Swipe right →)* | Follow the starlight down to a humble stable waiting in the stillness of night. | Sundan ang liwanag ng bituin pababa sa isang tahimik at simpleng sabsaban. |
+| **2** | `wise-men` *(← Swipe left)* | Wise Men traveled from afar, following the promise of a newborn King. | Mula sa malayo, naglakbay ang mga Pantas upang sundan ang pangako ng bagong-silang na Hari. |
+| **3** | `jesus` *(← Swipe left)* | Inside that humble manger lay Jesus — God Himself stepping into our world as a child. | Sa sabsabang iyon nakahiga si Jesus — ang Diyos mismo na pumasok sa mundo natin bilang isang sanggol. |
+| **4** | `shepherds` *(Swipe right →)* | Out in the fields, angels startled watching shepherds with good news of great joy. | Sa kaparangan, nagpakita ang mga anghel sa mga pastol dala ang mabuting balita ng malaking kagalakan. |
+| **5** | `gathering-angels` *(Chime: `joy-to-the-world.mp3` → Continue)* | Heaven and earth gathered around the manger, singing: *"Joy to the world, the Lord has come!"* | Nagtipon ang langit at lupa sa paligid ng sabsaban, umaawit ng *"Joy to the world, dumating na ang Panginoon!"* |
+
 ---
 
-## Scene 4 — *The Reason for Christmas*
+## Scene 4 — *Why He Came (The Penalty of Sin — Redemption Beat 1)*
 - **File**: `public/audio/vo-04-reason.mp3`
 - **Target Duration**: `12–15 seconds`
+- **Interactive Cue**: Tap or swipe morphs the manger's wooden beam into the **Cross silhouette** on the Bethlehem ridge.
 
 ### Primary (Warm Conversational English)
-> That quiet night changed everything. Behind every lantern, song, and family gathering is the true reason we celebrate Christmas — the birth of Jesus Christ, our Savior.
+> Why did the King of Heaven come to a humble manger? Because sin separated us from a holy God and carried a penalty we could never pay on our own. From the very beginning, the shadow of the Cross rested over the cradle.
 
 ### Alternative (Natural Taglish)
-> Binago ng tahimik na gabing iyon ang lahat. Sa likod ng bawat parol, kanta, at salu-salo ng pamilya, ito ang tunay na dahilan kung bakit tayo nagdiriwang ng Pasko — ang kapanganakan ni Jesus, ang ating Tagapagligtas.
+> Bakit nga ba bumaba ang Hari ng Langit sa isang simpleng sabsaban? Dahil inihiwalay tayo ng kasalanan sa banal na Diyos — may kabayaran itong hindi natin kayang bayaran nang mag-isa. Mula pa sa sabsaban, nakaturo na ang lahat sa Krus.
 
 ---
 
-## Scene 5 — *The Perfect Gift*
+## Scene 5 — *The Cross (Crucified for Us — Redemption Beat 2)*
 - **File**: `public/audio/vo-05-perfect-gift.mp3`
 - **Target Duration**: `12–15 seconds`
+- **Interactive Cue**: **Press & Hold ("Hold to lay your burdens at the Cross")** fills the golden ring (~1.2s, with tap fallback) and dissolves the shadow into golden light rays.
 
 ### Primary (Warm Conversational English)
-> We love giving and wrapping presents for the people we care about. Yet long before any gift under a tree, God gave us Jesus — the Perfect Gift of unconditional love that the whole world received.
+> We love giving gifts to the people we treasure. Yet God gave the Perfect Gift: on the cross, Jesus took the penalty of our sin upon Himself, paying our debt in full out of pure love.
 
 ### Alternative (Natural Taglish)
-> Masaya tayong magbigay at magbalot ng mga regalo para sa mga mahal natin sa buhay. Pero bago pa ang anumang regalo sa ilalim ng Christmas tree, ibinigay na ng Diyos si Jesus — ang Perpektong Regalo ng tunay na pagmamahal para sa buong mundo.
+> Mahilig tayong magbigay ng regalo sa mga mahal natin sa buhay. Pero ibinigay ng Diyos ang Perpektong Regalo: sa krus, inako ni Jesus ang parusa ng ating mga kasalanan at binayaran Niya ito nang buo dahil sa tunay na pagmamahal.
 
 ---
 
-## Scene 6 — *The Gift of Eternal Life*
+## Scene 6 — *Buried & Risen (The Empty Tomb — Redemption Beat 3)*
 - **File**: `public/audio/vo-06-eternal-life.mp3`
 - **Target Duration**: `15–18 seconds`
 - **Scripture Anchor**: *John 3:16 · Romans 6:23*
+- **Interactive Cue**: **Swipe Right to Roll the Stone Away** (>70% drag track, with tap fallback) floods the scene with sunrise gold and illuminates *Romans 6:23b*.
 
 ### Primary (Warm Conversational English)
-> Because God loved the world so deeply, Jesus did not just come to be born in a manger — He came to rescue us. Through His life, His cross, and His resurrection, He Himself is giving us a Gift we could never earn: the free Gift of Eternal Life.
+> Jesus was buried in a borrowed tomb — but death could not hold Him. On the third day, the stone was rolled away and He rose again! Because He lives, He offers us a gift we could never earn: the free gift of eternal life.
 
 ### Alternative (Natural Taglish)
-> Dahil sobrang mahal ng Diyos ang mundo, hindi lang Siya ipinanganak sa sabsaban — dumating si Jesus para iligtas tayo. Sa pamamagitan ng Kanyang buhay, krus, at muling pagkabuhay, Siya mismo ang nagbibigay ng regalong hindi natin kayang bayaran: ang libreng Regalo ng Buhay na Walang Hanggan.
+> Inilibing si Jesus sa isang libingan — ngunit hindi Siya kayang pigilan ng kamatayan. Sa ikatlong araw, gumulong ang bato at Siya ay muling nabuhay! Dahil buhay Siya, inaalok Niya sa atin ang regalong hindi natin kayang paghirapan: ang libreng buhay na walang hanggan.
 
 ---
 
-## Scene 7 — *How to Receive It*
+## Scene 7 — *The Free Gift (Receive It — Redemption Beat 4)*
 - **File**: `public/audio/vo-07-receive.mp3`
 - **Target Duration**: `12–15 seconds`
+- **Interactive Cue**: **Tap to Open Your Hands & Receive** blooms the emerald-and-gold salvation aura before the Prayer of Salvation.
 
 ### Primary (Warm Conversational English)
-> A gift is never truly yours until you open your hands and take it. You do not have to be perfect or fix your whole life first. All we need to do is believe in Jesus and receive His gift with a thankful heart.
+> Forgiveness and eternal life are already paid for — yet a gift is never yours until you open your hands and take it. You don't have to fix your whole life first; simply believe in Jesus and receive Him today.
 
 ### Alternative (Natural Taglish)
-> Ang isang regalo ay hindi talaga nagiging iyo hangga't hindi mo ito tinatanggap. Hindi mo kailangang maging perpekto o ayusin muna ang buong buhay mo. Ang kailangan lang nating gawin ay manampalataya kay Jesus at buksan ang puso natin para tanggapin ito.
+> Bayad na ang kapatawaran at buhay na walang hanggan — pero ang isang regalo ay hindi nagiging iyo hangga't hindi mo binubuksan ang iyong mga kamay para tanggapin ito. Hindi mo kailangang maging perpekto muna; manampalataya lang kay Jesus at tanggapin Siya ngayon.
 
 ---
 

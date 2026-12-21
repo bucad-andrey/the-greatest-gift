@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Baby Jesus resting in wooden manger with draped cloth and halo">
+  <defs>
+    <radialGradient id="babyGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="45%" stop-color="#FDE68A" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cribWood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8C5320"/>
+      <stop offset="100%" stop-color="#4A290D"/>
+    </linearGradient>
+    <linearGradient id="drapedCloth" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+  </defs>
+
+  <g id="baby-jesus">
+    <circle cx="394" cy="360" r="28" fill="url(#babyGlow)"/>
+    <path
+      d="M380,364 A15,15 0 1,1 408,364"
+      fill="none"
+      stroke="#FEF3C7"
+      stroke-width="2"
+      stroke-linecap="round"
+      opacity="0.92"
+    />
+
+    <path d="M352,374 L424,374 L414,398 Q388,404 362,398 Z" fill="url(#cribWood)"/>
+    <rect x="348" y="370" width="80" height="5" rx="2.5" fill="#3B200B"/>
+    <path d="M366,396 L355,417 L362,417 L374,397 Z" fill="#3B200B"/>
+    <path d="M410,396 L421,417 L414,417 L402,397 Z" fill="#3B200B"/>
+    <path d="M372,396 L402,417 L395,417 L366,397 Z" fill="#5B3314"/>
+    <path d="M404,396 L374,417 L381,417 L410,397 Z" fill="#5B3314"/>
+
+    <path
+      d="M356,371 Q376,360 398,364 Q414,366 418,373 L406,388 Q396,382 388,399 Q378,402 372,386 Q362,380 356,371 Z"
+      fill="url(#drapedCloth)"
+    />
+    <path
+      d="M362,371 Q382,363 402,367 Q410,369 412,374 Q396,379 382,377 Q370,376 362,371 Z"
+      fill="#FFFBEB"
+    />
+    <circle cx="394" cy="362" r="7.5" fill="#F6C89F"/>
+    <path d="M388,358 Q394,353 401,358" fill="none" stroke="#B47A4C" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M391,363 Q393,365 395,363" fill="none" stroke="#7C4A26" stroke-width="0.9" stroke-linecap="round"/>
+  </g>
+</svg>

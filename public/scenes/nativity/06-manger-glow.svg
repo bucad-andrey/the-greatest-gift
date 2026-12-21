@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Warm golden manger illumination">
+  <defs>
+    <clipPath id="stableInteriorClip">
+      <path d="M236,416 C234,292 306,184 400,184 C494,184 566,292 564,416 Z"/>
+    </clipPath>
+    <radialGradient id="mangerBackdropGlow" cx="50%" cy="74%" r="58%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.98"/>
+      <stop offset="32%" stop-color="#FDE68A" stop-opacity="0.92"/>
+      <stop offset="68%" stop-color="#F59E0B" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#B45309" stop-opacity="0.42"/>
+    </radialGradient>
+    <linearGradient id="mangerRayGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.92"/>
+      <stop offset="60%" stop-color="#FEF3C7" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#stableInteriorClip)">
+    <rect x="220" y="175" width="360" height="250" fill="url(#mangerBackdropGlow)"/>
+    <polygon points="392,196 310,416 490,416" fill="url(#mangerRayGrad)"/>
+    <polygon points="384,230 250,416 340,416" fill="url(#mangerRayGrad)" opacity="0.48"/>
+    <polygon points="416,230 460,416 550,416" fill="url(#mangerRayGrad)" opacity="0.48"/>
+  </g>
+</svg>
