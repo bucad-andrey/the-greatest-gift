@@ -16,6 +16,7 @@ import {
   ArrowRight,
   ArrowUp,
   Hand,
+  SkipForward,
   Sparkles,
   Star,
 } from "lucide-react";
@@ -59,9 +60,11 @@ function isAmbientElementVisible(
 export function Journey({
   gift,
   demo,
+  allowSkip = false,
 }: {
   gift: StoryGift | null;
   demo: boolean;
+  allowSkip?: boolean;
 }) {
   const [opened, open] = useState(false);
   const [light, simplify] = useState(false);
@@ -230,6 +233,7 @@ export function Journey({
     return (
       <StoryPlayer
         gift={gift}
+        allowSkip={allowSkip}
         prayerEntry={{
           muted,
           onRestart: (back, currentMute) => {
@@ -275,6 +279,7 @@ export function Journey({
       {!opened ? (
         <EnvelopeOpening
           gift={gift}
+          allowSkip={allowSkip}
           onUnlock={() => {
             const device = navigator as Navigator & {
               connection?: { saveData?: boolean };
@@ -336,6 +341,29 @@ export function Journey({
             activeStep={getConstellationStep(shot)}
             reducedMotion={reduced}
           />
+
+          {allowSkip && (
+            <div className="safe-top pointer-events-auto absolute top-11 right-3 z-40 flex items-center gap-1.5">
+              <span className="rounded-full border border-white/15 bg-midnight/75 px-2.5 py-1 text-[11px] font-medium text-cream/80 backdrop-blur-md">
+                {index + 1}/{shots.length}
+              </span>
+              <button
+                type="button"
+                data-testid="skip-scene-btn"
+                aria-label={`Skip ${shot.title}`}
+                onPointerDown={(e) => e.stopPropagation()}
+                onTouchStart={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  jump(index + 1);
+                }}
+                className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-full border border-starlight/45 bg-midnight/80 px-3 py-1.5 text-xs font-semibold text-starlight shadow-md backdrop-blur-md transition hover:border-starlight hover:bg-starlight/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-starlight"
+              >
+                <span>Skip</span>
+                <SkipForward className="size-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          )}
 
           {shot.action === "hold" && (
             <div

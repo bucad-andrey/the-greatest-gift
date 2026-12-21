@@ -36,23 +36,25 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     process.env.NODE_ENV === "development" ||
     process.env.VERCEL_ENV === "preview";
 
-  if (allowPreview &&
-      (params.preview === "cinema" || params.preview === "journey")) {
-    if (gift) {
-      // Preview defaults to a placeholder photo + sample note. Pass
-      // demoPhoto=none / demoNote=none to preview the name-only path, or give
-      // your own demoPhoto (https or site path) / demoNote text.
-      const photo = firstParam(params.demoPhoto);
-      const note = firstParam(params.demoNote).slice(0, 240);
-      if (photo.toLowerCase() !== "none") {
-        gift.photoUrl = safePhotoUrl(photo) ?? DEMO_PHOTO_PLACEHOLDER;
-      }
-      if (note.toLowerCase() !== "none") {
-        gift.shortNote = note || DEMO_NOTE_SAMPLE;
-      }
+  if (allowPreview && gift) {
+    // Preview defaults to a placeholder photo + sample note. Pass
+    // demoPhoto=none / demoNote=none to preview the name-only path, or give
+    // your own demoPhoto (https or site path) / demoNote text.
+    const photo = firstParam(params.demoPhoto);
+    const note = firstParam(params.demoNote).slice(0, 240);
+    if (photo.toLowerCase() !== "none") {
+      gift.photoUrl = safePhotoUrl(photo) ?? DEMO_PHOTO_PLACEHOLDER;
     }
-    const { Journey } = await import("@/components/story/journey/Journey");
-    return <Journey demo={params.preview === "cinema"} gift={gift} />;
+    if (note.toLowerCase() !== "none") {
+      gift.shortNote = note || DEMO_NOTE_SAMPLE;
+    }
   }
-  return <StoryPlayer gift={gift} />;
+
+  return (
+    <StoryPlayer
+      gift={gift}
+      demo={allowPreview && params.preview === "cinema"}
+      allowSkip={allowPreview}
+    />
+  );
 }

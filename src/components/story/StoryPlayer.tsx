@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Pause,
   Play,
+  SkipForward,
   Volume2,
   VolumeX,
 } from "lucide-react";
@@ -18,6 +19,7 @@ import {
   type StoryScene,
 } from "@/lib/storyConfig";
 import { CelebrationScreen } from "./CelebrationScreen";
+import { Journey } from "./journey/Journey";
 import { Scene8Prayer, PrayerActions } from "./scenes/Scene8Prayer";
 import { GiftLanding } from "./GiftLanding";
 import { SnowfallCanvas } from "./SnowfallCanvas";
@@ -33,12 +35,19 @@ import {
 
 export interface StoryPlayerProps {
   gift?: StoryGift | null;
+  demo?: boolean;
+  allowSkip?: boolean;
   prayerEntry?: { muted: boolean; onRestart: (back: boolean, muted: boolean) => void };
 }
 
 type StoryPhase = "landing" | "playing" | "celebration";
 
-export function StoryPlayer({ gift, prayerEntry }: StoryPlayerProps) {
+export function StoryPlayer({
+  gift,
+  demo = false,
+  allowSkip = false,
+  prayerEntry,
+}: StoryPlayerProps) {
   const prefersReducedMotion = useReducedMotion();
   const shouldReduceMotion = Boolean(prefersReducedMotion);
   const activeScenes = useMemo(() => getActiveScenes(gift), [gift]);
@@ -505,6 +514,16 @@ export function StoryPlayer({ gift, prayerEntry }: StoryPlayerProps) {
     }
   };
 
+  if (!prayerEntry) {
+    return (
+      <Journey
+        gift={gift ?? null}
+        demo={demo}
+        allowSkip={allowSkip}
+      />
+    );
+  }
+
   return (
     <main
       data-audio-unlocked={audioUnlocked ? "true" : "false"}
@@ -585,6 +604,22 @@ export function StoryPlayer({ gift, prayerEntry }: StoryPlayerProps) {
                 </span>}
 
                 <div className="flex items-center gap-2">
+                  {allowSkip && currentScene.id === 8 && (
+                    <button
+                      type="button"
+                      data-testid="skip-scene-btn"
+                      aria-label="Skip prayer scene"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleAmen();
+                      }}
+                      className="flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-starlight/40 bg-midnight/70 px-3 text-xs font-semibold text-starlight backdrop-blur-sm transition hover:border-starlight hover:bg-starlight/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-starlight"
+                    >
+                      <span>Skip</span>
+                      <SkipForward className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  )}
+
                   <button
                     type="button"
                     aria-label={isPaused ? "Play story" : "Pause story"}

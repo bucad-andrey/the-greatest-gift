@@ -16,7 +16,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { SkipForward, Sparkles } from "lucide-react";
 import { audioManager } from "@/lib/audioManager";
 import type { StoryGift } from "@/lib/storyConfig";
 
@@ -56,6 +56,7 @@ type Phase = "idle" | "opening" | "card1" | "swap" | "card2" | "closing" | "leav
 
 export interface EnvelopeOpeningProps {
   gift?: StoryGift | null;
+  allowSkip?: boolean;
   /** Fired on the first tap (user gesture): unlock audio, tune quality. */
   onUnlock: () => void;
   /** Fired once the envelope has flown up and vanished. */
@@ -106,6 +107,7 @@ function PaperCard({ children }: { children: React.ReactNode }) {
 
 export function EnvelopeOpening({
   gift,
+  allowSkip = false,
   onUnlock,
   onComplete,
 }: EnvelopeOpeningProps) {
@@ -352,6 +354,22 @@ export function EnvelopeOpening({
       aria-label="Christmas gift envelope"
       className="relative z-20 flex h-full w-full flex-col items-center px-4 safe-top safe-bottom"
     >
+      {allowSkip && (
+        <button
+          type="button"
+          data-testid="skip-scene-btn"
+          aria-label="Skip envelope opening"
+          onClick={(e) => {
+            e.stopPropagation();
+            onUnlock();
+            onComplete();
+          }}
+          className="safe-top absolute top-3 right-3 z-40 inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-full border border-starlight/45 bg-midnight/80 px-3 py-1.5 text-xs font-semibold text-starlight shadow-md backdrop-blur-md transition hover:border-starlight hover:bg-starlight/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-starlight"
+        >
+          <span>Skip</span>
+          <SkipForward className="size-3.5" aria-hidden="true" />
+        </button>
+      )}
       <AnimatePresence>
         {idle && (
           <motion.div
